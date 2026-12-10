@@ -28,8 +28,9 @@ origin pool's net (D5).
 `−76.80/5.700 = −13.47 ‰` agrees with the CSIRO modern intercept (O3) to
 0.03 ‰. `dCN_present_inputs`, `dCN_present_value`, `dCI_present_vs_csiro`
 
-**M12. Theorem 7: the fossil-fraction bound.** For every `δ_N ≤ −8 ‰`
-(O8): (a) Scripps window (O1), `f ≤ 0.2601`, and `|b_K + 13.202| ≤ 0.180`
+**M12. Theorem 7: the fossil-fraction bound.** For every `δ_N` with
+`b_K ≤ δ_N ≤ −8 ‰` (O8, M16; on Scripps the paper's admissible range
+`−13.202 ‰ ≤ δ_N ≤ −8 ‰`, Figure 1): (a) Scripps window (O1), `f ≤ 0.2601`, and `|b_K + 13.202| ≤ 0.180`
 gives `|f − 0.2601| ≤ 0.0090`; (b) every window with `b_K ≥ −14.444 ‰`
 (O2), `f ≤ 0.3222 ± 0.0086`. In every case `f < 0.5`.
 `f_bound_from_dCN_bound`, `f_P7_closed`, `f_scripps_P7`, `f_bound_scripps`,
@@ -65,12 +66,15 @@ gives `f = −0.211/15 ≤ −0.014 < 0` under P8; since `b_K ≤ δ_N` whenever
 `τ_res = 3.8 yr` (O6): `N_F/τ_res = 39/3.8 = 10.263`,
 `f = 0.137/5.700 = 0.0240`, with no isotopic input; with `δ_N = −13 ‰` (P8, O9; no `τ` enters) it
 predicts `δ_I = −13.36 ‰`, within 0.16 ‰ of the Scripps intercept and
-inside its precision 0.180 ‰. Cases 2-3: every `f ≥ 0.59` (`τ` of 50-60
-yr, a model value, not the measured `τ_res` of O6), with the same
-`δ_N = −13 ‰`, predicts `δ_I` more than 8.6 ‰ below the measured −13.202 ‰, 48 times
-the intercept precision; `f = 1` (the attribution the Bern impulse
-response function parameterizes) predicts −28 ‰, 14.798 ‰ below, 82 times
-the precision. Eq. (21) for a linear ramp. `tau_res_f_numeric`,
+inside its precision 0.180 ‰. Case 2, `τ` = 50-60 yr (model values, not
+the measured `τ_res` of O6): at `τ` = 60 yr, Eq. (21) for a linear ramp
+gives `N_F ≈ 422 GtC` and `f ≈ 0.59`; with the same `δ_N = −13 ‰` the
+predicted `δ_I ≈ −21.9 ‰` is more than 8.6 ‰ below the measured
+−13.202 ‰, 48 times the intercept precision, and the 50-60 yr claims are
+falsified (paper Section 8.2). Case 3: `f = 1` (the attribution the Bern
+impulse response function parameterizes) predicts −28 ‰, 14.798 ‰ below,
+82 times the precision. `long_tau_inconsistent` proves both, for every
+`f ≥ 0.59` and for `f = 1`. `tau_res_f_numeric`,
 `tau_res_consistent`, `long_tau_inconsistent`, `linear_ramp_inventory`.
 The Bern function and the 50-60 yr values are model parameterizations and
 claims, not measurements of `τ_res`; the measured intercept contradicts
@@ -175,7 +179,8 @@ source-signature bound is the weaker consequence.
 **O9. Premise P8, `δ_N ≈ −13 ‰`.** Long-window intercepts from −13.063
 to −13.739 ‰ for every window starting between 1006 and 1850 [11, 15, 24];
 the Caribbean sclerosponge record of Böhm et al. (2002) [2] varies by about
-±0.07 ‰ before 1850 and tracks the Law Dome trajectory. Used only in M14.
+±0.07 ‰ before 1850 and tracks the Law Dome trajectory. Used in M14 (paper
+Section 7) and in the Case 1 check of M17 (paper Section 8.2).
 
 **O10. The 1998 break.** 1978-1998: `b_K = −14.444 ± 0.172 ‰`
 (`r²` = 0.9910); 1998-2025: `b_K = −12.789 ± 0.049 ‰` (`r²` = 0.9969); a
@@ -186,11 +191,11 @@ toward −8 ‰, not toward −28 ‰.
 
 **What the paper proves.** `f`, the fossil-origin fraction of the net
 atmospheric CO₂ addition (M5), is at most 0.2601 ± 0.0090 on Scripps for
-every `δ_N ≤ −8 ‰` (M12); 0.0135 ± 0.0120 under P8 (M14); between 0.0093
+every `δ_N` from −13.202 to −8 ‰ (M12); 0.0135 ± 0.0120 under P8 (M14); between 0.0093
 and 0.0379 over the measured `δ_N` (M15); and 0.024 from `τ_res` with no
 isotopic input (M17). `F_N > 0` (M13). Fossil dominance as claimed means
 `f ≈ 1` (paper Section 4.4: IPCC, NASA, NOAA, Engelbeen et al. 2024 [14]).
-Engelbeen, Hannon and Burton (2024), p. 4: "nearly all the increase in
+The claim under test, Engelbeen, Hannon and Burton (2024), p. 4: "nearly all the increase in
 atmospheric CO2 is from human emissions, most of which are from fossil fuel
 use"; p. 7: "The carbon mass balance is what definitely proves that humans
 are the main cause of the increase of CO2 in the atmosphere." `f` is below
