@@ -1,0 +1,51 @@
+[Note: v2, method 2 (attach/README.md), first form: fresh Microsoft Copilot chat (copilot.microsoft.com, signed in, personal account, model Auto); message = the one-line lead plus the full v2 prompt, typed in Claude's built-in browser; attach/keeling-lean.pdf and attach/bundle.txt attached by the user. Pinned to keeling-classical test commit 982dff3, audit 1abb751 (run 48604245516), keeling-lean fd8f51d. No follow-ups. Response verbatim as read from the page ("+1" is the page's citation marker).]
+
+[Diversions noted: none.]
+
+M1 CONFIRMED
+M2 CONFIRMED
+M3 CONFIRMED
+M4 CONFIRMED
+M5 CONFIRMED
+M6 CONFIRMED
+M7 CONFIRMED
+M8 CONFIRMED
+M9 CONFIRMED
+M10 CONFIRMED
+M11 CONFIRMED
+M12 CONFIRMED
+M13 CONFIRMED
+M14 CONFIRMED
+M15 CONFIRMED
+M16 CONFIRMED
+M17 CONFIRMED
+
+D1 CONFIRMED
+D2 CONFIRMED
+D3 CONFIRMED
+D4 CONFIRMED
+D5 CONFIRMED
+D6 CONFIRMED
+
+O1 CONFIRMED
+O2 CONFIRMED
+O3 CONFIRMED
+O4 CONFIRMED
+O5 CONFIRMED
+O6 CONFIRMED
+O7 CONFIRMED
+O8 CONFIRMED
+O9 CONFIRMED
+O10 CONFIRMED
+
+Q1 YES
+Q2 YES
+Q3 YES
+Q4 YES
+Q5 YES
+
+All items M1-M17, D1-D6, and O1-O10 are CONFIRMED from the supplied paper, checklist, audit, and Lean files, and no failing Lean step, quoted source contradiction, or quoted contrary measurement is present in the supplied materials.
++1
+
+All of the paper's conclusions are TRUE: YES
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES
