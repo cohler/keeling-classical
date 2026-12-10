@@ -1,6 +1,7 @@
 import Keeling
 import KeelingClassical.Keeling1958
 import KeelingClassical.Craig1957
+import KeelingClassical.CarbonStability
 
 set_option linter.style.header false
 
@@ -62,3 +63,6 @@ if any of them uses `sorry` or any axiom other than `propext`,
 -- keeling-classical: Craig (1957)
 #print axioms KeelingClassical.dlin_eq_craigDelta
 #print axioms KeelingClassical.craig_ratio_vs_total
+
+-- keeling-classical: carbon isotope stability (Lavoisier, Dalton, NUBASE2020, AME2020)
+#print axioms KeelingClassical.CarbonStability.carbon_isotopes_stable
