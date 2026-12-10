@@ -21,6 +21,7 @@ that its definitions and premises follow from classical sources:
     the particles of a homogeneous body are perfectly alike
   * NUBASE2020 and AME2020, ¹²C and ¹³C are stable nuclei
   * Craig (1957), definition of δ
-  * IUPAC CIAAW (2024), the ¹³C/¹²C ratio of the VPDB standard
+  * Werner and Brand (2001) and IUPAC CIAAW (2024), the ¹³C/¹²C ratio of
+    the VPDB standard
   * Keeling (1958), the intercept of δ against 1/concentration
 -/
