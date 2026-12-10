@@ -1,0 +1,23 @@
+name = "keeling-classical"
+version = "0.1.0"
+keywords = ["math", "geochemistry"]
+defaultTargets = ["KeelingClassical"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "keeling"
+git = "https://github.com/cohler/keeling-lean.git"
+rev = "fd8f51d3224d2142ee431f67b35077599bdbb113"
+
+[[lean_lib]]
+name = "KeelingClassical"
