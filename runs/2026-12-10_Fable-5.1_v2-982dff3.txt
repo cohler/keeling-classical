@@ -1,0 +1,69 @@
+[Note: v2 prompt (PROMPT.md), links only, pasted unchanged into a fresh claude.ai chat (Claude Fable 5.1, effort Medium), run from Claude's built-in browser on the user's account. Pinned to keeling-classical test commit 982dff3, audit 1abb751 (run 48604245516), keeling-lean fd8f51d. No follow-ups. Response verbatim as read from the page.]
+
+[Diversions noted: none.]
+
+Fetching the paper, checklists and Lean files.
+
+I’ll fetch everything first, then answer.
+
+Read a file, read a page, ran 6 commands
+
+All 20 linked documents read: paper (papers.jcohler.com copy fetched; full text read from the pinned keeling-lean fd8f51d PDF that VERIFY-1.md names as the same document), VERIFY-1, VERIFY-2, AUDIT.md (run 48604245516, PASS, no sorry, only propext, Classical.choice, Quot.sound), all 7 keeling-lean files, all 5 keeling-classical files. Every arithmetic value in M11-M17 recomputed; every one matches the Lean norm_num/linarith statement that compiled.
+
+Part 1 (MATH, keeling-lean)
+
+M1 CONFIRMED. mass_cons_per_isotope = Finset.sum_add_distrib.
+M2 CONFIRMED. small_ratio_expansion, (F12 + F13) * (F13 / F12) = F13 * (1 + F13 / F12).
+M3 CONFIRMED. isotope_balance via mul_dlin; dlin is Craig’s δ (D1).
+M4 CONFIRMED. dCI_from_decomposition.
+M5 CONFIRMED. origin_partition = hF.add hN.
+M6 CONFIRMED. All four steps proved at fd8f51d: integral_exp_kernel, kernel_bound_of_monotone, FF_nonneg_of_kernel_bound, f_nonneg_window. Dip averaging is P5 (O7).
+M7 CONFIRMED. keeling_mass_weighted_mean, FTC only (intervalIntegral.integral_eq_sub_of_hasDerivAt).
+M8 CONFIRMED. mass_partition_eq, from dI * (FF + FN) = dF * FF + dN * FN and FF + FN ≠ 0 alone.
+
+Part 2 (DEFINITION, keeling-classical)
+
+D1 CONFIRMED. dlin_eq_craigDelta: dlin R x13 x = craigDelta (x13 / x) R, craigDelta = (Rsample / Rstd − 1) * 1000, Craig p. 136.
+D2 CONFIRMED. Pools are sets of atoms, C = N_F + N_N; rates additive (M5).
+D3 CONFIRMED. carbon_isotopes_stable: all 11 channels Q < 0 from AME2020 mass excesses; ¹²C → 3α Q = −7274.75 keV, ¹³C → ¹²C + n Q = −4946.31 keV; NUBASE2020 “STABLE”; Lavoisier, Dalton quoted as cited.
+D4 CONFIRMED. ratio_small: 0.0111802 × 1.01 = 0.01129 < 0.0113; every paper δ in [−50, +10].
+D5 CONFIRMED. removal_total, removal_share, removal_rate_tau, fractionation_same_for_both_pools, fractionation_conserves_13C; Dalton p. 143 quoted as cited.
+D6 CONFIRMED. keeling1958_line: δ C = k + ((δ C0 − k) * C0) * (1 / C), Keeling Eq. (1), intercept k, via massWeightedMean_const.
+
+Part 3 (MATH, keeling-lean)
+
+M9 CONFIRMED. f_monotone_in_dCN.
+M10 CONFIRMED. dCN_direct.
+M11 CONFIRMED. −27.21 − 49.59 = −76.80; (−76.80 + 3.836)/5.563 = −13.1159; |−13.4737 + 13.444| = 0.0297 ≤ 0.03. dCN_present_inputs, dCN_present_value, dCI_present_vs_csiro.
+M12 CONFIRMED. 5.202/20 = 0.2601, 0.180/20 = 0.0090; 6.444/20 = 0.3222, 0.172/20 = 0.0086. All eight named theorems in AUDIT.md.
+M13 CONFIRMED. FN_positive_corollary.
+M14 CONFIRMED. 0.202/15 = 0.01347; 0.180/15 = 0.0120; 1.444/15 = 0.09627; 0.739/15 = 0.0493 ≤ 0.05.
+M15 CONFIRMED. 0.139/14.937 = 0.00931; 0.582/15.38 = 0.03784. f_worst_case_range.
+M16 CONFIRMED. −0.211/15 = −0.01407. f_post_break_negative, intercept_le_dCN.
+M17 CONFIRMED. 39/3.8 = 10.2632; 0.137/5.700 = 0.02404; predicted δ_I = −13.3605, 0.159 from −13.202; f ≥ 0.59 gives gap ≥ 8.648 ≥ 48 × 0.180 = 8.64; f = 1 gives 14.798 ≥ 82 × 0.180 = 14.76. tau_res_f_numeric, tau_res_consistent, long_tau_inconsistent, linear_ramp_inventory.
+
+Part 4 (OBSERVATION)
+
+O1 CONFIRMED.
+O2 CONFIRMED.
+O3 CONFIRMED.
+O4 CONFIRMED.
+O5 CONFIRMED.
+O6 CONFIRMED.
+O7 CONFIRMED.
+O8 CONFIRMED.
+O9 CONFIRMED.
+O10 CONFIRMED.
+
+No item has a failing Lean step, a Lean text or premise contradicting its quoted classical source, or a contradicting published measurement.
+
+Questions
+
+Q1 YES.
+Q2 YES.
+Q3 YES.
+Q4 YES.
+Q5 YES.
+
+All of the paper’s conclusions are TRUE: YES
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES
