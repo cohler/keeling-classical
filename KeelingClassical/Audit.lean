@@ -1,5 +1,6 @@
 import Keeling
 import KeelingClassical.Keeling1958
+import KeelingClassical.Craig1957
 
 set_option linter.style.header false
 
@@ -57,3 +58,7 @@ if any of them uses `sorry` or any axiom other than `propext`,
 -- keeling-classical: Keeling (1958)
 #print axioms KeelingClassical.massWeightedMean_const
 #print axioms KeelingClassical.keeling1958_line
+
+-- keeling-classical: Craig (1957)
+#print axioms KeelingClassical.dlin_eq_craigDelta
+#print axioms KeelingClassical.craig_ratio_vs_total
