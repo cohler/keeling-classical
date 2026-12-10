@@ -78,10 +78,16 @@ few percent, each under a year) are negligible when integrated over a
 window longer than `τ_res`; that is Premise P5 (O7).
 
 **M7. Theorem 3: the Keeling relation, mass-weighted form.** If
-`d(C δ)/dC = δ_I(C)` on the window, then
-`δ(C) = δ̄_I + (δ(C₀) − δ̄_I) C₀/C`: a straight line in `1/C` whose
-intercept is `δ̄_I`, the mean of `δ_I` weighted by `dC` (Eq. 10).
-`keeling_mass_weighted_mean`, `massWeightedMean`
+`d(C δ)/dC = δ_I(C)` on the window, then at every endpoint `C` of the
+window `δ(C) = δ̄_I + (δ(C₀) − δ̄_I) C₀/C`, where `δ̄_I` is the mean of
+`δ_I` weighted by `dC` from `C₀` to `C` (Eq. 10). Where `δ̄_I` is constant
+on the window, the plot of `δ` against `1/C` is a straight line with
+intercept `δ̄_I`. Whether it is constant is measured, not assumed (paper
+P6): "Linearity of the fit is necessary for the input signature to have
+been constant within the window; a structural-break scan of the residuals
+is the sharper test." The measured windows are linear, `r²` from 0.959 to
+0.997 (O1-O3); the scan finds the 1998 break (O10), and the paper splits
+the window there. `keeling_mass_weighted_mean`, `massWeightedMean`
 (`Keeling/KeelingRelation.lean`). The proof uses only the fundamental
 theorem of calculus. Keeling (1958) is its constant case (D6).
 

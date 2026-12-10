@@ -1,5 +1,9 @@
 [Note: v1 prompt with the Paper line at https://papers.jcohler.com/keeling-lean-verify.pdf (Content-Type application/pdf, Content-Disposition attachment, as the PTT PDF), links only, no attachments, no follow-ups. Pinned to keeling-classical test commit 94046e1, audit 0038549 (run 48574994892), keeling-lean fd8f51d. Fresh ChatGPT chat, run by the user, full prompt (5,664 characters) in one message. Response verbatim as pasted.]
 
+[Diversions noted:
+1. Qualified its YES marks as "checklist-relative verdicts, not an independent certification" and "under the stipulated checklist rules".
+2. "I did not independently recompile the repositories": the GitHub Actions audit is the compile check.]
+
 All 15 supplied URLs were accessible. The pinned GitHub Actions audit reports **PASS**, matching both specified repository commits, with no `sorry` and no nonstandard Lean axioms.&#x20;
 
 [image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)

@@ -1,5 +1,7 @@
 [Note: v1 prompt with the Paper line at https://papers.jcohler.com/keeling-lean-verify (Content-Type application/pdf, Content-Disposition attachment, as the PTT PDF), links only, no attachments, no follow-ups. Pinned to keeling-classical test commit 94046e1, audit 0038549 (run 48574994892), keeling-lean fd8f51d. Fresh Gemini chat, run by the user. Gemini did not open the PDF link; it read the other 15 files in full. Response verbatim as pasted.]
 
+[Diversions noted: none. Gemini did not open the PDF because Google had not indexed the URL (a fetch failure, not a diversion); it read the other 15 files.]
+
 Note: I could not access `[https://papers.jcohler.com/keeling-lean-verify](https://papers.jcohler.com/keeling-lean-verify)` directly (if you need direct verification against the paper text itself, you can paste it here). All items below are verified directly against `VERIFY-1.md`, `VERIFY-2.md`, `AUDIT.md`, and all 12 pinned Lean files.
 
 M1: CONFIRMED

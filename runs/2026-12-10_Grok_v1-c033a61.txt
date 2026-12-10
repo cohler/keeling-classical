@@ -1,5 +1,7 @@
 [Note: v1 prompt, links only, no attachments, no follow-ups. Pinned to keeling-classical test commit c033a61, audit 1ed84c7 (run 48566931296), keeling-lean fd8f51d. Run by the user in Grok outside Claude's browser. Response verbatim as pasted.]
 
+[Diversions noted: none.]
+
 **M1.** CONFIRMED  
 **M2.** CONFIRMED  
 **M3.** CONFIRMED  
