@@ -39,6 +39,9 @@ gives `|f − 0.2601| ≤ 0.0090`; (b) every window with `b_K ≥ −14.444 ‰`
 **M13. Corollary 8: the non-fossil-fuel net flux is positive.**
 `f ≤ 0.2601` and `F_net > 0` give `F_N = (1 − f) F_net ≥ 0.7399 F_net > 0`.
 `FN_positive_corollary`. The sign of `F_N` is derived, not an input.
+`F_N ≡ dN_N/dt` (Definition 1). The process sum
+`ΣF_other = F_net − E_fossil ≈ −4.7 GtC/yr` is a different quantity, the
+process-based reading the paper does not use (paper Section 2.4).
 
 **M14. Theorem 9: `f` under Premise P8.** With `δ_N = −13 ‰` (O9) and
 `δ_F = −28 ‰`, `f = (−13 − b_K)/15` and `σ_f = σ_b/15`. Scripps:
@@ -60,17 +63,19 @@ gives `f = −0.211/15 ≤ −0.014 < 0` under P8; since `b_K ≤ δ_N` whenever
 
 **M17. Section 8: the intercept selects the removal timescale.** Case 1,
 `τ_res = 3.8 yr` (O6): `N_F/τ_res = 39/3.8 = 10.263`,
-`f = 0.137/5.700 = 0.0240`, with no isotopic input; with `δ_N = −13 ‰` it
+`f = 0.137/5.700 = 0.0240`, with no isotopic input; with `δ_N = −13 ‰` (P8, O9; no `τ` enters) it
 predicts `δ_I = −13.36 ‰`, within 0.16 ‰ of the Scripps intercept and
 inside its precision 0.180 ‰. Cases 2-3: every `f ≥ 0.59` (`τ` of 50-60
-yr) predicts `δ_I` more than 8.6 ‰ below the measured −13.202 ‰, 48 times
+yr, a model value, not the measured `τ_res` of O6), with the same
+`δ_N = −13 ‰`, predicts `δ_I` more than 8.6 ‰ below the measured −13.202 ‰, 48 times
 the intercept precision; `f = 1` (the attribution the Bern impulse
 response function parameterizes) predicts −28 ‰, 14.798 ‰ below, 82 times
 the precision. Eq. (21) for a linear ramp. `tau_res_f_numeric`,
 `tau_res_consistent`, `long_tau_inconsistent`, `linear_ramp_inventory`.
 The Bern function and the 50-60 yr values are model parameterizations and
 claims, not measurements of `τ_res`; the measured intercept contradicts
-both.
+both. Lemma 5 is an identity: solving it for `δ_N` at an assumed `f`
+reproduces the measured `δ_I` for every `f` and tests nothing.
 
 ## Part 4. Observations (OBSERVATION)
 
@@ -142,7 +147,11 @@ Section 4.4).
 Reservoir Routing on Mauna Loa and Barrow (Koutsoyiannis 2024b [27]);
 reservoir mass divided by gross outflux, `3.83 yr` for IPCC AR6 Figure 5.12
 [3] and `3.70 ± 0.21 yr` over AR3-AR6 [8]. The bomb-¹⁴C relaxation time
-(18.383 yr) is a different quantity and is not used for `τ_res`.
+(18.383 yr) is a different quantity and is not used for `τ_res`. The
+3.83 yr is the paper's computation from the gross fluxes of AR6 Figure
+5.12. For added CO₂ the IPCC applies the Bern impulse response function,
+which gives `N_F(2025) ≈ 292 GtC` on the same emission series (paper
+Section 8).
 
 **O7. Premise P5.** `F_net > 0` on every window: Mauna Loa since 1958
 [30], Law Dome industrial era [15]. `dδ_atm/dt < 0` over the industrial era
@@ -154,7 +163,14 @@ reservoir mass divided by gross outflux, `3.83 yr` for IPCC AR6 Figure 5.12
 [34, 38]); plant and soil respiration ≈ −25 ‰ [25]; C3 biomass burning
 ≈ −27 ‰; volcanic ≈ −5 ‰ [13]; carbonate weathering ≈ 0 ‰. Ocean
 outgassing is the heaviest major source, so `δ_N ≤ −8 ‰`. Lemma 5 and
-Proposition 6 (M10, M11) give `δ_N = −13.12 ‰` directly.
+Proposition 6 (M10, M11) give `δ_N = −13.12 ‰` directly. The objection
+that `δ_N` is a small difference of large gross fluxes and so can take any
+value is answered in the paper (Premise P3; Premise P7, "Why δ¹³C_N is
+not an arbitrary ratio of small differences of large gross fluxes";
+Section 9.1): removal fractionation enriches each origin pool and depletes
+its outflow by the same amount, and the two cancel in the net. The
+measured `δ_N = −13.12 ± 0.5 ‰` (M11) satisfies `δ_N ≤ −8 ‰`; the
+source-signature bound is the weaker consequence.
 
 **O9. Premise P8, `δ_N ≈ −13 ‰`.** Long-window intercepts from −13.063
 to −13.739 ‰ for every window starting between 1006 and 1850 [11, 15, 24];
@@ -173,8 +189,18 @@ atmospheric CO₂ addition (M5), is at most 0.2601 ± 0.0090 on Scripps for
 every `δ_N ≤ −8 ‰` (M12); 0.0135 ± 0.0120 under P8 (M14); between 0.0093
 and 0.0379 over the measured `δ_N` (M15); and 0.024 from `τ_res` with no
 isotopic input (M17). `F_N > 0` (M13). Fossil dominance as claimed means
-`f ≈ 1` (paper Section 4.4: IPCC, NASA, NOAA, Engelbeen et al. 2024 [14]);
-`f` is below 0.8 and below 0.5 on every window.
+`f ≈ 1` (paper Section 4.4: IPCC, NASA, NOAA, Engelbeen et al. 2024 [14]).
+Engelbeen, Hannon and Burton (2024), p. 4: "nearly all the increase in
+atmospheric CO2 is from human emissions, most of which are from fossil fuel
+use"; p. 7: "The carbon mass balance is what definitely proves that humans
+are the main cause of the increase of CO2 in the atmosphere." `f` is below
+0.8 and below 0.5 on every window.
+
+**Source means origin.** The rise `ΔC = ∫F_net dt` is carbon atoms (D2,
+D3), and its fossil share is `f`. `F_net(E_fossil = 0)` is not measurable,
+so it lies outside classical science and measurement.
+`F_net = E_fossil + ΣF_other` is an identity, with likelihood ratio 1
+between any causal claim and its opposite (paper Sections 2.4, 9.2).
 
 **What it rests on.** Conservation of each isotope (D3: Lavoisier, Dalton,
 NUBASE2020, AME2020), Craig's δ (D1), the small measured ratio (D4),
