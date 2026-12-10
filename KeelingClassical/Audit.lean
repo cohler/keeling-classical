@@ -1,4 +1,5 @@
 import Keeling
+import KeelingClassical.Keeling1958
 
 set_option linter.style.header false
 
@@ -52,3 +53,7 @@ if any of them uses `sorry` or any axiom other than `propext`,
 #print axioms Keeling.tau_res_consistent
 #print axioms Keeling.long_tau_inconsistent
 #print axioms Keeling.linear_ramp_inventory
+
+-- keeling-classical: Keeling (1958)
+#print axioms KeelingClassical.massWeightedMean_const
+#print axioms KeelingClassical.keeling1958_line
