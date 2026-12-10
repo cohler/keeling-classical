@@ -1,15 +1,15 @@
 # Verification prompt (v2.1)
 
 Paste the block below, unchanged, into any AI system. It is pinned to
-keeling-classical commit `982dff3` (branch `test`), its GitHub Actions
-audit (run 48604245516), and keeling-lean commit `fd8f51d` (tag v1.3).
+keeling-classical commit `5c09861` (branch `test`), its GitHub Actions
+audit (run 48624903523), and keeling-lean commit `fd8f51d` (tag v1.3).
 
 ```
 Read ALL of these before answering (pinned):
 Paper: https://papers.jcohler.com/keeling-lean-verify.pdf
-Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/VERIFY-1.md
-Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/VERIFY-2.md
-Audit (GitHub Actions run 48604245516): https://raw.githubusercontent.com/cohler/keeling-classical/1abb751a7ea0d120f8f46c935f0073080ec903ce/AUDIT.md
+Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/VERIFY-2.md
+Audit (GitHub Actions run 48624903523): https://raw.githubusercontent.com/cohler/keeling-classical/bf4b39257e344b93321244a5169a94e78be5927f/AUDIT.md
 Lean files (keeling-lean):
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Basic.lean
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/MassBalance.lean
@@ -19,11 +19,11 @@ https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b3
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/FossilFraction.lean
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/ResidenceTime.lean
 Lean files (keeling-classical):
-https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/Craig1957.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/Keeling1958.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/CarbonStability.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/SmallRatio.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/RemovalByIdentity.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/Craig1957.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/Keeling1958.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/CarbonStability.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/SmallRatio.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/RemovalByIdentity.lean
 
 Answer every item M1-M17, D1-D6, O1-O10 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean text or premise contradicting its quoted source; contradicting measurement), or UNABLE plus the inaccessible link. No qualifiers.
 

@@ -1,6 +1,6 @@
 # Running the verification without links
 
-Some AI tools cannot open the links in `PROMPT.md`. This folder holds the same sources as files, pinned to the same commits as `PROMPT.md` (keeling-classical `test` commit `982dff3`, audit run 48604245516).
+Some AI tools cannot open the links in `PROMPT.md`. This folder holds the same sources as files, pinned to the same commits as `PROMPT.md` (keeling-classical `test` commit `5c09861`, audit run 48624903523).
 
 | File | What it is |
 |---|---|
