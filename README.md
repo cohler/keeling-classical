@@ -10,7 +10,8 @@ Partitioning and the Keeling Intercept* ([`paper/keeling-lean.pdf`](paper/keelin
 follows from classical science and measurement, with no new postulate:
 
 * Lavoisier (1789): mass is neither created nor destroyed.
-* Dalton (1808): chemistry neither creates nor destroys atoms.
+* Dalton (1808): chemistry neither creates nor destroys atoms, and the
+  particles of a homogeneous body are perfectly alike.
 * NUBASE2020 and AME2020: ¹²C and ¹³C are stable nuclei.
 * Craig (1957): the definition of δ.
 * IUPAC CIAAW (2024): the ¹³C/¹²C ratio of the VPDB standard.

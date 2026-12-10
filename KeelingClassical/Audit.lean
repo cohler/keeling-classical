@@ -3,6 +3,7 @@ import KeelingClassical.Keeling1958
 import KeelingClassical.Craig1957
 import KeelingClassical.CarbonStability
 import KeelingClassical.SmallRatio
+import KeelingClassical.RemovalByIdentity
 
 set_option linter.style.header false
 
@@ -71,3 +72,10 @@ if any of them uses `sorry` or any axiom other than `propext`,
 -- keeling-classical: Premise P2, small ratio (IUPAC CIAAW 2024)
 #print axioms KeelingClassical.R_of_craigDelta
 #print axioms KeelingClassical.ratio_small
+
+-- keeling-classical: Premise P3, removal by chemical identity (Dalton 1808)
+#print axioms KeelingClassical.Removal.removal_total
+#print axioms KeelingClassical.Removal.removal_share
+#print axioms KeelingClassical.Removal.removal_rate_tau
+#print axioms KeelingClassical.Removal.fractionation_same_for_both_pools
+#print axioms KeelingClassical.Removal.fractionation_conserves_13C
