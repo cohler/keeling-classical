@@ -82,11 +82,46 @@ et al. (2001) [22], calibration Lueker et al. (2020) [32]; replication in
 Cohler and Soon (2026g) [11]; same result in Koutsoyiannis (2024a) [26],
 Figure 10.
 
-**O2. Every window intercept lies between −12.789 ‰ and −14.444 ‰**
-(paper Table 1, thirteen values; Table 2, eleven windows). Data: Law Dome
-ice and firn and Cape Grim Air Archive, Francey et al. (1999) [15]; Cape
-Grim CGO5011, Krummel et al. (2026) [29]; Cape Grim CO₂ [20]; Köhler et
-al. (2006) [24]; analysis in [11].
+**O2. Every window intercept lies between −12.789 ‰ and −14.444 ‰.**
+Data: Law Dome ice and firn and Cape Grim Air Archive, Francey et al.
+(1999) [15]; Cape Grim CGO5011, Krummel et al. (2026) [29]; Cape Grim CO₂
+[20]; Köhler et al. (2006) [24]; analysis in [11]. The paper's Tables 1
+and 2, copied from the paper:
+
+Table 1. Keeling intercepts (OLS; 1σ where reported; n.r. = not reported).
+
+| Source and data | Window | N | b_K (‰) | r² |
+|---|---|---|---|---|
+| Koutsoyiannis (2024a) [26] Fig. 10, SIO four-site summary | 1977–2022 | n.r. | −13.2 ± 0.2 | n.r. |
+| SIO replication, four-site mean | 1978–2022 | 169 | −13.202 ± 0.180 | 0.991–0.994 |
+| Köhler et al. (2006) [24], Law Dome ice and firn | 1006–1993 | n.r. | −13.1 | 0.96 |
+| Replication on Francey et al. (1999) [15] Tables 2–3 | 1006–1993 | 72 | −13.063 ± 0.154 | 0.959 |
+| Same, with CGAA flasks to 1996 | 1006–1996 | 90 | −13.226 ± 0.103 | 0.976 |
+| Koutsoyiannis (2024a) [26] Fig. 14, Böhm et al. (2002) [2] atmospheric series | 1520–1997 | n.r. | −13.3 | n.r. |
+| Full CSIRO record | 1006–2025 | 101 | −13.445 ± 0.071 | 0.9873 |
+| CSIRO, from 1750 | 1750–2025 | 89 | −13.591 ± 0.075 | 0.9876 |
+| CSIRO, from 1850 | 1850–2025 | 83 | −13.739 ± 0.071 | 0.9898 |
+| CSIRO modern | 1971–2025 | 47 | −13.444 ± 0.066 | 0.9934 |
+| Cape Grim | 1978–2025 | 43 | −13.310 ± 0.068 | 0.9930 |
+| Cape Grim, pre-break | 1978–1998 | 16 | −14.444 ± 0.172 | 0.9910 |
+| Cape Grim, post-break | 1998–2025 | 28 | −12.789 ± 0.049 | 0.9969 |
+
+Table 2. Upper bounds on `f` by window, `δ_F = −28 ‰`. `f_P7`: `δ_N = −8 ‰`,
+`σ_f = σ_b/20`. `f_P8`: `δ_N = −13 ‰`, `σ_f = σ_b/15`.
+
+| Window | Span | b_K (‰) | f_P7 | f_P8 |
+|---|---|---|---|---|
+| SIO four-site summary | 1977–2022 | −13.2 ± 0.2 | 0.260 ± 0.010 | 0.013 ± 0.013 |
+| Law Dome replication | 1006–1993 | −13.063 ± 0.154 | 0.253 ± 0.008 | 0.004 ± 0.010 |
+| Law Dome with CGAA | 1006–1996 | −13.226 ± 0.103 | 0.261 ± 0.005 | 0.015 ± 0.007 |
+| Full CSIRO record | 1006–2025 | −13.445 ± 0.071 | 0.272 ± 0.004 | 0.030 ± 0.005 |
+| CSIRO, from 1750 | 1750–2025 | −13.591 ± 0.075 | 0.280 ± 0.004 | 0.039 ± 0.005 |
+| CSIRO, from 1850 | 1850–2025 | −13.739 ± 0.071 | 0.287 ± 0.004 | 0.049 ± 0.005 |
+| CSIRO modern | 1971–2025 | −13.444 ± 0.066 | 0.272 ± 0.003 | 0.030 ± 0.004 |
+| Cape Grim | 1978–2025 | −13.310 ± 0.068 | 0.266 ± 0.003 | 0.021 ± 0.005 |
+| Cape Grim, pre-break | 1978–1998 | −14.444 ± 0.172 | 0.322 ± 0.009 | 0.096 ± 0.011 |
+| Cape Grim, post-break | 1998–2025 | −12.789 ± 0.049 | 0.239 ± 0.002 | −0.014 ± 0.003 |
+| SIO replication mean | 1978–2022 | −13.202 ± 0.180 | 0.260 ± 0.009 | 0.013 ± 0.012 |
 
 **O3. CSIRO modern intercept, 1971-2025.** `b_K = −13.444 ± 0.066 ‰`
 (N = 47, `r²` = 0.9934). [11, 15, 20, 29]
