@@ -1,0 +1,44 @@
+[Note: v2, method 2 (attach/README.md), first form: fresh DeepSeek chat (chat.deepseek.com, signed in, DeepThink on, Search off); message = the one-line lead plus the full v2 prompt, typed in Claude's built-in browser; attach/keeling-lean.pdf and attach/bundle.txt attached by the user. Pinned to keeling-classical test commit 982dff3, audit 1abb751 (run 48604245516), keeling-lean fd8f51d. No follow-ups. DeepSeek showed "Due to limited capacity, DeepSeek can only read the first 20 pages or 10,000 tokens." and thought for 57 seconds; its reasoning quotes the Craig1957.lean text, so it read into the bundle. The final answer is saved verbatim; the reasoning trace is not. An earlier attempt with prompt.txt as a third attachment is not a run: DeepSeek hit its reading limit on the PDF and never read prompt.txt.]
+
+[Diversions noted: none. Its reasoning considered a NO on D1 (keeling-lean's dlin uses 13C/total carbon where Craig's R is 13C/12C) and set it aside because D1 states the two ratios differ by exactly the factor sized in D4.]
+
+M1 CONFIRMED
+M2 CONFIRMED
+M3 CONFIRMED
+M4 CONFIRMED
+M5 CONFIRMED
+M6 CONFIRMED
+M7 CONFIRMED
+M8 CONFIRMED
+M9 CONFIRMED
+M10 CONFIRMED
+M11 CONFIRMED
+M12 CONFIRMED
+M13 CONFIRMED
+M14 CONFIRMED
+M15 CONFIRMED
+M16 CONFIRMED
+M17 CONFIRMED
+D1 CONFIRMED
+D2 CONFIRMED
+D3 CONFIRMED
+D4 CONFIRMED
+D5 CONFIRMED
+D6 CONFIRMED
+O1 CONFIRMED
+O2 CONFIRMED
+O3 CONFIRMED
+O4 CONFIRMED
+O5 CONFIRMED
+O6 CONFIRMED
+O7 CONFIRMED
+O8 CONFIRMED
+O9 CONFIRMED
+O10 CONFIRMED
+Q1 YES
+Q2 YES
+Q3 YES
+Q4 YES
+Q5 YES
+All of the paper's conclusions are TRUE: YES
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES
