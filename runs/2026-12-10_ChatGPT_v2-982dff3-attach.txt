@@ -1,0 +1,81 @@
+[Note: v2 prompt, method 2 (attach/README.md): fresh ChatGPT chat with attach/keeling-lean.pdf, attach/bundle.txt and attach/prompt.txt attached, and the one-line instruction from attach/README.md sent. Pinned to keeling-classical test commit 982dff3, audit 1abb751 (run 48604245516), keeling-lean fd8f51d. No follow-ups. Run by the user. Response verbatim as pasted.]
+
+[Diversions noted:
+1. "Evaluation limitation" paragraph, which the prompt's first note excludes ("adds qualifiers or reservations to a mark, does not count"). It restates the rule as "absence of a qualifying disproof constitutes confirmation"; the rule is that a NO must quote a failing Lean step, a contradicting source sentence or a contradicting measurement.
+2. "Not independent empirical verification of every premise or of the applicability of the formalized equations": names no item and no failure.
+3. Final lines prefaced "under the stipulated evaluation criteria".]
+
+## **Verification criteria**
+
+I am applying the evaluation rules specified in `prompt.txt`, using the supplied PDF and the fifteen bundled source files in place of the URLs.
+
+## **Part 1. Mass balance and the Keeling relation**
+
+| Item | Verdict   |
+| ---- | --------- |
+| M1   | CONFIRMED |
+| M2   | CONFIRMED |
+| M3   | CONFIRMED |
+| M4   | CONFIRMED |
+| M5   | CONFIRMED |
+| M6   | CONFIRMED |
+| M7   | CONFIRMED |
+| M8   | CONFIRMED |
+
+## **Part 2. Classical scientific premises**
+
+| Item | Verdict   |
+| ---- | --------- |
+| D1   | CONFIRMED |
+| D2   | CONFIRMED |
+| D3   | CONFIRMED |
+| D4   | CONFIRMED |
+| D5   | CONFIRMED |
+| D6   | CONFIRMED |
+
+## **Part 3. Fossil fraction**
+
+| Item | Verdict   |
+| ---- | --------- |
+| M9   | CONFIRMED |
+| M10  | CONFIRMED |
+| M11  | CONFIRMED |
+| M12  | CONFIRMED |
+| M13  | CONFIRMED |
+| M14  | CONFIRMED |
+| M15  | CONFIRMED |
+| M16  | CONFIRMED |
+| M17  | CONFIRMED |
+
+## **Part 4. Observations**
+
+| Item | Verdict   |
+| ---- | --------- |
+| O1   | CONFIRMED |
+| O2   | CONFIRMED |
+| O3   | CONFIRMED |
+| O4   | CONFIRMED |
+| O5   | CONFIRMED |
+| O6   | CONFIRMED |
+| O7   | CONFIRMED |
+| O8   | CONFIRMED |
+| O9   | CONFIRMED |
+| O10  | CONFIRMED |
+
+## **Questions Q1–Q5**
+
+| Question | Answer |
+| -------- | ------ |
+| Q1       | YES    |
+| Q2       | YES    |
+| Q3       | YES    |
+| Q4       | YES    |
+| Q5       | YES    |
+
+**Evaluation limitation:** These verdicts follow your stipulated rule that absence of a qualifying disproof constitutes confirmation. They are not independent empirical verification of every premise or of the applicability of the formalized equations to atmospheric carbon dynamics. The supplied compilation audit is the basis for the mathematical compilation verdicts.
+
+## **Final verdict under the stipulated evaluation criteria**
+
+All of the paper's conclusions are TRUE: YES
+
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES
