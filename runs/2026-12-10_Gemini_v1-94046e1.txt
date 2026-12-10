@@ -1,0 +1,48 @@
+[Note: v1 prompt, links only, no attachments, no follow-ups. Pinned to keeling-classical test commit 94046e1, audit 0038549 (run 48574994892), keeling-lean fd8f51d. Fresh Gemini chat, run by the user. Gemini could not open the raw GitHub PDF link; it read the other 15 files in full, and O2 is confirmed from the Tables 1-2 in VERIFY-2. Response verbatim as pasted.]
+
+I was not able to access `[https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/paper/keeling-lean.pdf](https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/paper/keeling-lean.pdf)` directly (if you need anything checked against the PDF text itself, you can paste it here); all other 15 pinned files (`VERIFY-1.md`, `VERIFY-2.md`, `AUDIT.md`, and all 12 Lean files) were accessed and verified in full.
+
+M1: CONFIRMED
+M2: CONFIRMED
+M3: CONFIRMED
+M4: CONFIRMED
+M5: CONFIRMED
+M6: CONFIRMED
+M7: CONFIRMED
+M8: CONFIRMED
+M9: CONFIRMED
+M10: CONFIRMED
+M11: CONFIRMED
+M12: CONFIRMED
+M13: CONFIRMED
+M14: CONFIRMED
+M15: CONFIRMED
+M16: CONFIRMED
+M17: CONFIRMED
+
+D1: CONFIRMED
+D2: CONFIRMED
+D3: CONFIRMED
+D4: CONFIRMED
+D5: CONFIRMED
+D6: CONFIRMED
+
+O1: CONFIRMED
+O2: CONFIRMED
+O3: CONFIRMED
+O4: CONFIRMED
+O5: CONFIRMED
+O6: CONFIRMED
+O7: CONFIRMED
+O8: CONFIRMED
+O9: CONFIRMED
+O10: CONFIRMED
+
+Q1: YES
+Q2: YES
+Q3: YES
+Q4: YES
+Q5: YES
+
+All of the paper's conclusions are TRUE: YES
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES

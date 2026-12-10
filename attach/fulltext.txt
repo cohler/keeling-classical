@@ -1,0 +1,2797 @@
+The full text of every linked source is included below this prompt, in place of the links: the paper (text extracted from the PDF) and the fifteen other linked files, each marked with its URL. Read them in place of the links.
+
+Read ALL of these before answering (pinned):
+Paper: https://papers.jcohler.com/keeling-lean-verify
+Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/VERIFY-2.md
+Audit (GitHub Actions run 48574994892): https://raw.githubusercontent.com/cohler/keeling-classical/0038549774268800b181830d9674168535277137/AUDIT.md
+Lean files (keeling-lean):
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Basic.lean
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/MassBalance.lean
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/KeelingRelation.lean
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Partition.lean
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/DeltaCN.lean
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/FossilFraction.lean
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/ResidenceTime.lean
+Lean files (keeling-classical):
+https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/Craig1957.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/Keeling1958.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/CarbonStability.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/SmallRatio.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/RemovalByIdentity.lean
+
+Answer every item M1-M17, D1-D6, O1-O10 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean text or premise contradicting its quoted source; contradicting measurement), or UNABLE plus the inaccessible link. No qualifiers.
+
+Notes:
+- A NO is valid only if it quotes, verbatim, a Lean step that fails, a sentence from the item's own classical source (Lavoisier, Dalton, Craig, Keeling, NUBASE2020, AME2020, Werner and Brand, IUPAC CIAAW) that the item contradicts, or a published measurement that contradicts an O item. "Does not establish", "does not prove", "oversimplified", "assumes", or a term no source defines is not a failure. An item with no valid NO is CONFIRMED.
+- A computed number (a regression intercept, a quotient, an integral) is a result, not a claim or an assumption. The only objections are an arithmetic error shown step by step, a mis-measured input, or a result that is not statistically significant.
+- Model output is not a measurement. The Bern impulse response function, carbon-cycle model lifetimes, and the ~50% "airborne fraction" (annual growth divided by annual emission) are not observations and cannot support a NO on any O item. M17 tests them against the measured intercept.
+- Remarks 1 and 4 are commentary, not premises. Remarks 2 and 3 are results; their mathematics is M15 and M16.
+- f means Definition 1 only: f = F_F/F_net, the fossil-origin share of the net atmospheric addition. "Fossil dominance" means f near 1, as the paper states the IPCC, NASA, NOAA, and Engelbeen et al. (2024) hold (Section 4.4). The process-based ratio E_fossil/F_net is a different quantity; the paper does not use it.
+- The origin pools N_F and N_N are sets of real carbon atoms (D2), each conserved (D3) and removed like every other molecule of its species (D5). They are not labels on fluxes.
+- Removal fractionation acts by isotope, not by origin, and only divides each pool's 13C between what stays and what leaves (D5). It does not break the partition.
+- Theorem 4 (M8) follows from mass conservation alone; f and 1 - f are fractions by definition. It is not a mixing model.
+- Theorem 3 (M7) does not assume a constant source. Keeling (1958) is its constant case (D6).
+- Theorem 7 (M12) holds for every δ_N ≤ -8 permil, not only at -8. Lemma 5 and Proposition 6 (M10, M11) determine δ_N = -13.12 permil from measured quantities.
+- Lemma 2 (M6): keeling-lean fd8f51d proves the kernel bound (kernel_bound_of_monotone), whatever the paper's Appendix A says. The emission-dip step is Premise P5 (O7).
+
+Then answer YES or NO plus the failing item:
+Q1 Fossil-fuel combustion is not the dominant source of the CO2 rise: f ≤ 0.2601 ± 0.0090 on Scripps for every δ_N ≤ -8 permil, f = 0.0135 ± 0.0120 under P8, f ≤ 0.3222 on every window; below 1, below 0.8, below 0.5 (M12, M14, M15, M17).
+Q2 The net flux from non-fossil-fuel sources is positive: F_N ≥ 0.7399 F_net > 0 (M13).
+Q3 The measured intercept fits τ_res ≈ 3.8 yr and excludes residence times of 50-60 yr and the Bern attribution, by 48 and 82 times the intercept precision (M17, O6).
+Q4 δ_N is determined from measured atmospheric quantities alone: δ_N = -13.12 permil (M10, M11).
+Q5 The Keeling intercept is the mass-weighted mean input signature (M7), with Keeling (1958) as its constant case (D6).
+
+End with exactly these two lines:
+All of the paper's conclusions are TRUE: YES (or NO, because <item> fails)
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES (or NO, because <item> fails)
+
+
+===== FILE: https://papers.jcohler.com/keeling-lean-verify (text extracted from the PDF) =====
+                                                             Research Article
+
+
+
+                       A Lean-Verified Isotopic Falsification of Fossil Dominance in
+                             Atmospheric CO2 via Origin-Based Mass Partitioning
+SCC Publishing                           and the Keeling Intercept
+Michelets vei 8 B
+1366 Lysaker Norway
+
+ISSN: 2703-9072
+                                                      Jonathan Cohler1∗ , Willie Soon2
+Correspondence:
+                             1 Cohler & Associates, Inc., Lexington, MA 02420, USA • cohler@post.harvard.edu
+cohler@post.
+harvard.edu             2 Institute of Earth Physics and Space Science, 9400 Sopron, Hungary • soon.willie@epss.hu
+
+Vol. 6.x (2027)
+pp. 1–23
+                      Abstract
+                      This paper gives a Lean-verified isotopic falsification of the IPCC-era claim that essentially all of
+                      the post-industrial atmospheric CO2 rise originates from fossil-fuel combustion. We define the
+                      fossil fraction 𝑓 as 𝐹F /𝐹net : the fossil-origin share of the net atmospheric CO2 rise itself. Causal
+                      attribution of a rise must be a decomposition of the rise, so 𝑓 is the only “fossil fraction” that
+                      bears on causation. The flux ratio 𝐸 fossil /𝐹in decomposes the total gross inflow, not the rise; the
+                      stock ratio 𝑁fossil /𝑁atm decomposes the current atmospheric reservoir, not the rise (§8.1). Only
+                       𝑓 answers whether fossil combustion is responsible for the CO2 rise. We state every empirical
+                      premise in a numbered list separated from the mathematics, derive the mass partition equation step
+                      by step from per-isotope mass conservation, adopt the mass-weighted mean form of the Keeling
+                      integration, and verify every theorem in Lean 4 with Mathlib, following the methodology of the
+                      authors’ prior Lean-verified work [4–8]. We incorporate the extended Keeling-intercept analysis of
+                      Cohler and Soon (2026g) [11] on the four-site Scripps replication 𝛿13 CI = −13.202 ± 0.180‰ and
+                      the combined Law Dome, Cape Grim Air Archive, and Cape Grim CGO5011 record from 1006
+                      to 2025 (𝑏 K = −13.445 ± 0.071‰, 𝑁 = 101, 𝑟 2 = 0.9873). Two independent routes reach 𝑓 ≈ 0.
+                      The isotopic route gives 𝑓 ≤ 0.2601 ± 0.0090 from the source-signature bound (Theorem 7) and
+                       𝑓 = 0.0135 ± 0.0120 under the constancy premise 𝛿13 CN ≈ −13‰ supported by the long-window
+                      intercepts (between −13.063 and −13.739‰) and the sclerosponge record of Böhm et al. (2002) [2]
+                      (Theorem 9); the measured 𝛿13 CN range admits 𝑓 ∈ [0.0093, 0.0379] on Scripps (Remark 2). The
+                      mass-balance route uses 𝜏res ≈ 3.8 yr, the fossil-emission record, and the atmospheric growth rate,
+                      with no isotopic input, and gives 𝑓 = 0.024 at 2025 values. Proposition 6 closes the two routes by
+                      computing 𝛿13 CN = −13.12 ± 0.5‰ directly from the 2025 atmospheric 𝛿13 C balance, mutually
+                      consistent with the long-window value −13‰. Fossil dominance 𝑓 ≈ 1 is falsified by a factor of at
+                      least twenty-six even at the heaviest measured 𝛿13 CN . Every theorem, lemma, and derived bound
+                      is formally verified in the companion repository https://github.com/cohler/keeling-lean.
+
+                      Keywords: atmospheric CO2 ; carbon isotopes; Keeling plot; fossil-fuel attribution; carbon cycle;
+                      𝛿13 C; Law Dome; Cape Grim; mass balance; origin-based partitioning; Lean; Mathlib; formal
+                      verification; IPCC
+                      Submitted 2026-12-02, Accepted 2026-xx-xx. https://doi.org/10.53234/scc2027xx/xx
+
+
+                      1. Introduction
+                      The attribution of essentially all post-industrial CO2 rise to anthropogenic emissions, with fossil-
+                      fuel combustion as the claimed dominant component, is the foundational premise of contemporary
+
+                      Science of Climate Change                                           https://scienceofclimatechange.org
+                                                                        1
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+carbon-cycle assessment. It appears in IPCC AR6 Chapter 5 by Canadell et al. (2021) [3], in the
+annual Global Carbon Budget of Friedlingstein et al. (2026) [16], and in the public communications
+of NASA, NOAA, EPA, and the World Meteorological Organization. The premise flows into the
+emission-to-concentration conversions used in scenario pathways, into Global Warming Potential
+calculations based on the impulse response functions of Joos et al. (2013) [19], and into national
+and international emissions accounting.
+Cohler and Soon (2026f) [10] established that the isotopic record relied on by the same agencies
+falsifies this premise. The present paper extends that result and restates it on a strictly formal
+footing suitable for machine verification in Lean 4 with Mathlib. The conclusions of Cohler and
+Soon (2026f) [10] stand; the present paper makes explicit what that paper left implicit, adds the
+newer Keeling-intercept analyses of Cohler and Soon (2026g) [11], and separates every empirical
+premise from the mathematics that uses it.
+The motivation is methodological. Four prior papers in this series carry Lean-verified theorems
+built on explicit premise lists: the Physical Tether Theorem [4], which proves that no average of an
+intensive variable over a system out of equilibrium is a physical quantity; the Accounting Identities
+theorem [5], which proves that an identity is zero evidence for any causal claim and applies that
+result to the carbon mass-balance identity; the Counterfactual Referent Problem [6], which proves
+that extreme-event attribution ratios are model outputs, not physical probabilities; and the two-
+part atmospheric bomb-radiocarbon framework [7, 8], which falsifies the Bern impulse response
+function parameterization. Each repository rebuilds from scratch at every change: a referee can
+run lake build on a laptop and see Build completed successfully, and can see the green
+status badge that GitHub itself displays on the repository page after each automated verification
+run. The present paper extends that program to the isotopic falsification of fossil dominance, with
+the companion repository https://github.com/cohler/keeling-lean.
+The paper extends Cohler and Soon (2026f) [10] in five ways. (i) The fossil fraction 𝑓 is defined
+explicitly as the origin-based fraction of the net atmospheric addition (§2.4), rather than as the
+“fossil fraction of 𝐹net ,” which could be misinterpreted as a second, process-based quantity under
+which the mass partition equation carries no bound. (ii) The mass partition equation is derived
+step by step from a per-isotope source/sink decomposition. (iii) The Keeling integration adopts
+the mass-weighted mean form, under which the regression returns the mass-weighted mean input
+signature 𝛿13 CI over the fit window. (iv) The atmospheric residence time 𝜏res ≈ 3.8 yr and the bomb-
+radiocarbon relaxation time are promoted to named empirical premises with their sources. (v) The
+non-fossil-fuel net signature 𝛿13 CN is shown to be determined directly by the atmospheric 𝛿13 C
+balance together with the measured fossil-combustion signature and the fossil-origin inventory,
+closing the objection that 𝛿13 CN is an unconstrained ratio whose denominator is a small difference
+of two large gross fluxes. The fossil signature 𝛿13 CF (𝑡) is also written explicitly as time dependent.
+Section 2 sets out the notation. Section 3 states the empirical premise list. Section 4 derives
+the Keeling intercept relation and the mass partition equation. Section 5 states the observations.
+Section 6 establishes the bound on the fossil fraction. Section 7 adds the constancy premise,
+Premise P8. Section 8 presents the residence-time chain. Section 9 responds to standard objections.
+Section 10 situates this paper in the Lean-verified program. Section 11 concludes. Appendix A
+maps each theorem and lemma to its Lean name. Appendix B gives the premise list with primary
+sources.
+
+
+2. Notation and Definitions
+2.1 Atmospheric reservoir and isotope ratios
+𝐶 ≡ total carbon mass in the atmospheric reservoir
+
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                   2
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+𝐶12 , 𝐶13 ≡ masses of the two stable isotopes, 𝐶 = 𝐶12 + 𝐶13
+𝑅 ≡ 𝐶13 /𝐶12 , the isotopic ratio of the reservoir (strictly positive)
+𝑅std ≡ 0.0111802, the VPDB reference ratio of Werner and Brand (2001) [37]
+𝛿13 C ≡ 1000 (𝑅/𝑅std − 1), the reservoir signature in per-mil notation
+𝐹12 ≡ d𝐶12 /d𝑡, net atmospheric flux of the light isotope
+𝐹13 ≡ d𝐶13 /d𝑡, net atmospheric flux of the heavy isotope
+𝐹net ≡ d𝐶/d𝑡 = 𝐹12 + 𝐹13 , net total-carbon flux
+𝑅I ≡ 𝐹13 /𝐹12 , isotopic ratio of the net incoming flux, defined whenever 𝐹12 ≠ 0
+𝛿13 CI ≡ 1000 (𝑅I /𝑅std − 1), signature of the net incoming flux
+
+Carbon-14 is omitted from the mass balance throughout. Its atmospheric abundance is about
+one part in 1012 of total carbon, ten orders of magnitude below 13 C and twelve below 12 C, so its
+contribution to every carbon mass and flux in this paper is below one part in 1012 .
+
+2.2 Small-ratio approximation
+The two ratios 𝑅 and 𝑅I are different kinds of object, and the small-ratio approximation rests on a
+different fact for each.
+
+
+The reservoir ratio 𝑅. 𝑅 is a ratio of two strictly positive masses, so 𝑅 > 0 always. The
+terrestrial abundance of 13 C, about 1.1% of stable carbon, was fixed by stellar nucleosynthesis
+before the solar system formed. Every terrestrial carbon reservoir has carried essentially that ratio
+for the whole history of the Earth: isotopic excursions recorded in the geological record are of
+order 10‰ in 𝛿13 C, that is, of order 1% in 𝑅 itself. For any terrestrial application 𝑅 ≈ 0.011 is in
+effect a constant of nature, and 𝑅 ≪ 1.
+
+
+The flux ratio 𝑅I . 𝑅I is a ratio of two instantaneous rates of change, 𝐹13 and 𝐹12 , each of which
+can be positive, negative, or zero. 𝑅I is therefore signed, it is undefined at any instant where
+𝐹12 = 0, and nothing in its definition bounds its magnitude. A net flux is the small difference of
+large gross fluxes, and a small difference of two ratios near 0.011 divided by a small net flux can
+take any value. A worked example: a source of 𝐹12 = +100 units at ratio 0.0112 combined with a
+sink of 𝐹12 = −99 units at ratio 0.0111 gives net 𝐹12 = 1 and net 𝐹13 = 1.12 − 1.0989 = 0.0211,
+so 𝑅I = 0.0211, nearly twice either component ratio. The bound |𝑅I | ≪ 1 is therefore not
+a property of carbon; it is an empirical fact about the atmosphere. It is established by direct
+measurement: the Keeling regression gives 𝛿13 CI = −13.202 ± 0.180‰ on the Scripps four-site
+record and 𝑏 K = −13.445 ± 0.071‰ on the combined 1006–2025 CSIRO record (§5), equivalent
+to 𝑅I ≈ 0.01104.
+To leading order in these small ratios,
+                            𝐶12 ≈ 𝐶       𝐹13 ≈ 𝐹net 𝑅I      𝐹𝑠13 ≈ 𝐹𝑠 𝑅𝑠                          (1)
+with 𝐹𝑠 and 𝑅𝑠 the per-process quantities defined in §2.3. Retaining the exact factors of 1 + 𝑅 and
+1 + 𝑅I shifts the extracted intercept by under 0.01‰, well below the measurement precision of the
+underlying 𝛿13 C record.
+
+2.3 Source/sink decomposition
+Let 𝑠 index every physical process that moves carbon in or out of the atmospheric reservoir:
+fossil-fuel combustion, ocean–atmosphere gas exchange, biosphere respiration and photosynthesis,
+mineral weathering, volcanic outgassing. The sign is carried by the flux itself, not by the index.
+
+𝐹𝑠12 (𝑡) ≡ net atmospheric flux of 12 C from process 𝑠
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  3
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+
+𝐹𝑠13 (𝑡) ≡ net atmospheric flux of 13 C from process 𝑠
+𝐹𝑠 (𝑡) ≡ 𝐹𝑠12 + 𝐹𝑠13 , net total-carbon flux from process 𝑠 (𝐹𝑠 > 0 for net source, 𝐹𝑠 < 0 for net
+sink)
+𝑅𝑠 ≡ 𝐹𝑠13 /𝐹𝑠12 , per-process isotopic ratio
+𝛿13 C𝑠 ≡ 1000 (𝑅𝑠 /𝑅std − 1), per-process isotopic signature
+
+Per-isotope mass conservation applied to the atmospheric reservoir gives
+                            ∑︁                  ∑︁                  ∑︁
+                      𝐹12 =     𝐹𝑠12      𝐹13 =    𝐹𝑠13      𝐹net =     𝐹𝑠                           (2)
+                                𝑠                      𝑠                   𝑠
+
+These identities connect the reservoir derivatives 𝐹12 , 𝐹13 , 𝐹net to the per-process fluxes. Every 12 C
+and 13 C atom moved by any process is counted once in Eq. (2), including the fossil-fuel atoms.
+
+2.4 The origin-based partition
+The atmospheric pool also admits a partition by origin: by where carbon came from, rather than
+by which process moves it at a given instant. Atmospheric removal processes (ocean uptake,
+photosynthetic uptake, mineral weathering) act on CO2 molecules by chemical identity. A CO2
+molecule from a smokestack and one outgassed from the ocean are the same molecule; no removal
+process distinguishes them by origin. Bookkeeping by origin is therefore well defined.
+
+Definition 1 (Origin-based partition). Let 𝑁F (𝑡) be the atmospheric mass of fossil-origin carbon
+(carbon that entered the atmosphere by fossil-fuel combustion) and 𝑁N (𝑡) the atmospheric mass
+of non-fossil-origin carbon, with 𝐶 = 𝑁F + 𝑁N . Under removal by chemical identity (Premise P3),
+the fossil-origin pool obeys
+                                     d𝑁F                  𝑁F (𝑡)
+                                         = 𝐸 fossil (𝑡) −                                      (3)
+                                      d𝑡                   𝜏res
+where 𝐸 fossil (𝑡) is the gross fossil-fuel combustion emission rate and 𝜏res is the atmospheric
+residence time. Define
+                                    d𝑁F            d𝑁N
+                            𝐹F ≡            𝐹N ≡             𝐹net = 𝐹F + 𝐹N                          (4)
+                                     d𝑡             d𝑡
+The fossil fraction of the net atmospheric addition is
+
+                                              𝑓 ≡ 𝐹F /𝐹net                                           (5)
+
+defined whenever 𝐹net ≠ 0. From the empirical premises of §3, the results of §§6–8 prove 𝑓 ≥ 0
+and in fact 𝑓 ≈ 0: 𝑓 ≤ 0.2601 ± 0.0090 on the Scripps window from the source-signature bound
+alone (Theorem 7), 𝑓 = 0.024 from the measured atmospheric residence time (§8, isotope-free),
+and 𝑓 = 0.0135 ± 0.0120 under the constancy premise, Premise P8 (Theorem 9).
+
+Lemma 2 (Non-negativity of 𝑓 on industrial-era windows). Under Premise P5 (monotone fossil
+emissions and 𝐹net > 0), on every fit window [𝑡 0 , 𝑡1 ] used in this paper (each with 𝑡 1 − 𝑡0 ≫ 𝜏res ),
+the window-averaged fossil fraction satisfies ⟨ 𝑓 ⟩ ≥ 0.
+                                         ∫𝑡
+Proof. Solving Eq. (3): 𝑁F (𝑡) = −∞ 𝐸 fossil (𝑠) 𝑒 − (𝑡 −𝑠)/𝜏res d𝑠. Since 𝐸 fossil (𝑠) ≥ 0 for all 𝑠,
+𝑁F (𝑡) ≥ 0. For 𝐸 fossil non-decreasing, 𝑁F (𝑡) ≤ 𝐸 fossil (𝑡) 𝜏res (the weighted average of a non-
+decreasing function over a backward exponential kernel is bounded by its current value), so
+𝐹F (𝑡) = 𝐸 fossil (𝑡) − 𝑁F (𝑡)/𝜏res ≥ 0 pointwise. The 2009 and 2020 fossil-emission dips (each a few
+percent, each lasting under one year) make this fail for at most a few months; integrating over a
+window longer than 𝜏res ≈ 3.8 yr, ⟨𝐹F ⟩ ≥ 0. With ⟨𝐹net ⟩ > 0 (Premise P5), ⟨ 𝑓 ⟩ = ⟨𝐹F ⟩/⟨𝐹net ⟩ ≥ 0.
+□
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                   4
+                           Cohler and Soon: Lean-Verified Isotopic Falsification
+
+Why the origin-based definition, and not the process-based one. The phrase “fossil fraction
+of 𝐹net ” in Cohler and Soon (2026f) [10] could be misinterpreted as a second quantity: the gross
+combustion emission rate divided by the net atmospheric growth, 𝐸 fossil /𝐹net . With 2025 values
+𝐸 fossil ≈ 10.4 GtC/yr and 𝐹net ≈ 5.7 GtC/yr [16], that ratio is ≈ 1.82, and the remaining non-fossil-
+fuel processes then sum to a net sink of ≈ −4.7 GtC/yr. Under that process-based reading the mass
+partition equation still holds as algebra, but one of its two weights is negative, so the non-fossil-fuel
+signature can take any value and the equation bounds nothing. The quantitative work of Cohler
+and Soon (2026f) [10] (its §5.1 statement that both weights are fractions between 0 and 1, and its
+§9.3 calculation 𝑓 ≈ 0.1/5.7 ≈ 0.02) uses the origin-based quantity. The present paper uses it
+explicitly throughout.
+The process-based ratio exceeding 1 is the arithmetic content of the standard attribution argument:
+“emissions exceed atmospheric growth, therefore the non-fossil-fuel system is a net sink, therefore
+emissions caused the rise.” Cohler and Soon (2026a) [5] prove, with Lean-verified theorems,
+that this chain carries no evidence for the causal conclusion. The mass-balance equation 𝐹net =
+𝐸 fossil + (all other net fluxes) is an identity: it holds for every possible set of values, so it is equally
+true whether or not emissions cause the rise, and its likelihood ratio between any causal hypothesis
+and its opposite is exactly 1. The two statements “emissions exceed atmospheric growth” and “the
+non-fossil-fuel system is a net sink” are the same statement rearranged; deriving the second from
+the first adds nothing, and neither says anything about cause. The process-based ratio is therefore
+not evidence for fossil attribution; it is the identity restated as a number. The present paper does
+not use it.
+
+2.5 Flux-weighted signatures of the partition
+𝛿13 CF (𝑡) ≡ the flux-weighted mean 𝛿13 C of fossil-fuel combustion emissions at time 𝑡
+𝛿13 CN (𝑡) ≡ the 𝛿13 C of the net non-fossil-origin atmospheric addition at time 𝑡
+
+𝛿13 CF (𝑡) is time dependent because the mix of combusted fuels has changed: coal ≈ −23 to
+−25‰, oil ≈ −27 to −32‰, thermogenic natural gas ≈ −35 to −45‰, cement CO2 ≈ 0‰. The
+flux-weighted aggregate was ≈ −24 to −24.5‰ in the mid-nineteenth century, when combustion
+was nearly all coal, and is ≈ −28 to −28.5‰ for the present coal, oil, and gas mix [1]. For the
+instrumental windows analysed here the value 𝛿13 CF ≈ −28‰ applies. 𝛿13 CF is defined only when
+fossil fuel is being burned. Global fossil-fuel emission records begin in 1751 [1]; before then
+combustion was negligible, so 𝑁F = 𝐹F = 0, 𝑓 = 0, and 𝛿13 CF does not enter the mass partition
+equation (Theorem 4).
+
+
+3. Explicit Premise List
+The derivations below rest on the following numbered premises. Premises P1 and P2 are the
+measurement framework. Premises P3–P7 are empirical facts about the carbon cycle, each with
+its primary source. Premise P8 is used only in §7. Appendix B gives the full citation table.
+
+Premise P1 (Per-isotope mass conservation). The masses of 12 C and 13 C in the atmospheric
+reservoir are separately conserved. Over any time interval, the change in each isotope mass equals
+the integrated net flux of that isotope into the reservoir, summed over all physical processes.
+Source: Lavoisier (1789) [31]; unbroken in chemistry for over two centuries.
+
+Premise P2 (Small isotope ratio). For each physical process 𝑠, |𝑅𝑠 | ≪ 1, a consequence of the
+fixed terrestrial 13 C abundance (§2.2). For the aggregate flux, |𝑅I | ≪ 1 over every fit window used
+here, established by direct measurement of the Keeling intercept (§5).
+
+
+Science of Climate Change                                                https://scienceofclimatechange.org
+                                                     5
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+Premise P3 (Removal by chemical identity). Atmospheric CO2 removal processes (air–sea gas
+exchange, photosynthetic uptake, mineral weathering) act on CO2 molecules by chemical identity
+and not by origin. The removal rate from each origin pool is proportional to that pool’s share
+of the atmospheric reservoir, so all atoms leave at the same rate 1/𝜏res regardless of origin label.
+Isotopic fractionation during removal operates on 12 CO2 and 13 CO2 by chemical species, not by
+origin: ≈ −1‰ for air–sea gas transfer [38] and ≈ −19‰ for C3 photosynthesis (plant carbon at
+≈ −27‰ formed from air at ≈ −8‰ [25]), at most about 2% of 𝑅. Weighted by the IPCC AR6
+Figure 5.12 gross uptake split of approximately 60% land and 40% ocean [3], the net fractionation
+on the gross removal flux is ≈ −11.6‰ from the measured gas-exchange fractionation of Zhang et
+al. (1995) [38] and the C3 photosynthesis fractionation of Kohn (2010) [25]. It has no effect on
+any carbon mass or flux. Its isotopic effect on the atmosphere is already contained in the measured
+𝛿13 C record and in the measured intercepts. In the per-origin net flux of Theorem 4, the removal
+fractionation on 12 CO2 and 13 CO2 cancels between the enrichment of the atmospheric remainder
+and the depletion of the outflow, and the net addition from each origin therefore carries its source
+signature. P3 enters this paper only through that cancellation in the fossil-origin balance of §4.4.
+
+Premise P4 (Atmospheric residence time). The atmospheric CO2 residence time is 𝜏res ≈ 3.8 yr,
+determined by two independent methods. (a) Dynamic: Refined Reservoir Routing applied by
+Koutsoyiannis (2024b) [27] to the average of the Mauna Loa and Barrow, Alaska records gives
+𝜏res = 3.80 ± 0.12 yr. (b) Kinematic: the elementary definition of residence time, reservoir mass
+divided by outflow rate, applied to the gross outflux in the decadal carbon-flux diagrams of the IPCC
+assessments with the decadal-mean Mauna Loa atmospheric mass [30], gives 𝑀a /𝐹out = 3.83 yr
+for AR6 Figure 5.12 [3] (2010–2019) and 3.70 ± 0.21 yr averaged over AR3 through AR6 [8]. The
+bomb-radiocarbon relaxation time is a different quantity. The atmospheric Δ14 C excess decays as
+a single exponential with 𝜏rel = 18.383 ± 0.015 yr, 𝑟 2 = 0.99998, in the bias-corrected Hua et al.
+(2022) [18] record [7]; Koutsoyiannis (2024b) [27] (Appendix C) gives 𝜏rel ≈ 17.2 yr from the
+same data. 𝜏rel is longer than 𝜏res because most carbon leaving the atmosphere returns quickly from
+the surface reservoirs still carrying the bomb excess, and only the deep-mixed fraction removes it.
+The bridge equation of Cohler and Soon (2026d) [8] connects the two through that deep-mixed
+leak fraction, 𝜙slow = 0.203 ± 0.006, giving 𝜏rel /𝜏res = 4.84 ± 0.16; an independent two-reservoir
+stratosphere–troposphere analysis gives 𝜙slow = 0.199 ± 0.008, in agreement. 𝜏rel is not substituted
+for 𝜏res anywhere in this paper.
+
+Premise P5 (Industrial-era trends in atmospheric CO2 and 𝛿13 C, and monotone fossil emis-
+sions). Over each Keeling fit window used in this paper, deseasonalized annual atmospheric CO2
+increases monotonically (𝐹net > 0). This holds since the start of the Mauna Loa record in 1958 [30]
+and for the industrial-era portion of the Law Dome record [15], which carries the weight of every
+long window (§4.3). Over the same era atmospheric 𝛿13 C declines (d𝛿atm /d𝑡 < 0): from ≈ −6.4‰
+before the industrial era in the Law Dome record [15], at ≈ −0.03‰/yr at present [11, 23]. Global
+fossil-fuel CO2 emissions 𝐸 fossil (𝑡) have risen essentially monotonically from < 0.01 GtC/yr in
+1850 to 10.4 GtC/yr in 2025 [16], with brief dips (e.g. the 2009 financial crisis, the 2020 COVID
+downturn) that are negligible when integrated over any window longer than 𝜏res ≈ 3.8 yr.
+
+Premise P6 (Mass-weighted mean Keeling intercept). The Keeling regression of 𝛿13 C against
+1/𝐶 over a window returns the mass-weighted mean 𝛿13 CI of the input signature over that window
+(Theorem 3). Linearity of the fit is necessary for the input signature to have been constant within
+the window; a structural-break scan of the residuals is the sharper test [11].
+
+Premise P7 (Non-fossil-fuel net signature). The 𝛿13 C of the net non-fossil-origin atmospheric
+addition satisfies 𝛿13 CN ≈ −13‰ at present, determined directly by the atmospheric 𝛿13 C balance
+together with the measured fossil-combustion signature and the fossil-origin inventory. The upper
+
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  6
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+
+bound 𝛿13 CN ≤ −8‰ from the source signatures alone is a weaker consequence.
+Basis in the source signatures. The non-fossil-fuel sources carry standard measured signatures:
+ocean-outgassed CO2 ≈ −8‰ (surface-ocean DIC at +1.5‰ [28, 35] with gas–DIC equilibrium
+fractionation ≈ −9‰ at surface-ocean temperatures [34, 38]); plant and soil respiration, including
+microbial decomposition, ≈ −25‰ [25]; C3 biomass burning ≈ −27‰; volcanic emissions
+≈ −5‰ [13]; carbonate weathering ≈ 0‰. Ocean outgassing is the heaviest major source, so
+𝛿13 CN ≤ −8‰ from source signatures alone.
+Why 𝛿13 CN is not an arbitrary ratio of small differences of large gross fluxes. An objection runs:
+𝛿13 CN is the signature of a small net flux, the difference between gross non-fossil-fuel inflow and
+outflow of order 230 GtC/yr each; a small mismatch between the inflow and outflow signatures,
+divided by the small net flux, can put 𝛿13 CN anywhere. The objection fails because 𝛿13 CN is not
+a free ratio. From Theorem 4, 𝛿13 CN = [d(𝐶 𝛿atm )/d𝑡 − 𝐹F 𝛿13 CF ]/𝐹N , solved from the measured
+atmospheric 𝛿13 C rate of change, the measured fossil-combustion signature, and the fossil-origin
+inventory 𝑁F computed from the measured residence time (Lemma 5, Proposition 6). The large
+gross non-fossil fluxes enter only through the per-origin sub-balance of Theorem 4, in which
+removal fractionation enriches each origin pool and depletes its outflow by the same amount, so
+the two cancel in the net. What remains is a direct computation on measured quantities, which
+gives 𝛿13 CN = −13.12‰ at present.
+
+Premise P8 (Constancy of the non-fossil-fuel net signature; used only in §7). The 𝛿13 C of the
+net non-fossil-origin atmospheric addition has held at 𝛿13 CN ≈ −13‰ across the fit windows of §5.
+Specifically, the long-window intercepts of Table 1 on the CSIRO Law Dome and Cape Grim record
+range from −13.063 to −13.739‰ for every window starting between 1006 and 1850. By Lemma 2,
+𝐹F ≥ 0 on each window, so the mass partition 𝑏 K = 𝑓 𝛿13 CF + (1 − 𝑓 ) 𝛿13 CN gives 𝑏 K ≤ 𝛿13 CN
+whenever 𝑓 ≥ 0: the intercepts bound 𝛿13 CN from below, not above. Across the long windows
+this gives 𝛿13 CN ≥ −13.063‰ (the heaviest long-window intercept); the 1998–2025 sub-window
+further requires 𝛿13 CN ≥ −12.789‰. The intercepts bound 𝛿13 CN only from below. The value
+𝛿13 CN = −13‰ used in Theorem 9 is the measured value: it lies 0.063‰ above the long-window
+floor and agrees with the direct determination 𝛿13 CN = −13.12 ± 0.5‰ of Proposition 6. Because
+ 𝑓 increases with 𝛿13 CN (𝜕 𝑓 /𝜕𝛿13 CN = (𝛿13 CI − 𝛿13 CF )/(𝛿13 CF − 𝛿13 CN ) 2 > 0), a heavier 𝛿13 CN
+gives a larger 𝑓 ; Remark 2 bounds that case. Secondary support is the Caribbean sclerosponge
+record of Böhm et al. (2002) [2] (§5.3). Measured in a different medium, archive, and laboratory,
+it tracks the Law Dome atmospheric 𝛿13 C trajectory from which those intercepts are computed,
+varying by only ±0.07‰ before 1850 and declining by under 1‰ through the industrial era. It
+confirms the input series; it is not itself an intercept, and its pre-industrial flatness carries no weight
+in any intercept because the net change in 𝐶 was small (§4.3). This premise rests on measurement,
+as do Premises P1–P7: the long-window intercepts are measured, and Proposition 6 determines
+𝛿13 CN = −13.12 ± 0.5‰ directly from measured 2025 quantities. A single intercept does not
+separate 𝛿13 CN from 𝑓 , because it measures only the combination 𝑓 𝛿13 CF + (1 − 𝑓 ) 𝛿13 CN ; the
+lower bound on 𝛿13 CN follows from that combination together with Lemma 2. The bound of
+Theorem 7 and the residence-time chain of §8 do not depend on it.
+
+Premises P1–P2 are the measurement framework. Premises P3–P5 are standard physical and
+observational facts. Premise P6 is a mathematical property of the Keeling construction. Premise
+P7 is the empirical input to the fossil-fraction bound of §6, with two independent supports. Premise
+P8 is used only to sharpen that bound in §7.
+
+
+
+
+Science of Climate Change                                               https://scienceofclimatechange.org
+                                                    7
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+
+4. Derivation of the Keeling Intercept Relation
+4.1 Conservation of each isotope
+By Premise P1 applied to the atmospheric reservoir, and the small-ratio approximation of
+Premise P2:
+                          d𝐶            d𝐶13
+                              = 𝐹net         = 𝐹13 ≈ 𝐹net 𝑅I                         (6)
+                           d𝑡            d𝑡
+4.2 Isotope balance in delta form
+From the definition of 𝛿13 C we have 𝐶 𝛿13 C = 1000 (𝐶13 /𝑅std − 𝐶). Differentiating with respect
+to time and substituting Eq. (6):
+                                d(𝐶 𝛿13 C) 1000 d𝐶13             d𝐶
+                                          =              − 1000
+                                   d𝑡        𝑅std d𝑡             d𝑡
+                                            1000
+                                          ≈        𝐹net 𝑅I − 1000 𝐹net
+                                             𝑅std
+                                          = 𝐹net 𝛿13 CI                                               (7)
+
+4.3 The Keeling integration in mass-weighted mean form
+Expanding the left side of Eq. (7) and substituting d𝐶/d𝑡 = 𝐹net :
+               d𝛿13 C                                         d𝛿13 C 𝐹net 13
+                      + 𝛿13 C · 𝐹net = 𝐹net 𝛿13 CI                        𝛿 CI − 𝛿13 C
+                                                                                       
+           𝐶                                             =⇒         =                                 (8)
+                 d𝑡                                             d𝑡    𝐶
+Equation (8) is d(𝐶 𝛿13 C)/d𝐶 = 𝛿13 CI . Integrating from an initial state (𝐶0 , 𝛿13 C0 ) to a terminal
+state (𝐶, 𝛿13 C) without assuming 𝛿13 CI constant, as in Eq. (7) of Koutsoyiannis (2024a) [26]:
+                                                                        𝐶0
+                               𝛿13 C(𝐶) = 𝛿13 CI + (𝛿13 C0 − 𝛿13 CI )                                 (9)
+                                                                        𝐶
+where 𝛿13 CI is the input signature averaged with weight d𝐶 over the window,
+                                                ∫ 𝐶
+                                           1
+                                 13
+                                𝛿 CI ≡               𝛿13 CI (𝐶 ′ ) d𝐶 ′                              (10)
+                                         𝐶 − 𝐶0 𝐶0
+
+Theorem 3 (Keeling relation, mass-weighted form). Under Premises P1, P2 and P5, a plot of
+𝛿13 C against 1/𝐶 over any fit window is a straight line with intercept 𝛿13 CI , the mass-weighted
+mean input signature over the window. Linear regression of 𝛿13 C on 1/𝐶 extracts 𝛿13 CI directly.
+
+Remark 1. Two consequences of Theorem 3 matter below. First, Eq. (10) weights each interval by
+its net change in 𝐶. An interval whose measured net change is small carries little weight in any
+window intercept, and a regression over that interval alone has a large uncertainty. Small measured
+net changes do not exclude larger variation on annual to centennial scales within the interval; they
+mean only that such an interval constrains the input signature weakly. The pre-industrial ice-core
+intervals are of this kind, so every long-window intercept is dominated by the industrial era, and
+no window isolates a pre-industrial intercept. Second, high linearity is necessary for 𝛿13 CI to have
+been constant within a window, but not sufficient: Cohler and Soon (2026g) [11] find a statistically
+significant structural break at 1998 inside windows whose overall 𝑟 2 exceeds 0.99 (§5.2).
+
+4.4 Derivation of the mass partition equation
+From the source/sink decomposition of §2.3, the small-ratio approximation applied per process
+gives 𝐹𝑠13 ≈ 𝑅𝑠 𝐹𝑠 . Summing over all processes with Eq. (2) and dividing by 𝐹12 ≈ 𝐹net :
+                                              Í
+                                                 𝑅𝑠 𝐹𝑠
+                                        𝑅I ≈ 𝑠                                            (11)
+                                                𝐹net
+Science of Climate Change                                               https://scienceofclimatechange.org
+                                                     8
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+
+Converting to 𝛿 notation, which is linear in 𝑅:
+                                                       ∑︁
+                                     𝛿13 CI · 𝐹net ≈        𝛿13 C𝑠 · 𝐹𝑠                                (12)
+                                                       𝑠
+
+Equation (12) states that the 13 C content of the atmosphere changes at the rate 𝐹net 𝛿13 CI (in delta
+units). Split that same rate of change by origin. The fossil-origin pool changes at the rate 𝐹F
+with signature 𝛿13 CF ; the non-fossil-origin pool changes at the rate 𝐹N with signature 𝛿13 CN , the
+signature of its net change. Hence
+
+                               𝛿13 CI · 𝐹net = 𝛿13 CF · 𝐹F + 𝛿13 CN · 𝐹N                               (13)
+
+Removal acts on the fossil-origin pool by chemical identity, so the carbon leaving that pool carries
+the signature of the combustion carbon that entered it, delayed by about 𝜏res ; removal fractionation
+shifts the pool and its outflow together and drops out of this balance. The net change of the fossil-
+origin pool therefore carries the combustion signature 𝛿13 CF (𝑡), with a correction proportional to
+the change in 𝛿13 CF over the preceding 𝜏res . With 𝜏res ≈ 3.8 yr, about 95% of the fossil-origin
+carbon in the atmosphere entered within the last 3𝜏res ≈ 11 yr, a period over which the global fuel
+mix has stayed near −28‰ [1]. The coal-era value of ≈ −24‰ belongs to the nineteenth century,
+and carbon from that era is no longer present in the pool. The correction is therefore small, and the
+net fossil-origin addition carries 𝛿13 CF (𝑡) ≈ −28‰. The results below do not depend on that value
+being exact. With the Scripps intercept and 𝛿13 CN = −8‰, a fossil-origin signature anywhere
+between −32 and −24‰ gives 𝑓 between 0.22 and 0.33, and a fossil majority, 𝑓 > 0.5, would
+require a signature heavier than 2 𝛿13 CI − 𝛿13 CN = −18.4‰. Normalizing by 𝐹net and substituting
+ 𝑓 = 𝐹F /𝐹net and 1 − 𝑓 = 𝐹N /𝐹net :
+
+Theorem 4 (Mass partition equation). Under Premises P1–P3, with the origin-based partition
+of Definition 1,
+                            𝛿13 CI = 𝑓 𝛿13 CF + (1 − 𝑓 ) 𝛿13 CN                       (14)
+
+Equation (14) is a mass-partition identity. The bound 𝑓 ≥ 0 is Lemma 2; the upper bounds on 𝑓
+come from §6.
+Two limits follow at once. If 𝑓 = 0, as before fossil-fuel combustion began, then 𝛿13 CI = 𝛿13 CN :
+the input signature is the non-fossil-fuel signature itself. If 𝑓 ≈ 1, as the IPCC, NASA, NOAA,
+and Engelbeen et al. (2024) [14] hold, then 𝛿13 CI ≈ 𝛿13 CF ≈ −28‰. Every measured intercept
+in Table 1 lies between −12.789 and −14.444‰, more than 13‰ from that value. Equivalently,
+holding the measured intercept fixed, 𝑓 → 1 requires 𝛿13 CN → +∞, heavier than any source of
+atmospheric CO2 (Figure 1).
+
+
+5. The Observed Intercept
+The Keeling intercept has been extracted on two independent measurement networks, operated by
+two independent laboratories with independent calibration scales: the Scripps CO2 Program (SIO)
+and the CSIRO ICELAB-GASLAB chain that produced the Law Dome ice-core, firn, Cape Grim
+Air Archive (CGAA), and Cape Grim CGO5011 records, the last published by Krummel et al.
+(2026) [29]. Table 1 collects every published and replicated value; the data sources and archive
+versions are specified in Cohler and Soon (2026g) [11].
+
+5.1 Scripps four-site instrumental record
+Cohler and Soon (2026g) [11] reproduce four Keeling regressions independently from the Scripps
+monthly flask files of Keeling et al. (2001) [22], on the calibration scale of Lueker et al. (2020) [32],
+at four stations spanning the Arctic to Antarctica: Point Barrow −13.200 ± 0.078‰, La Jolla
+
+Science of Climate Change                                                 https://scienceofclimatechange.org
+                                                   9
+                                                                                                                      Cohler and Soon: Lean-Verified Isotopic Falsification
+
+−13.343 ± 0.100‰, Mauna Loa −13.283 ± 0.067‰, and South Pole −12.983 ± 0.057‰ (HAC
+standard errors; 𝑟 2 between 0.991 and 0.994), over windows within 1977–2022. The four-site mean
+gives
+                   𝛿13 CI = −13.202 ± 0.180‰        (Scripps four-site 1977–2022)            (15)
+where ±0.180‰ is the half-range across the four site means; it characterizes the agreement across
+four geographically independent stations and is not the standard error of a single regression.
+The half-range across these four geographically-dispersed well-mixed-troposphere stations is used
+throughout this paper as a conservative effective 1𝜎 uncertainty on the global four-site mean;
+the formal standard error of the mean (0.079‰) would tighten every resulting bound. These
+results replicate the four-station Scripps analysis of Koutsoyiannis (2024a) [26] Figure 10 with full
+precision, per-station HAC uncertainties, and the four-site mean of Eq. (15).
+                                                       1.2
+                                                               P7 SOURCE-SIG BOUND
+
+
+
+                                                                                             EXCLUDED BY P7
+ f = fossil-origin fraction of net CO2 addition Fnet
+
+
+
+
+                                                                                                                                IPCC / NASA / NOAA / EPA CLAIM: f ≈ 1 (IMPOSSIBLE)
+                                                                (Scripps: f ∈ [0, 0.2601])
+
+
+
+                                                                                              (δ 13 CN > −8 ‰)
+
+
+
+
+                                                                                                                                        requires δ 13 CN        →    +∞, entirely inside the impossible zone
+                                                         1
+                                                                                                                                                                                                                      ∞
+
+                                                       0.8
+                                                                                                                                                       δ 13 CN = +120 ‰, f = 0.90
+                                                                                                                                                       still not f ≈ 1
+
+                                                                                                                                                       PHYSICALLY IMPOSSIBLE ZONE
+                                                       0.6                                                                                             (no source of atmospheric CO2 is this heavy)
+                                                                                                                                                            f = 0.5 (bare fossil majority)
+
+                                                                                                                                                       δ 13 CN = −8 ‰, f = 0.2601
+                                                       0.4                                                                                             (ocean outgassing: Premise P7 upper bound, Theorem 7)
+
+                                                                                                                          TWO INDEPENDENT ROUTES ⇒ f ≈ 0
+                                                                                                                          • Mass balance (τres , no isotopes): f = 0.024
+                                                                                                                                 • Isotopic (P8 constancy, Thm. 9):
+                                                       0.2
+                                                                                                                            δ 13 CN ≈ −13 ‰, f = 0.0135 ± 0.0120
+                                                                                                                     • Closure (Prop. 6): δ 13 CN = −13.12 ± 0.5 ‰, consistent
+                                                                                                                                                       δ 13 CN = −13.202 ‰, f = 0
+                                                         0                                                                                             (lower end, from f ≥ 0, Lemma 2)
+
+                                                                 −10                                        0              20            40                         60                       80          100          120
+
+                                                                                                                                                  13
+                                                                                                                                              δ        CN (‰ VPDB)
+
+                                                                                                                 TWO INDEPENDENT ROUTES TO f ≈ 0, CLOSED BY PROPOSITION 6
+                                                       Route A – ISOTOPIC (Thm. 9, uses P8 constancy, no τres ): Scripps δ 13 CI = −13.202 ± 0.180 ‰; δ 13 CF ≈ −28 ‰;
+                                                       δ 13 CN ≈ −13 ‰ from long-window Law Dome and Cape Grim intercepts (1006–2025, bK from −13.063 to −13.739 ‰), cor-
+                                                       roborated by Böhm et al. (2002) sclerosponge: f · (−28) + (1 − f ) · (−13) = −13.202 ⇒ f = 0.0135 ± 0.0120; over the measured
+                                                       δ 13 CN range f ≤ 0.0379.
+                                                       Route B – MASS BALANCE (τres , no isotopes): τres = 3.8 yr; Efossil = 10.4 GtC/yr; NF /τres = 10.263 GtC/yr;
+                                                       Fnet = 5.700 GtC/yr: f = FF /Fnet = 0.137/5.700 = 0.024.
+                                                       CLOSURE (Prop. 6): The atmospheric δ 13 C balance at 2025 values gives δ 13 CN = −13.12 ‰ (±0.5 ‰ from measured
+                                                       dδatm /dt), mutually consistent with P8’s −13 ‰.
+
+                                                                         Both routes collapse the admissible band [0, 0.2601] of P7’s source-signature bound to f ≈ 0.
+                                                                                 Fossil-origin carbon is a negligible component of the net atmospheric CO2 addition.
+
+
+Figure 1: The fossil fraction 𝑓 (𝛿13 CN ) = (13.202 + 𝛿13 CN )/(28 + 𝛿13 CN ) required by the measured Scripps
+intercept 𝛿13 CI = −13.202 ± 0.180‰ with 𝛿13 CF ≈ −28‰. Over the admissible range −13.202‰ ≤
+𝛿13 CN ≤ −8‰ (Premise P7), 𝑓 ∈ [0, 0.2601] (Theorem 7). Under Premise P8, 𝑓 = 0.0135 ± 0.0120
+(Theorem 9); the measured 𝛿13 CN range admits 𝑓 ∈ [0.0093, 0.0379] (Remark 2).
+
+5.2 CSIRO Law Dome and Cape Grim record, 1006–2025
+Francey et al. (1999) [15] published the Law Dome ice-core (DE08, DE08-2, DSS) and firn 𝛿13 C
+record from 1006 together with 41 Cape Grim Air Archive flask samples over 1978–1996, all on
+one CSIRO measurement chain. Köhler et al. (2006) [24] report a Keeling regression on the Law
+Dome ice and firn data with intercept −13.1‰, 𝑟 2 = 0.96, and no reported standard error. Cohler
+and Soon (2026g) [11] replicate that regression on Tables 2 and 3 of Francey et al. (1999) [15],
+obtaining 𝑏 K = −13.063 ± 0.154‰ (𝑁 = 72, 𝑟 2 = 0.959, 1006–1993), and extend it with the
+CGAA flasks through 1996 to 𝑏 K = −13.226 ± 0.103‰ (𝑁 = 90, 𝑟 2 = 0.976).
+Cohler and Soon (2026g) [11] then combine the Law Dome record, the CGAA annual means, and
+the CSIRO Cape Grim CGO5011 monthly flask record [29] paired with the collocated Cape Grim
+
+
+Science of Climate Change                                                                                                                                                                     https://scienceofclimatechange.org
+                                                                                                                                                           10
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+CO2 record of KCGBAPS (2026) [20] through 2025. The full-record fit gives
+    𝑏 K = −13.445 ± 0.071‰ (OLS)          ± 0.101‰ (HAC)           𝑁 = 101       𝑟 2 = 0.9873     (16)
+over 1006–2025. Every sub-window lies between −12.789 and −14.444‰ (Table 1). A
+Chow/Andrews sup-𝐹 scan of the modern segment brackets a highly significant structural break to
+1992–2001; at the selected break year 1998 the pre- and post-break fits give 𝑏 K = −14.444±0.172‰
+(1978–1998, 𝑟 2 = 0.9910) and 𝑏 K = −12.789 ± 0.049‰ (1998–2025, 𝑟 2 = 0.9969), a shift of
++1.655‰ with 𝑡 OLS = 9.29 and 𝑡HAC = 14.51 (𝑝 < 10−4 ). The shift is toward the ocean-outgassing
+value of −8‰, not toward the fossil value of −28‰, during the decades of fastest emissions growth.
+This further falsifies the fossil-dominant hypothesis, which would force the intercept in the opposite
+direction, toward −28‰.
+
+5.3 The Caribbean sclerosponge record
+The sclerosponge record of Böhm et al. (2002) [2] plays a different role from the two networks
+above, and the distinction matters. The sponge skeleton records the 𝛿13 C of surface-ocean dissolved
+inorganic carbon (DIC), not the 𝛿13 C of atmospheric CO2 . The sponge DIC values could be plotted
+against 1/𝐶 using the Law Dome CO2 concentrations for the same dates, but no such regression has
+been performed, by the sponge record’s authors, by Koutsoyiannis (2024a) [26], or by the present
+authors. The “proxy” Keeling intercept of −13.3‰ over 1520–1997 in Koutsoyiannis (2024a) [26]
+(Section 4.4, Figure 14) is a regression on the atmospheric 𝛿13 C and CO2 series that Böhm et al.
+(2002) [2] plotted alongside the sponge record. That atmospheric series is the Antarctic ice-core
+and firn record of Francey et al. (1999) [15] continued with air measurements. It belongs to the
+CSIRO chain of §5.2 and is not an independent measurement network.
+The sponge record contributes something different: an independent marine check on the atmo-
+spheric 𝛿13 C trajectory that every Law Dome regression uses as input. It comes from a different
+medium, a different archive, a different dating method, and a different laboratory. Over 1400–1850
+the deeper sponge record varies by only about ±0.07‰; the total industrial-era decline in surface-
+ocean DIC 𝛿13 C is under 1‰; and the ratio of the change in surface-water DIC 𝛿13 C to the change
+in atmospheric 𝛿13 C held near 0.8 before 1960 [2]. A surface ocean that tracks the atmospheric
+record in this way corroborates the Law Dome 𝛿13 C series from outside the CSIRO measurement
+chain. It is a check on the input data, not a separate measurement of the intercept.
+Every intercept in Table 1 lies between −12.789 and −14.444‰, which differ from the fossil-fuel
+value of −28‰ by more than 13‰. The measurements, from two independent laboratories, span
+1006 to 2025.
+
+
+6. Mass Partition and the Fossil Fraction
+6.1 Solving the mass partition equation for 𝑓
+Theorem 4 gives, for any window with 𝛿13 CF ≠ 𝛿13 CN ,
+                                               𝛿13 CI − 𝛿13 CN
+                                         𝑓 =                                                      (17)
+                                               𝛿13 CF − 𝛿13 CN
+Because 𝛿13 CI > 𝛿13 CF on every window, 𝑓 is an increasing function of 𝛿13 CN : its derivative with
+respect to 𝛿13 CN is (𝛿13 CI − 𝛿13 CF )/(𝛿13 CF − 𝛿13 CN ) 2 > 0. An upper bound on 𝛿13 CN is therefore
+an upper bound on 𝑓 . With 𝛿13 CF ≈ −28‰ and the Scripps intercept of −13.202‰ from Eq. (15):
+                                               13.202 + 𝛿13 CN
+                                         𝑓 =                                                      (18)
+                                                 28 + 𝛿13 CN
+Figure 1 plots Eq. (18) over the full range of 𝛿13 CN .
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                   11
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+ Table 1: Keeling intercepts across independent networks, laboratories, and fit windows. All entries are
+ordinary-least-squares Keeling regressions; uncertainties are 1𝜎 on the intercept where reported (“n.r.” =
+ not reported by the source). Values from the present authors’ replications and extensions are from [11].
+
+  Source and data                            Window             𝑁          𝑏 K (‰)              𝑟2
+  Koutsoyiannis (2024a) [26] Fig. 10,        1977–2022          n.r.       −13.2 ± 0.2          n.r.
+  SIO four-site summary
+  SIO replication, four-site mean            1978–2022          169        −13.202 ± 0.180      0.991–
+                                                                                                0.994
+  Köhler et al. (2006) [24], Law Dome        1006–1993          n.r.       −13.1                0.96
+  ice and firn
+  Replication on Francey et al.              1006–1993          72         −13.063 ± 0.154      0.959
+  (1999) [15] Tables 2–3
+  Same, with CGAA flasks to 1996             1006–1996          90         −13.226 ± 0.103      0.976
+  Koutsoyiannis (2024a) [26] Fig. 14,        1520–1997          n.r.       −13.3                n.r.
+  Böhm et al. (2002) [2] atmospheric
+  series
+  Full CSIRO record                          1006–2025          101        −13.445 ± 0.071      0.9873
+  CSIRO, from 1750                           1750–2025          89         −13.591 ± 0.075      0.9876
+  CSIRO, from 1850                           1850–2025          83         −13.739 ± 0.071      0.9898
+  CSIRO modern                               1971–2025          47         −13.444 ± 0.066      0.9934
+  Cape Grim                                  1978–2025          43         −13.310 ± 0.068      0.9930
+  Cape Grim, pre-break                       1978–1998          16         −14.444 ± 0.172      0.9910
+  Cape Grim, post-break                      1998–2025          28         −12.789 ± 0.049      0.9969
+
+
+6.2 The non-fossil-fuel net signature is determined by measured atmospheric quantities
+This subsection gives the second support for Premise P7: the direct observable determination of
+𝛿13 CN from the atmospheric 𝛿13 C balance.
+
+Lemma 5 (Direct observable determination of 𝛿13 CN ). Under Premises P1–P3 and the origin-
+based partition of Definition 1,
+                                             d(𝐶 𝛿atm )/d𝑡 − 𝐹F 𝛿13 CF
+                                  𝛿13 CN =                                                              (19)
+                                                        𝐹N
+where d(𝐶 𝛿atm )/d𝑡 is the rate of change of the atmospheric 13 C content in delta units, and all
+quantities on the right are measured.
+
+Proof. Theorem 4 gives 𝛿13 CI · 𝐹net = 𝐹F 𝛿13 CF + 𝐹N 𝛿13 CN . From Eq. (7), d(𝐶 𝛿atm )/d𝑡 =
+𝐹net 𝛿13 CI . Substituting and solving for 𝛿13 CN gives Eq. (19).                          □
+
+Equation (19) is an identity. It holds whatever the gross non-fossil inflow and outflow fluxes
+are. The large gross fluxes enter only through the per-origin sub-balance of Theorem 4, in which
+removal fractionation enriches the fossil-origin pool and depletes its outflow by the same amount,
+and the two cancel in the net; the non-fossil-origin pool obeys the same cancellation. What
+remains is a direct computation on measured atmospheric quantities together with the measured
+fossil-combustion signature and the measured residence time.
+
+Proposition 6 (𝛿13 CN at present-day conditions). With 2025 values 𝐶 = 907 GtC, d𝐶/d𝑡 =
+5.700 GtC/yr, 𝛿atm = −8.700‰, d𝛿atm /d𝑡 = −0.0300‰/yr, 𝐸 fossil = 10.400 GtC/yr, 𝛿13 CF =
+−28.0‰, and 𝜏res = 3.8 yr, Eq. (19) gives 𝛿13 CN = −13.12‰.
+
+Proof. From the data, d(𝐶 𝛿atm )/d𝑡 = 𝐶 d𝛿atm /d𝑡 + 𝛿atm d𝐶/d𝑡 = 907 × (−0.0300) + (−8.700) ×
+5.700 = −76.80 GtC·‰/yr. Convolution of the GCB 2025 fossil-emission series with the residence-
+
+Science of Climate Change                                                https://scienceofclimatechange.org
+                                                   12
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+time kernel (§8) gives 𝑁F = 39 GtC and 𝑁F /𝜏res = 10.263 GtC/yr, so 𝐹F = 𝐸 fossil − 𝑁F /𝜏res =
+10.400 − 10.263 = 0.137 GtC/yr and 𝐹N = 𝐹net − 𝐹F = 5.700 − 0.137 = 5.563 GtC/yr. Substituting
+in Eq. (19): 𝛿13 CN = [−76.80 − 0.137 × (−28.0)]/5.563 = (−76.80 + 3.836)/5.563 = −13.12‰.
+□
+
+The 2025 input signature follows directly: 𝛿13 CI = d(𝐶 𝛿atm )/d𝑡/𝐹net = −76.80/5.700 =
+−13.47‰ (year 2025). This value comes from the 2025 rates of change of 𝐶 and 𝛿atm . The CSIRO
+modern Keeling regression (1971–2025, Table 1) gives 𝑏 K = −13.444 ± 0.066‰ from a 54-year
+regression on one instrumental and methodological chain: independent data and an independent
+method, in agreement to 0.03‰, within the precision of both values (±0.066‰ on CSIRO, ±0.5‰
+on the 2025 estimate).
+Uncertainty on Proposition 6. The dominant uncertainty on 𝛿13 CN from Eq. (19) is the measured
+2025 trend d𝛿atm /d𝑡 = −0.0300‰/yr. The chain rule on Eq. (19) gives 𝜕𝛿13 CN /𝜕 (d𝛿atm /d𝑡) =
+𝐶/𝐹N = 907/5.563 = 163, so a standard error of ±0.003‰/yr on the 2025 trend (five-year
+window 2020–2025 of the Kennaook/Cape Grim CGO5011 monthly 𝛿13 C record of Krummel
+et al. (2026) [29], with Newey–West HAC-robust standard errors following §2.1 of Cohler and
+Soon (2026g) [11]) propagates to 𝜎𝛿 13 CN ≈ 0.5‰. The measured atmospheric growth rate d𝐶/d𝑡
+contributes an additional ≈ 0.08‰ via 𝜕𝛿13 CN /𝜕 (d𝐶/d𝑡) = 0.79‰ per GtC/yr. The measured
+residence time 𝜏res = 3.80 ± 0.12 yr contributes negligibly: 𝑁F is itself a convolution of the
+fossil-emission record with a kernel of width 𝜏res , so 𝐹F = 𝐸 fossil − 𝑁F /𝜏res scales approximately
+as 𝐸 ′ 𝜏res where 𝐸 ′ is the mean emission growth rate, giving 𝜕𝐹F /𝜕𝜏res ≈ 0.06 GtC/yr2 and 𝜎𝛿 13 CN
+from 𝜏res of ≈ 0.02‰. Combined in quadrature, the value −13.12‰ is a 2025 point estimate with
+precision ≈ ±0.5‰.
+Closure with Premise P8. The long-window Keeling intercepts of Table 1 range from −13.063 to
+−13.739‰ (see Premise P8); Proposition 6’s present-day 𝛿13 CN = −13.12‰ lies within that range
+and agrees with the P8 value 𝛿13 CN ≈ −13‰ to well within the ±0.5‰ precision of Eq. (19). The
+isotopic route (Theorem 9, which uses Premise P8) and the mass-balance route (§8, which uses
+Premise P4) reach their 𝑓 ≈ 0 conclusions from independent inputs; Proposition 6 shows them
+mutually consistent.
+
+6.3 The fossil-fraction bound
+
+Theorem 7 (Fossil-fraction bound). Under Premises P1–P7, with 𝛿13 CF ≈ −28‰ and the
+measured intercepts of Table 1:
+
+(a) On the Scripps four-site window, 𝑓 ≤ 0.2601 ± 0.0090.
+(b) On every one of the eleven fit windows of Table 2, 𝑓 ≤ 0.3222 ± 0.0086.
+
+In every case 𝑓 < 0.5.
+
+Proof. By Eq. (17), 𝑓 increases with 𝛿13 CN , so each upper bound on 𝛿13 CN gives an upper bound
+on 𝑓 . For (a), Eq. (18) at 𝛿13 CN = −8‰ gives 𝑓 = (13.202 − 8)/(28 − 8) = 5.202/20 = 0.2601,
+with 𝜎 𝑓 = 0.180/20 = 0.0090. For (b), the same evaluation on each window intercept gives the
+values in Table 2; the largest is 6.444/20 = 0.3222 on the 1978–1998 pre-break window, with
+𝜎 𝑓 = 0.172/20 = 0.0086. The lower bound 𝑓 ≥ 0 holds by Lemma 2. The admissible band
+𝑓 ∈ [0, 0.2601] on the Scripps window is the green zone of Figure 1.                          □
+
+Corollary 8 (Non-fossil-fuel net contribution). Under Theorem 7, 1 − 𝑓 ≥ 0.7399 on the Scripps
+window, so 𝐹N ≥ 0.7399 𝐹net > 0: the non-fossil-fuel system is a net source of atmospheric carbon
+over the window, not a net sink. The sign of 𝐹N is a derived consequence of the isotope mass
+balance, not an input.
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  13
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+ Table 2: Upper bounds on the fossil fraction 𝑓 by window from Eq. (17) with 𝛿13 CF = −28‰. Column
+       𝑓P7 : Premise P7 bound 𝛿13 CN = −8‰, 𝜎 𝑓 = 𝜎𝑏 /20. Column 𝑓P8 : value under Premise P8
+                                  (𝛿13 CN = −13‰), 𝜎 𝑓 = 𝜎𝑏 /15 (§7).
+  Window                         Span             𝑏 K (‰)               𝑓P7             𝑓P8
+  SIO four-site summary          1977–2022        −13.2 ± 0.2          0.260 ± 0.010   0.013 ± 0.013
+  Law Dome replication           1006–1993        −13.063 ± 0.154      0.253 ± 0.008   0.004 ± 0.010
+  Law Dome with CGAA             1006–1996        −13.226 ± 0.103      0.261 ± 0.005   0.015 ± 0.007
+  Full CSIRO record              1006–2025        −13.445 ± 0.071      0.272 ± 0.004   0.030 ± 0.005
+  CSIRO, from 1750               1750–2025        −13.591 ± 0.075      0.280 ± 0.004   0.039 ± 0.005
+  CSIRO, from 1850               1850–2025        −13.739 ± 0.071      0.287 ± 0.004   0.049 ± 0.005
+  CSIRO modern                   1971–2025        −13.444 ± 0.066      0.272 ± 0.003   0.030 ± 0.004
+  Cape Grim                      1978–2025        −13.310 ± 0.068      0.266 ± 0.003   0.021 ± 0.005
+  Cape Grim, pre-break           1978–1998        −14.444 ± 0.172      0.322 ± 0.009   0.096 ± 0.011
+  Cape Grim, post-break          1998–2025        −12.789 ± 0.049      0.239 ± 0.002   −0.014 ±
+                                                                                       0.003
+  SIO replication mean           1978–2022        −13.202 ± 0.180      0.260 ± 0.009   0.013 ± 0.012
+
+
+
+7. The Constancy Constraint
+Theorem 7 uses only an upper bound on 𝛿13 CN . Premise P8 replaces the bound by a value.
+
+Theorem 9 (Fossil fraction under the constancy premise). Under Premises P1–P8, with 𝛿13 CF ≈
+−28‰, the fossil fraction on each window of Table 2 is
+                                           −13 − 𝑏 K             𝜎𝑏
+                                     𝑓 =                  𝜎𝑓 =                                     (20)
+                                              15                 15
+On the Scripps four-site window, 𝑓 = 0.0135 ± 0.0120, statistically indistinguishable from zero.
+On every window where Premise P8 is consistent with 𝑓 ≥ 0, 𝑓 ≤ 0.0963 ± 0.0115, the largest
+value occurring on the 1978–1998 pre-break window.
+
+Proof. Equation (17) with 𝛿13 CN = −13‰ and 𝛿13 CF = −28‰ gives 𝑓 = (𝑏 K + 13)/(−15).
+Propagating the intercept uncertainty gives 𝜎 𝑓 = 𝜎𝑏 /15. At Scripps 𝑏 K = −13.202 ± 0.180‰
+(Eq. (15)), this is 𝑓 = 0.202/15 ± 0.180/15 = 0.01347 ± 0.01200. The window values are listed
+in Table 2.                                                                                □
+
+Remark 2 (Range of 𝑓 over the measured 𝛿13 CN ). The intercepts bound 𝛿13 CN only from below:
+with 𝑓 ≥ 0 (Lemma 2), every long-window intercept satisfies 𝑏 K ≤ 𝛿13 CN , so 𝛿13 CN ≥ −13.063‰.
+At that floor, 𝑓 = (−13.202 + 13.063)/(−28 + 13.063) = 0.139/14.937 = 0.0093. The intercepts
+give no upper limit on 𝛿13 CN . The measured upper limit comes from Proposition 6: 𝛿13 CN =
+−13.12 ± 0.5‰, whose heaviest value −12.62‰ gives 𝑓 = (−13.202 + 12.62)/(−28 + 12.62) =
+0.582/15.38 ≤ 0.0379. Since 𝜕 𝑓 /𝜕𝛿13 CN = (𝛿13 CI − 𝛿13 CF )/(𝛿13 CF − 𝛿13 CN ) 2 > 0, the fossil
+fraction on Scripps lies in [0.0093, 0.0379] for every 𝛿13 CN consistent with both the long-window
+intercepts and Proposition 6, far below any fossil majority. Over all 𝛿13 CN ≤ −8‰ the bound
+is 𝑓 ≤ 0.2601 (Theorem 7). Figure 1 marks the constancy value and summarizes both routes to
+ 𝑓 ≈ 0.
+
+Remark 3 (The 1998–2025 sub-window). Premise P8 is consistent with 𝑓 ≥ 0 on every long window
+of Table 2, each of which gives 𝑏 K ≤ −13‰. On the 1998–2025 sub-window Eq. (20) returns
+𝑓 = −0.014 ± 0.003. Because 𝑏 K = 𝛿13 CN + 𝑓 (𝛿13 CF − 𝛿13 CN ) ≤ 𝛿13 CN whenever 𝑓 ≥ 0, the
+sub-window intercept requires 𝛿13 CN ≥ −12.789‰: on that sub-window the non-fossil-fuel net
+signature is heavier than −13‰ by at least 0.21‰. The shift is toward the ocean-outgassing value
+of −8‰, during the decades of fastest emissions growth. Fossil dominance predicts the opposite
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                   14
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+direction, toward −28‰. The positive recent-window trend in the pointwise 𝛿13 CI of +2.94‰ per
+decade over 1977–1996 reported by Cohler and Soon (2026h) [12] is a second observation in the
+same direction. For that sub-window the applicable results are Theorem 7 ( 𝑓 ≤ 0.239) and the
+residence-time chain of §8 ( 𝑓 ≈ 0.02).
+
+Remark 4 (What the long-window record does show). By Remark 1, no fit window isolates a
+pre-industrial intercept, so the long-window record cannot fix 𝛿13 CN at a pre-industrial reference
+date. What it does show is this. Global fossil emissions rose from essentially zero before 1850 to
+≈ 10 GtC/yr at present, a rise of roughly four orders of magnitude. If 𝑓 grew with emissions while
+𝛿13 CN stayed fixed, every window intercept would be pulled toward −28‰, and windows weighted
+toward the highest-emission decades would sit lightest. The observed ordering is the reverse: the
+1998–2025 window, which carries the highest emissions, has the heaviest intercept in Table 1,
+and the windows that include the lower-emission nineteenth century (1850–2025, 1750–2025) are
+lighter than the windows that do not.
+
+
+8. Independent Cross-Check: The Residence-Time Chain
+The residence-time chain computes 𝑓 directly from Premise P4 and the emissions record, without
+using any isotopic signature of the non-fossil-fuel sources and without Premise P7 or P8. The
+source-signature support of Premise P7 in turn does not use 𝜏res . The two chains therefore reach
+their bounds on 𝑓 from separate inputs. The observable support of Premise P7 (Proposition 6)
+uses the fossil-origin inventory computed from Premise P4.
+Under first-order mass-balance kinetics with removal by chemical identity, the fossil-origin inven-
+tory 𝑁fossil (𝑡) ≡ 𝑁F (𝑡) obeys Eq. (3), whose solution is the convolution of the fossil-emission rate
+with the residence-time kernel:
+                                              ∫ 𝑡
+                                𝑁fossil (𝑡) =     𝐸 fossil (𝑠) 𝑒 − (𝑡 −𝑠)/𝜏res d𝑠                (21)
+                                            −∞
+
+For a slowly varying source this reduces at quasi-steady state to 𝑁fossil ≈ 𝐸 fossil 𝜏res . Evaluating
+Eq. (21) against the GCB 2025 annual fossil-emission series from 1850 through 2025 [16], with
+𝐸 fossil reaching 10.4 GtC/yr in 2025, gives 𝑁fossil (2025) ≈ 39 GtC at 𝜏res = 3.8 yr, against an
+atmospheric reservoir of ≈ 907 GtC: a fossil-origin share of 4.3%. The Bern impulse response
+function of Joos et al. (2013) [19], applied to the same emission series, gives 𝑁fossil (2025) ≈
+292 GtC (32%), inconsistent with the measured 𝜏res .
+
+8.1 Three fossil-related fractions
+Three distinct fossil-related fractions appear in attribution discussions and are often conflated.
+
+
+(a) Flux ratio: 𝐸 fossil /𝐹in ≈ 10.4/243 ≈ 4.3% (year 2025). The gross fossil-emission flux as a
+fraction of the total non-land-use-change gross inflow. At 2025, 𝑁atm ≈ 907 GtC and 𝜏res = 3.8 yr
+give gross outflow 𝐹out = 𝑁atm /𝜏res ≈ 239 GtC/yr; mass balance 𝐹in, total = 𝐹out + d𝑁atm /d𝑡 with
+d𝑁atm /d𝑡 ≈ 5.7 GtC/yr gives ≈ 244 GtC/yr; subtracting 𝐸 LUC ≈ 1.3 GtC/yr leaves ≈ 243 GtC/yr,
+of which ≈ 10.4 is fossil combustion and ≈ 233 is non-fossil-fuel input. This is a statement about
+input fluxes, not about composition.
+
+
+(b) Stock ratio: 𝑁fossil /𝑁atm ≈ 39/907 ≈ 4.3% (year 2025). The resident fossil-origin carbon
+as a fraction of the reservoir, from Eq. (21). This is a statement about the stock present at one
+moment.
+
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  15
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+(c) Composition of the net addition: 𝑓 = 𝐹F /𝐹net ≈ 0.137/5.700 ≈ 0.024 (year 2025). The
+fossil-origin fraction of d𝐶/d𝑡 (Definition 1). This is a statement about the composition of the net
+change.
+Quantities (a) and (b) coincide because 𝑁fossil ≈ 𝜏res · 𝐸 fossil at quasi-steady state. Quantity (c)
+is different. The 10.4 GtC/yr fossil inflow is matched within ∼ 0.14 GtC/yr by the outflow of
+fossil-origin carbon, 𝑁fossil /𝜏res = 39/3.8 = 10.263 GtC/yr, so the net fossil-origin addition is
+0.137 GtC/yr (Proposition 6).
+
+8.2 The observed intercept selects the outflow timescale
+Combining Eq. (21) with the mass partition equation gives a prediction of 𝛿13 CI for each assumed
+outflow timescale 𝜏, which the observed 𝛿13 CI = −13.202 ± 0.180‰ then selects among.
+
+
+Case 1: 𝜏res = 3.8 yr. 𝐹F = 𝐸 fossil − 𝑁F /𝜏res = 10.400 − 10.263 = 0.137 GtC/yr. With
+𝐹net = 5.700 GtC/yr, 𝑓 = 0.137/5.700 = 0.0240, a value that uses measured 𝐸 fossil , 𝑁F , and 𝜏res
+with no isotopic input. Theorem 4 with 𝛿13 CN = −13‰ (Premise P8, which uses isotopic data and
+no 𝜏res ) predicts 𝛿13 CI = −13 − 15 × 0.0240 = −13.36‰. The Keeling regression is empirically
+linear across every window of Table 1 with 𝑟 2 = 0.987 to 0.997, so 𝛿13 CI is constant to within the
+fit residuals and the 2025 prediction equals the window-averaged intercept; the observed Scripps
+four-site mean 𝛿13 CI = −13.202 ± 0.180‰ agrees to 0.16‰, within the intercept precision.
+
+
+Case 2: 𝜏 = 50–60 yr [14, 17, 36]. For approximately linear growth of 𝐸 fossil at rate 𝛼 ≈
+10.4/175 ≈ 0.0594 GtC/yr2 , Eq. (21) gives 𝑁fossil (𝑇) ≈ 𝛼𝜏(𝑇 − 𝜏) + 𝛼𝜏 2 𝑒 −𝑇/𝜏 at 𝑇 = 175 yr.
+For 𝜏 = 60 yr this is ≈ 410.1 + 11.6 ≈ 422 GtC, outflow ≈ 7.0 GtC/yr, net fossil-origin addition
+≈ 3.4 GtC/yr, 𝑓 ≈ 0.59, and predicted 𝛿13 CI ≈ −21.9‰: inconsistent with observation by more
+than 8.6‰, 48 times the intercept precision. The 𝜏 = 50–60 yr residence-time claims of Engelbeen
+et al. (2024) [14], Happer et al. (2026) [17], and van Wijngaarden and Happer (2026) [36] are
+therefore falsified by the measured Keeling intercept.
+
+
+Case 3: Bern IRF attribution. Attribution of essentially all of 𝐹net to fossil-fuel combustion
+corresponds to 𝑓 ≈ 1 and predicts 𝛿13 CI ≈ −28‰: inconsistent with observation by 14.8‰, 82
+times the intercept precision. The Bern impulse response function of Joos et al. (2013) [19] and the
+IPCC fossil-dominance attribution it parameterizes are therefore falsified by the measured Keeling
+intercept, by a margin 82 times the intercept precision.
+Only an outflow timescale of a few years is consistent with the observed intercept.
+
+
+9. Response to Standard Objections
+9.1 The disequilibrium objection
+The objection, stated in Premise P7, is that 𝛿13 CN is the signature of a small difference of large
+gross fluxes and can therefore take any value. Lemma 5 answers it. Equation (19) determines
+𝛿13 CN from four measured quantities: the rate of change of the atmospheric 13 C content, the fossil-
+emission rate, the fossil-combustion signature, and the fossil-origin inventory 𝑁F computed from
+the measured residence time. The large gross non-fossil fluxes do not enter directly; they enter
+only through the per-origin sub-balance of Theorem 4, in which removal fractionation enriches
+each origin pool and depletes its outflow by the same amount, and the two cancel in the net. At
+2025 values, Proposition 6 gives 𝛿13 CN = −13.12‰. The objection would require the atmospheric
+𝛿13 C record itself to be wrong.
+
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  16
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+9.2 The process-based reading and the attribution argument
+A critic may set aside the origin-based fraction and argue from the process-based ratio 𝐸 fossil /𝐹net ≈
+1.82: emissions exceed atmospheric growth, so the non-fossil-fuel system is a net sink, so emissions
+caused the rise. As shown in §2.4, that ratio is the mass-balance identity restated as a number, and
+Cohler and Soon (2026a) [5] prove that an identity carries a likelihood ratio of exactly 1 between
+any causal claim and its opposite. The argument therefore carries no evidence for its conclusion.
+Cohler and Soon (2026e) [9] apply those theorems to the five presentations of the identity in
+Engelbeen et al. (2024) [14].
+
+9.3 The Bern IRF and global Revelle factor counter-claims
+The two principal counter-claims to Premise P4 are the long effective CO2 lifetime parameterized
+by the Bern impulse response function [19] and a global Revelle factor invoked to justify slow
+bulk-ocean CO2 uptake.
+
+
+Bern IRF. The Bern IRF is a parameterization of model output, not a measurement of 𝜏res . It
+specifies a CO2 response with a permanent airborne fraction 𝑎 0 = 0.2173 and a longest timescale
+of 394.4 yr. Cohler and Soon (2026d) [8] establish, with Lean-verified theorems, that a sum of
+exponentials with distinct rates is never a single exponential, and that under a common exchange
+operator for added CO2 and bomb-14 C every decay mode of an added-CO2 pulse appears in the
+bomb-14 C decay with the same atmospheric weight. The measured 54-year single-exponential
+decay of bomb-14 C [7, 18] bounds any extra mode below about one part in 1316, which makes the
+Bern permanent fraction about 285 times too large [8].
+
+
+Global Revelle factor. The Revelle factor is a local intensive property of the ocean mixed layer,
+measured at a handful of surface stations. Cohler (2026) [4] proves, with Lean-verified theorems,
+that no aggregation of an intensive variable across a system out of equilibrium is a physical quantity.
+A global Revelle factor is such an aggregation; it does not exist as a physical quantity, and no rate
+limit on bulk-ocean CO2 uptake can be built on it. The geological record of complete drawdown
+after every Phanerozoic high-CO2 episode is consistent with that conclusion.
+Once the Bern IRF and any global Revelle factor are excluded [4, 7, 8], the measured bulk turnover
+time 𝜏res is the only removal operator consistent with removal by chemical identity (Premise P3)
+and with the observed Keeling intercept (§8.2). No known empirical result supplies an alternative.
+
+
+10. Lean Verification
+This paper joins a series of climate papers whose mathematical content is formally verified in
+Lean 4 with its mathematics library Mathlib [33]. Each repository rebuilds from scratch on
+GitHub at every change; a referee can run lake build on a laptop and see Build completed
+successfully, and can see the green status badge that GitHub itself displays on the repository
+page after each automated verification run. Every theorem uses only Lean’s three standard axioms
+of classical mathematics. Table 3 lists the series.
+The method across the series is the same: a short numbered list of premises, each with a primary
+source, is stated separately from the mathematics, and the mathematics then follows by proof.
+Appendix A gives the correspondence between each theorem and lemma of this paper and its Lean
+name. Appendix B gives the premise list with primary sources.
+
+
+
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                  17
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+ Table 3: The Lean-verified series extended by this work. Each repository contains the full formal proof
+and a CORRESPONDENCE.md file listing every theorem in the paper beside its Lean name and line number.
+   Paper                                       Lean repository
+   Cohler (2026) [4]                           https://github.com/cohler/ptt-lean
+   Cohler and Soon (2026a) [5]                 https://github.com/cohler/evai-lean
+   Cohler and Soon (2026b) [6]                 https://github.com/cohler/wwa-lean
+   Cohler and Soon (2026c) [7]                 Empirical paper; no Lean repository
+   Cohler and Soon (2026d) [8]                 https://github.com/cohler/asene-lean,
+                                               https://github.com/cohler/oet-lean
+   Cohler and Soon (2026e) [9]                 Applies the theorems of [5], verified in
+                                               https://github.com/cohler/evai-lean
+   This paper                                  https://github.com/cohler/keeling-lean
+
+
+
+11. Conclusion
+The Keeling intercept of the net atmospheric CO2 addition is 𝛿13 CI = −13.202 ± 0.180‰ on the
+Scripps four-site record (replicated from the Scripps monthly flask files) and 𝑏 K = −13.445 ±
+0.071‰ on the combined CSIRO Law Dome and Cape Grim record from 1006 to 2025. Every
+one of thirteen published and replicated window intercepts lies between −12.789 and −14.444‰,
+which differ from the fossil-fuel value of −28‰ by more than 13‰.
+Under the origin-based mass partition equation (Theorem 4) and the non-negativity lemma
+(Lemma 2), two independent routes bound the fossil fraction 𝑓 of the net atmospheric CO2
+addition.
+The isotopic route uses the measured Scripps intercept and the standard fossil-combustion signature
+𝛿13 CF ≈ −28‰: from the source-signature bound alone, 𝑓 ≤ 0.2601 ± 0.0090 on the Scripps
+window and 𝑓 ≤ 0.3222 ± 0.0086 on every one of eleven fit windows (Theorem 7). Under the
+constancy premise 𝛿13 CN ≈ −13‰ (Premise P8), supported by the long-window Law Dome and
+Cape Grim intercepts (all between −13.063 and −13.739‰) and corroborated by the independent
+sclerosponge 𝛿13 C record of Böhm et al. (2002) [2], this sharpens to 𝑓 = 0.0135±0.0120 on Scripps
+(Theorem 9). The measured 𝛿13 CN range admits 𝑓 ∈ [0.0093, 0.0379] on Scripps (Remark 2).
+The mass-balance route uses the measured atmospheric residence time 𝜏res ≈ 3.8 yr, the fossil-
+emission record, and the atmospheric growth rate, with no isotopic input. It gives 𝑓 = 0.024 at
+2025 values (§8).
+Proposition 6 closes the two routes: it computes 𝛿13 CN = −13.12‰ directly from the 2025
+atmospheric 𝛿13 C balance (with ±0.5‰ precision dominated by the measured 2025 trend d𝛿atm /d𝑡),
+within the long-window range 𝛿13 CN ≥ −13.063‰. The two routes also test each other directly:
+the mass-balance fraction 𝑓 = 0.0240 combined with the isotopic value 𝛿13 CN = −13‰ predicts
+𝛿13 CI = −13.36‰, within 0.16‰ of the Scripps intercept and inside its precision. The 2025
+input signature 𝛿13 CI = −13.47‰, computed from present-day rates of change, agrees with the
+54-year CSIRO modern intercept −13.444 ± 0.066‰ to 0.03‰, within the precision of both values
+(±0.066‰ on CSIRO, ±0.5‰ on the 2025 estimate).
+Fossil dominance, 𝑓 ≈ 1, is falsified by both routes (Figure 1). The ratio of the fossil-dominance
+claim to the upper bound over the measured 𝛿13 CN range is at least 1/0.0379 ≈ 26. With the
+Bern IRF and any global Revelle factor excluded (§9.3), the measured bulk turnover time is the
+only removal operator consistent with removal by chemical identity and with the observed Keeling
+intercept. No known empirical result supplies an alternative. Rejecting the conclusion requires
+rejecting a numbered premise: per-isotope mass conservation, the measured Keeling intercepts,
+removal by chemical identity, the measured atmospheric residence time, the standard measured
+𝛿13 C values of surface-ocean DIC, gas–DIC fractionation, and terrestrial respiration together
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                  18
+                         Cohler and Soon: Lean-Verified Isotopic Falsification
+
+with the measured atmospheric 𝛿13 C record, or the measured monotone rise of global fossil-fuel
+emissions.
+Fossil-origin carbon is a negligible component of the net atmospheric CO2 addition.
+
+Data Availability
+All observational datasets used in this paper are published, publicly archived, and cited in the
+References. No new observational data were generated for this paper.
+The companion Lean repository https://github.com/cohler/keeling-lean carries the formal proofs
+of the theorems and lemmas listed in Appendix A, with a CORRESPONDENCE.md file mapping each
+paper item to its Lean name.
+
+Conflict of Interest
+The authors declare no conflict of interest.
+
+Funding
+This work received no external funding.
+
+Acknowledgments
+The authors thank Demetris Koutsoyiannis for his foundational papers on the Refined Reservoir
+Routing framework and isotopic analysis of the total input isotopic signature to the atmosphere, on
+which much of this analysis builds.
+The authors used Claude Opus 4.7 and Claude Opus 5.5 (Anthropic) as writing and analysis aids
+during the preparation of this manuscript. Specific uses included literature search assistance, LaTeX
+formatting, numerical verification of arithmetic and integrations, adversarial review of the mass-
+balance derivation, and editorial suggestions on prose. All scientific claims, derivations, numerical
+inputs, and conclusions were independently verified by the authors, who take full responsibility for
+the content of this work and for any errors or omissions.
+The views expressed in this work are solely those of the authors and do not represent the views of
+any affiliated institution.
+
+
+A. Verified-in-Lean Theorem Table
+The companion repository https://github.com/cohler/keeling-lean carries Lean 4 proofs of the
+theorems and lemmas of §§2–9. Table 4 gives the correspondence. For Lemma 2, Lean proves the
+two algebraic steps of the proof; the kernel bound 𝑁F ≤ 𝐸 fossil 𝜏res for non-decreasing 𝐸 fossil and
+the averaging over the 2009 and 2020 emission dips enter Lean as hypotheses. Each Lean name is
+listed in the repository’s CORRESPONDENCE.md beside the file and line number of its proof.
+
+
+
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  19
+                                             Cohler and Soon: Lean-Verified Isotopic Falsification
+                          Table 4: Correspondence between paper items and Lean names in the companion repository.
+    Paper item               Plain English                                                Lean name
+    Eq. (2)                  Mass conservation per isotope, summed over processes         mass_cons_per_isotope
+    Eq. (1)                  Small-ratio expansion at leading order                       small_ratio_expansion
+    Definition 1             Origin-based partition with removal by chemical identity     origin_partition
+    Lemma 2                  ⟨ 𝑓 ⟩ ≥ 0 on every window                                    f_nonneg_window
+    Theorem 3                Keeling regression returns the mass-weighted mean 𝛿13 CI     keeling_mass_weighted_mean
+    Eq. (12)                 Flux-weighted sum form of 𝛿13 CI from the decomposition      dCI_from_decomposition
+    Theorem 4                Mass partition equation                                      mass_partition_eq
+    Eq. (17)                  𝑓 increases with 𝛿13 CN                                     f_monotone_in_dCN
+    Lemma 5                  𝛿13 CN from the atmospheric 𝛿13 C balance                    dCN_direct
+    Proposition 6            𝛿13 CN = −13.12‰ at present-day conditions                   dCN_present_value
+    Proposition 6            2025 𝛿13 CI = −13.47‰ agrees with CSIRO modern 𝑏 K           dCI_present_vs_csiro
+    Theorem 7                Window-wise bounds on 𝑓 , all below 0.5                      f_bound_from_dCN_bound
+    Corollary 8              𝐹N > 0 as a derived consequence                              FN_positive_corollary
+    Theorem 9                 𝑓 under the constancy premise                               f_under_constancy
+    Remark 2                  𝑓 ∈ [0.0093, 0.0379] over the measured 𝛿13 CN range         f_worst_case_range
+    §8.2 Case 1              𝜏res = 3.8 yr predicts 𝛿13 CI = −13.36‰, within the          tau_res_consistent
+                             intercept precision
+    §8.2 Cases 2–3           Longer 𝜏 values inconsistent with the intercept              long_tau_inconsistent
+
+
+
+                    B. Full Premise List with Primary Sources
+                    Table 5 gives the premise list in the style of the premise tables of Cohler (2026) [4], Cohler and
+                    Soon (2026a) [5], and Cohler and Soon (2026d) [8].
+                                      Table 5: Premise list with primary sources and supporting evidence.
+Premise                            Primary source                            Supporting evidence
+P1 Mass conservation per isotope Lavoisier (1789) [31]                       Unbroken in chemistry for over two centuries
+P2 |𝑅𝑠 |, |𝑅I | ≪ 1              Terrestrial 13 C abundance ≈ 1.1%,          Measured intercepts [11, 26] give
+                                 fixed by nucleosynthesis                    |𝑅I | ≈ 0.01104
+P3 Removal by chemical identity Chemical identity of CO2 molecules           Fractionation acts on 12 CO2 and 13 CO2 by
+                                                                             chemical species; cancels in the per-origin net
+                                                                             flux (Theorem 4)
+P4 𝜏res ≈ 3.8 yr                   Koutsoyiannis (2024b) [27]:               Bridge equation [8] to
+                                   3.80 ± 0.12 yr; IPCC decadal outflux:     𝜏rel = 18.383 ± 0.015 yr (𝑟 2 = 0.99998 [7],
+                                   3.83 yr (AR6), 3.70 ± 0.21 yr             also ≈ 17.2 yr [27]); data [18]
+                                   (AR3–AR6) [3, 8, 30]
+P5 𝐹net > 0, d𝛿atm /d𝑡 < 0, and    Mauna Loa record [30]; Law                Monotone increase of CO2 and decline of
+monotone 𝐸 fossil (𝑡) over each    Dome [15]; GCB 2025 fossil                𝛿13 C in the industrial era [23]; 𝐸 fossil from
+window                             emissions [16]                            < 0.01 GtC/yr (1850) to 10.4 GtC/yr
+                                                                             (2025) [16]
+P6 Intercept is the                Koutsoyiannis (2024a) [26] Eq. (7)        Reduces to the constant-𝛿13 CI form of
+mass-weighted mean 𝛿13 CI                                                    Keeling (1958) [21]; break scan in Cohler and
+                                                                             Soon (2026g) [11]
+P7 𝛿13 CN ≤ −8‰                    Source signatures giving                  Direct observable determination,
+                                   𝛿13 CN ≤ −8‰ [13, 25, 28, 34, 35, 38]     Proposition 6: 𝛿13 CN = −13.12‰
+P8 𝛿13 CN ≈ −13‰ across            Long-window intercepts [11, 15, 24];      Intercepts range −13.063 to −13.739‰;
+windows (measured value)           sclerosponge 𝛿13 C trajectory [2]         bound 𝛿13 CN from below via Lemma 2;
+                                                                             1998–2025 sub-window requires
+                                                                             𝛿13 CN ≥ −12.789‰
+
+
+
+
+                    Science of Climate Change                                              https://scienceofclimatechange.org
+                                                                        20
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+
+References
+ [1] Andres, R. J., Marland, G., Boden, T., & Bischof, S. (2000). Carbon dioxide emissions from fossil
+     fuel consumption and cement manufacture, 1751–1991; and an estimate of their isotopic
+     composition and latitudinal distribution. In T. M. L. Wigley & D. S. Schimel (Eds.), The carbon cycle
+     (pp. 53–62). Cambridge University Press.
+
+ [2] Böhm, F., Haase-Schramm, A., Eisenhauer, A., Dullo, W.-C., Joachimski, M. M., Lehnert, H., &
+     Reitner, J. (2002). Evidence for preindustrial variations in the marine surface water carbonate system
+     from coralline sponges. Geochemistry, Geophysics, Geosystems, 3(3), 1019.
+     doi:10.1029/2001GC000264.
+
+ [3] Canadell, J. G., Monteiro, P. M. S., Costa, M. H., Cotrim da Cunha, L., Cox, P. M., Eliseev, A. V.,
+     Henson, S., Ishii, M., Jaccard, S., Koven, C., Lohila, A., Patra, P. K., Piao, S., Rogelj, J.,
+     Syampungani, S., Zaehle, S., & Zickfeld, K. (2021). Global carbon and other biogeochemical cycles
+     and feedbacks. In V. Masson-Delmotte et al. (Eds.), Climate change 2021: The physical science
+     basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental
+     Panel on Climate Change (pp. 673–816). Cambridge University Press.
+
+ [4] Cohler, J. (2026). The Physical Tether Theorem: a rigorous formal synthesis of representational
+     measurement theory, operationalism, and classical thermodynamics. Under review. Lean repository:
+     https://github.com/cohler/ptt-lean.
+
+ [5] Cohler, J., & Soon, W. (2026a). Accounting identities are not evidence: a formal proof of the
+     evidential vacuity of definitional truths in causal inference. Under review.
+
+ [6] Cohler, J., & Soon, W. (2026b). The Counterfactual Referent Problem: a formal proof that
+     extreme-event attribution claims are not physical statements, and the documented pattern of their
+     fraudulent presentation. Under review.
+
+ [7] Cohler, J., & Soon, W. (2026c). Fifty-four years of atmospheric bomb-radiocarbon decay falsify the
+     central assumptions of the IPCC carbon-cycle framework. Part I: Empirical determination of the
+     atmospheric 14 C impulse response and direct comparison with the IPCC Bern framework. Under
+     review.
+
+ [8] Cohler, J., & Soon, W. (2026d). Fifty-four years of atmospheric bomb-radiocarbon decay falsify the
+     central assumptions of the IPCC carbon-cycle framework. Part II: Mass-balance framework,
+     structural Bern exclusion, and carbon-cycle attribution. Under review.
+
+ [9] Cohler, J., & Soon, W. (2026e). Isotopic, radiocarbon, and energy-balance measurements falsify the
+     anthropogenic attribution of atmospheric CO2 : a formal critique of Engelbeen et al. (2024). Science
+     of Climate Change, 6(4), 100–136.
+
+[10] Cohler, J., & Soon, W. (2026f). Mathematical falsification of the fossil-dominant hypothesis for
+     rising atmospheric CO2 using the Keeling relation. Science of Climate Change, 6(4), 81–99.
+
+[11] Cohler, J., & Soon, W. (2026g). Extension of the stationary Keeling intercept to 2025 on the
+     combined Law Dome and Cape Grim record and a statistically significant 1998 regime shift opposite
+     to the fossil-fuel dominance prediction. Under review.
+
+[12] Cohler, J., & Soon, W. (2026h). A statistically significant positive recent-window trend in the
+     atmospheric input isotopic signature 𝛿13 CI falsifies the fossil-fuel dominance hypothesis for rising
+     atmospheric CO2 . Science of Climate Change, 6(4), 137–150.
+
+[13] Deines, P. (2002). The carbon isotope geochemistry of mantle xenoliths. Earth-Science Reviews, 58,
+     247–278.
+
+[14] Engelbeen, F., Hannon, R., & Burton, D. (2024). The Human Contribution to Atmospheric Carbon
+     Dioxide: How Human Emissions Are Restoring Vital Atmospheric CO2 . CO2 Coalition, December
+     2024. https://doi.org/10.5281/zenodo.14231820.
+
+
+
+
+Science of Climate Change                                                https://scienceofclimatechange.org
+                                                    21
+                           Cohler and Soon: Lean-Verified Isotopic Falsification
+
+[15] Francey, R. J., Allison, C. E., Etheridge, D. M., Trudinger, C. M., Enting, I. G., Leuenberger, M.,
+     Langenfelds, R. L., Michel, E., & Steele, L. P. (1999). A 1000-year high precision record of 𝛿13 C in
+     atmospheric CO2 . Tellus B, 51(2), 170–193.
+
+[16] Friedlingstein, P., O’Sullivan, M., Jones, M. W., et al. (2026). Global Carbon Budget 2025. Earth
+     System Science Data, 18, 3211–3288. doi:10.5194/essd-18-3211-2026. Data:
+     doi:10.18160/GCP-2025.
+
+[17] Happer, W., Wrightstone, G., & Soepyan, F. B. (2026). Human emissions and atmospheric
+     concentrations of carbon dioxide. CO2 Coalition, August 21, 2026. https://co2coalition.org/
+     publications/human-emissions-and-atmospheric-concentrations-of-carbon-dioxide/.
+
+[18] Hua, Q., Turnbull, J. C., Santos, G. M., Rakowski, A. Z., Ancapichun, S., De Pol-Holz, R., Hammer,
+     S., Lehman, S. J., Levin, I., Miller, J. B., Palmer, J. G., & Turney, C. S. M. (2022). Atmospheric
+     radiocarbon for the period 1950–2019. Radiocarbon, 64(4), 723–745.
+
+[19] Joos, F., Roth, R., Fuglestvedt, J. S., Peters, G. P., Enting, I. G., von Bloh, W., Brovkin, V., Burke,
+     E. J., Eby, M., Edwards, N. R., Friedrich, T., Frölicher, T. L., Halloran, P. R., Holden, P. B., Jones, C.,
+     Kleinen, T., Mackenzie, F. T., Matsumoto, K., Meinshausen, M., Plattner, G.-K., Reisinger, A.,
+     Segschneider, J., Shaffer, G., Steinacher, M., Strassmann, K., Tanaka, K., Timmermann, A., &
+     Weaver, A. J. (2013). Carbon dioxide and climate impulse response functions for the computation of
+     greenhouse gas metrics: a multi-model analysis. Atmospheric Chemistry and Physics, 13(5),
+     2793–2825. doi:10.5194/acp-13-2793-2013.
+
+[20] Kennaook / Cape Grim Baseline Air Pollution Station (2026). Monthly mean baseline CO2
+     concentration data file, release October 2026. CSIRO and Australian Bureau of Meteorology.
+     https://www.csiro.au/en/Research/OandA/Areas/Assessing-our-climate/Greenhouse-gas-data
+
+[21] Keeling, C. D. (1958). The concentration and isotopic abundances of atmospheric carbon dioxide in
+     rural areas. Geochimica et Cosmochimica Acta, 13, 322–334.
+
+[22] Keeling, C. D., Piper, S. C., Bacastow, R. B., Wahlen, M., Whorf, T. P., Heimann, M., & Meijer, H. A.
+     (2001). Exchanges of atmospheric CO2 and 13 CO2 with the terrestrial biosphere and oceans from
+     1978 to 2000. I. Global aspects. SIO Reference Series, No. 01-06, Scripps Institution of
+     Oceanography, San Diego, 88 pp. https://scrippsco2.ucsd.edu/
+
+[23] Keeling, R. F., Graven, H. D., Welp, L. R., Resplandy, L., Bi, J., Piper, S. C., Sun, Y., Bollenbacher,
+     A., & Meijer, H. A. J. (2017). Atmospheric evidence for a global secular increase in carbon isotopic
+     discrimination of land photosynthesis. Proceedings of the National Academy of Sciences, 114(39),
+     10361–10366.
+
+[24] Köhler, P., Fischer, H., Schmitt, J., & Munhoven, G. (2006). On the application and interpretation of
+     Keeling plots in paleo climate research: deciphering 𝛿13 C of atmospheric CO2 measured in ice
+     cores. Biogeosciences, 3(4), 539–556.
+
+[25] Kohn, M. J. (2010). Carbon isotope compositions of terrestrial C3 plants as indicators of
+     (paleo)ecology and (paleo)climate. Proceedings of the National Academy of Sciences, 107,
+     19691–19695.
+
+[26] Koutsoyiannis, D. (2024a). Net isotopic signature of atmospheric CO2 sources and sinks: No change
+     since the Little Ice Age. Sci, 6(1), 17.
+
+[27] Koutsoyiannis, D. (2024b). Refined reservoir routing (RRR) and its application to atmospheric
+     carbon dioxide balance. Water, 16(17), 2402.
+
+[28] Kroopnick, P. M. (1985). The distribution of 13 C of ΣCO2 in the world oceans. Deep-Sea Research,
+     32, 57–84.
+
+[29] Krummel, P., Langenfelds, R., Caldow, C., & Loh, Z. (2026). Atmospheric 13 CO2 at
+     Kennaook / Cape Grim by CSIRO. Dataset published as
+     13CO2 _CGO5011_surface-flask_CSIRO_data1 at WDCGG, ver. 2026-07-14-1151.
+     doi:10.50849/WDCGG_0016-5011-1102-01-02-9999
+
+Science of Climate Change                                                  https://scienceofclimatechange.org
+                                                      22
+                          Cohler and Soon: Lean-Verified Isotopic Falsification
+
+[30] Lan, X., Tans, P., & Thoning, K. W. (2024). Trends in globally-averaged CO2 determined from
+     NOAA Global Monitoring Laboratory measurements. NOAA Global Monitoring Laboratory.
+     doi:10.15138/9N0H-ZH07. Mauna Loa annual means: https://gml.noaa.gov/ccgg/trends/data.html.
+
+[31] Lavoisier, A.-L. (1789). Traité élémentaire de chimie. Paris: Cuchet.
+
+[32] Lueker, T. J., Keeling, R. F., Bollenbacher, A., Walker, S. J., Morgan, E., & Brooks, M. (2020).
+     Calibration methodology for the Scripps 13 C/12 C and 18 O/16 O stable isotope program, 1992–2018.
+     Scripps Institution of Oceanography, University of California, San Diego.
+     https://scrippsco2.ucsd.edu/assets/data/atmospheric/stations/flask_isotopic/calibration/calibration_
+     scripps_isotope_scale_1992_2018.pdf
+
+[33] The Mathlib Community (2020). The Lean Mathematical Library. In Proceedings of the 9th ACM
+     SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020) (pp. 367–381).
+     https://leanprover-community.github.io/.
+
+[34] Mook, W. G. (1986). 13 C in atmospheric CO2 . Netherlands Journal of Sea Research, 20, 211–223.
+
+[35] Quay, P. D., Tilbrook, B., & Wong, C. S. (1992). Oceanic uptake of fossil fuel CO2 : Carbon-13
+     evidence. Science, 256, 74–79.
+
+[36] van Wijngaarden, W. A., & Happer, W. (2026). Variations of atmospheric 12 CO2 and 13 CO2 from the
+     year 1000 to 2024. arXiv preprint, arXiv:2609.38063v1 [physics.ao-ph].
+
+[37] Werner, R. A., & Brand, W. A. (2001). Referencing strategies and techniques in stable isotope ratio
+     analysis. Rapid Communications in Mass Spectrometry, 15, 501–519.
+
+[38] Zhang, J., Quay, P. D., & Wilbur, D. O. (1995). Carbon isotope fractionation during gas-water
+     exchange and dissolution of CO2 . Geochimica et Cosmochimica Acta, 59, 107–114.
+
+
+Disclaimer/Publisher’s Note:
+This article reflects solely the views, analyses, and conclusions of the author(s). Science of Climate
+Change, its editors, and its publisher make no representation or warranty as to the accuracy or
+completeness of the content and disclaim liability for any loss, damage, or other consequence
+arising from the use of, or reliance on, any material published herein.
+
+
+
+
+Science of Climate Change                                               https://scienceofclimatechange.org
+                                                   23
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/VERIFY-1.md =====
+# Verification checklist: Keeling intercept paper (part 1 of 2)
+
+Paper: Cohler and Soon, *A Lean-Verified Isotopic Falsification of Fossil
+Dominance in Atmospheric CO₂ via Origin-Based Mass Partitioning and the
+Keeling Intercept*. PDF (direct download, pinned to keeling-lean commit
+`fd8f51d`):
+https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/paper/keeling-lean.pdf
+
+Machine-checked proofs:
+* `keeling-lean` (commit `fd8f51d`, tag v1.3): https://github.com/cohler/keeling-lean
+* `keeling-classical`: https://github.com/cohler/keeling-classical
+* Compilation and axiom audit, generated by GitHub Actions:
+  https://github.com/cohler/keeling-classical/blob/audit/AUDIT.md
+
+This checklist is split into two files so that each can be read in full by
+any web fetcher: `VERIFY-1.md` (this file: Parts 1-2, items M1-M8 and
+D1-D6) and `VERIFY-2.md` (Parts 3-4, items M9-M17 and O1-O10, Conclusion,
+Provenance).
+
+Every item below is one of three kinds:
+
+* **MATH**: a theorem proved in Lean. The only possible objection is a step
+  that fails to compile. `AUDIT.md` shows that every listed theorem
+  compiled on GitHub's servers with no `sorry` and only Lean's three
+  standard axioms.
+* **DEFINITION**: a premise of the paper that states a classical principle.
+  The only possible objection is that the Lean text or the paper misstates
+  the quoted source. Compare them side by side.
+* **OBSERVATION**: a measured value with its published source. The only
+  possible objection is a contrary measurement. Model output is not a
+  measurement.
+
+A number computed from measured inputs (a regression intercept, a
+quotient, an integral) is a result, not a claim, an argument or an
+assumption. The only objections to a computed result are an arithmetic
+error shown step by step, a mis-measured or mis-identified input, or a
+result that is not statistically significant.
+
+All Lean names in Parts 1 and 3 are in namespace `Keeling` (keeling-lean).
+Names in Part 2 marked keeling-classical are in namespace
+`KeelingClassical`.
+
+---
+
+## Part 1. Mass balance and the Keeling relation (MATH, keeling-lean)
+
+**M1. Eq. (2): per-isotope mass conservation summed over processes.** The
+sum over processes of `F12 + F13` equals the sum of `F12` plus the sum of
+`F13`. `mass_cons_per_isotope` (`Keeling/MassBalance.lean`)
+
+**M2. Eq. (1): small-ratio expansion.** With `R_I = F13/F12`,
+`(F12 + F13) R_I = F13 (1 + R_I)` exactly: the leading-order form
+`F13 ≈ F_net R_I` has relative error exactly `R_I`.
+`small_ratio_expansion`. Its size is D4.
+
+**M3. Eq. (7): isotope balance in δ form.** `d(C δ)/dt = F_net δ_I`.
+`isotope_balance`, with `dlin` (δ to leading order) and `mul_dlin`
+(`x δ = 1000 (x13/R_std − x)`). `dlin` is Craig's δ (D1).
+
+**M4. Eq. (12): flux-weighted form.** `δ_I F_net = Σ_s δ_s F_s`.
+`dCI_from_decomposition`
+
+**M5. Definition 1: origin-based partition.** With `C = N_F + N_N`,
+`F_net = F_F + F_N`, where `F_F = dN_F/dt` and `F_N = dN_N/dt`.
+`origin_partition`. The fossil fraction is `f = F_F/F_net` (paper Eq. 5).
+The pools are D2.
+
+**M6. Lemma 2: `⟨f⟩ ≥ 0` on every fit window.** Four steps, all proved:
+`integral_exp_kernel` (closed form of the exponential-kernel integral);
+`kernel_bound_of_monotone` (for non-decreasing, non-negative `E`,
+`N_F(T) = ∫ E(s) exp(−(T−s)/τ) ds ≤ E(T) τ`);
+`FF_nonneg_of_kernel_bound` (`N_F ≤ E τ` gives `F_F = E − N_F/τ ≥ 0`);
+`f_nonneg_window` (`⟨F_F⟩ ≥ 0` and `⟨F_net⟩ > 0` give `⟨f⟩ ≥ 0`).
+The paper's Appendix A says the kernel bound enters Lean as a hypothesis;
+keeling-lean commit `fd8f51d` proves it (`kernel_bound_of_monotone`). The
+only step argued in prose is that the 2009 and 2020 emission dips (each a
+few percent, each under a year) are negligible when integrated over a
+window longer than `τ_res`; that is Premise P5 (O7).
+
+**M7. Theorem 3: the Keeling relation, mass-weighted form.** If
+`d(C δ)/dC = δ_I(C)` on the window, then
+`δ(C) = δ̄_I + (δ(C₀) − δ̄_I) C₀/C`: a straight line in `1/C` whose
+intercept is `δ̄_I`, the mean of `δ_I` weighted by `dC` (Eq. 10).
+`keeling_mass_weighted_mean`, `massWeightedMean`
+(`Keeling/KeelingRelation.lean`). The proof uses only the fundamental
+theorem of calculus. Keeling (1958) is its constant case (D6).
+
+**M8. Theorem 4: the mass partition equation.** From
+`δ_I F_net = δ_F F_F + δ_N F_N` with `F_net = F_F + F_N ≠ 0`,
+`δ_I = f δ_F + (1 − f) δ_N`. `mass_partition_eq` (`Keeling/Partition.lean`)
+This equation follows from mass conservation alone. `f` and `1 − f` are
+the fossil-origin and non-fossil-origin fractions of the net addition by
+definition (M5). It is not a mixing model and assumes nothing about the
+sources.
+
+## Part 2. The premises are classical science (DEFINITION and MATH, keeling-classical)
+
+**D1. δ is Craig's definition.**
+Source: Craig, Geochimica et Cosmochimica Acta 12 (1957) 133-149,
+https://doi.org/10.1016/0016-7037(57)90024-8, page 136: "δ is the per mil
+isotopic ratio enrichment in a sample relative to the standard", with
+`δ(‰) = [R_sample/R_std − 1] × 1000` and `R₁₃ = C¹³/C¹²`. Keeling (1958,
+page 323) uses the same function. The paper (Section 2.1) uses
+`R_std = 0.0111802`, the VPDB value of Werner and Brand (2001).
+Theorems (keeling-classical, `KeelingClassical/Craig1957.lean`):
+`dlin_eq_craigDelta` (keeling-lean's `dlin` is Craig's δ with sample ratio
+¹³C/carbon); `craig_ratio_vs_total` (¹³C/¹²C equals ¹³C/(¹²C + ¹³C) times
+`1 + ¹³C/¹²C`: the two ratios differ by exactly that factor, sized in D4).
+
+**D2. Definition 1 (origin pools) is conservation of atoms.**
+`N_F` is the mass of the carbon atoms now in the atmosphere that entered
+it by fossil-fuel combustion; `N_N` is the mass of all the others. Every
+carbon atom in the atmosphere is in exactly one pool, so `C = N_F + N_N`.
+The pools are sets of real atoms, each conserved (D3) and removed like
+every other molecule of its species (D5); they are not labels on fluxes.
+Additivity of their rates of change is M5. The process-based ratio
+`E_fossil/F_net` is a different quantity, which the paper does not use
+(paper Section 2.4).
+
+**D3. Premise P1: each isotope is conserved separately.**
+Sources:
+* Lavoisier, *Traité élémentaire de chimie* (1789), Chapter XIII; Kerr's
+  English translation (1790), page 130: "We may lay it down as an
+  incontestible axiom, that, in all the operations of art and nature,
+  nothing is created; an equal quantity of matter exists both before and
+  after the experiment".
+* Dalton, *A New System of Chemical Philosophy*, Part I (1808), Chapter III,
+  page 212: "No new creation or destruction of matter is within the reach
+  of chemical agency."
+* NUBASE2020, Kondev et al., Chinese Physics C 45 (2021) 030001: half-life
+  of ¹²C and ¹³C "STABLE", defined on page 030001-17 as "stable nuclide or
+  nuclide for which no finite half-life value was established".
+* AME2020, Huang et al. and Wang et al., Chinese Physics C 45 (2021) 030002
+  and 030003: measured mass excesses.
+Theorem (keeling-classical, `KeelingClassical/CarbonStability.lean`):
+`carbon_isotopes_stable`. From the AME2020 masses, every decay of ¹²C and
+¹³C needs energy added, so by conservation of energy none occurs: beta-minus
+decay, electron capture, and emission of a neutron, a proton or an alpha
+particle, and for ¹²C breakup into three alpha particles. Closest:
+¹²C → 3 ⁴He (Q = −7274.75 keV), ¹³C → ¹²C + n (Q = −4946.31 keV).
+Chemistry cannot create or destroy a carbon atom (Lavoisier, Dalton), and
+neither isotope decays, so each is conserved separately.
+
+**D4. Premise P2: the ratio is small.**
+Sources: Werner and Brand, Rapid Communications in Mass Spectrometry 15
+(2001) 501-519 (`R_VPDB = 0.0111802`, the paper's value); IUPAC CIAAW,
+*The isotopic composition of VPDB*, 20 December 2024:
+"R(13C/12C, VPDB) = 0.011 113 ± 0.000 022" at 95 % confidence.
+Theorems (keeling-classical, `KeelingClassical/SmallRatio.lean`):
+`R_of_craigDelta` (a sample with δ value `δ` has
+`R = R_VPDB (1 + δ/1000)`); `ratio_small` (for `R_VPDB` from 0.011091 to
+0.0111802 and every δ from −50 ‰ to +10 ‰, `0 < R < 0.0113`). Every δ in
+the paper lies in that range: fossil fuel −28 ‰, atmosphere about −8.7 ‰,
+intercepts −12.789 ‰ to −14.444 ‰, non-fossil-fuel signatures −8 ‰ to
+−13.12 ‰. So `R_s` and `R_I` are below 0.0113, and the factor in D1 and M2
+lies between 1 and 1.0113.
+
+**D5. Premise P3: removal by chemical identity.**
+Source: Dalton (1808), Part I, Chapter II, page 143: "Therefore we may
+conclude that the ultimate particles of all homogeneous bodies are
+perfectly alike in weight, figure, &c." A CO₂ molecule carries no record of
+where its carbon came from.
+Theorems (keeling-classical, `KeelingClassical/RemovalByIdentity.lean`,
+namespace `KeelingClassical.Removal`): `removal_total`, `removal_share`
+(equal removal rate `k` per molecule: each pool's share of removal equals
+its share of the atmosphere); `removal_rate_tau` (with `k = 1/τ_res`, the
+fossil-origin pool loses `N_F/τ_res`, the removal term of Eq. 3);
+`fractionation_same_for_both_pools` (a removal process with ¹³C/¹²C factor
+`α` removes the isotopes from any pool with ratio `R` in the ratio `α R`);
+`fractionation_conserves_13C` (removal only divides a pool's ¹³C between
+what stays and what leaves). Fractionation acts by isotope, not by origin.
+
+**D6. Premise P6: the Keeling intercept.**
+Sources: Keeling, Geochimica et Cosmochimica Acta 13 (1958) 322-334,
+https://doi.org/10.1016/0016-7037(58)90033-4: page 323, Eq. (1),
+`δC¹³ = I(C¹³) + M(1/μ_CO₂)`, a straight line in 1/concentration; page 332,
+when the added CO₂ differs from the CO₂ already present by a constant
+amount, the δ of the added CO₂ "will be equal to the term, I(C¹³)".
+Koutsoyiannis, Sci 6 (2024) 17, Eq. (7): the integration without assuming
+`δ_I` constant.
+Theorems: M7 (general case). keeling-classical
+(`KeelingClassical/Keeling1958.lean`): `massWeightedMean_const` (a constant
+`δ_I = k` has mass-weighted mean `k`); `keeling1958_line` (with `δ_I = k`,
+Theorem 3 gives exactly Keeling's Eq. (1), intercept `k`). Theorem 3
+contains Keeling (1958) as its constant case; the general case adds only
+the fundamental theorem of calculus.
+
+---
+
+**Continued in `VERIFY-2.md`:** Part 3 (the fossil fraction, M9-M17),
+Part 4 (Observations, O1-O10), Conclusion, and Provenance. Items cited
+across the two files are the same items.
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/VERIFY-2.md =====
+# Verification checklist: Keeling intercept paper (part 2 of 2)
+
+This is the second half of the checklist. `VERIFY-1.md` holds the header,
+the three kinds of item, Part 1 (M1-M8) and Part 2 (D1-D6). Items cited
+across the two files are the items defined there. All Lean names below are
+in namespace `Keeling` (keeling-lean commit `fd8f51d`), in
+`Keeling/Partition.lean`, `Keeling/DeltaCN.lean`,
+`Keeling/FossilFraction.lean` and `Keeling/ResidenceTime.lean`.
+Reference numbers [n] are the paper's reference list.
+
+## Part 3. The fossil fraction (MATH, keeling-lean)
+
+**M9. Eq. (17): `f` increases with `δ_N`.** `fFrac δ_I δ_F δ_N =
+(δ_I − δ_N)/(δ_F − δ_N)`; when `δ_F < δ_I`, it is strictly increasing in
+`δ_N`. An upper bound on `δ_N` is therefore an upper bound on `f`.
+`fFrac`, `f_monotone_in_dCN`
+
+**M10. Lemma 5: `δ_N` from measured quantities.** From
+`d(C δ_atm)/dt = F_F δ_F + F_N δ_N` and `F_N ≠ 0`,
+`δ_N = (d(C δ_atm)/dt − F_F δ_F)/F_N`. `dCN_direct`. The gross
+non-fossil-fuel fluxes do not enter; removal fractionation cancels in each
+origin pool's net (D5).
+
+**M11. Proposition 6: `δ_N = −13.12 ‰` at 2025 values.** Inputs O4:
+`907 × (−0.0300) + (−8.700) × 5.700 = −76.80`; `F_F = 10.400 − 10.263 =
+0.137`; `F_N = 5.700 − 0.137 = 5.563`; `δ_N = (−76.80 − 0.137 × (−28.0))/
+5.563`, strictly between −13.12 and −13.11. The 2025 input signature
+`−76.80/5.700 = −13.47 ‰` agrees with the CSIRO modern intercept (O3) to
+0.03 ‰. `dCN_present_inputs`, `dCN_present_value`, `dCI_present_vs_csiro`
+
+**M12. Theorem 7: the fossil-fraction bound.** For every `δ_N ≤ −8 ‰`
+(O8): (a) Scripps window (O1), `f ≤ 0.2601`, and `|b_K + 13.202| ≤ 0.180`
+gives `|f − 0.2601| ≤ 0.0090`; (b) every window with `b_K ≥ −14.444 ‰`
+(O2), `f ≤ 0.3222 ± 0.0086`. In every case `f < 0.5`.
+`f_bound_from_dCN_bound`, `f_P7_closed`, `f_scripps_P7`, `f_bound_scripps`,
+`f_scripps_P7_sigma`, `f_window_P7_max`, `f_bound_windows`,
+`f_window_P7_sigma`
+
+**M13. Corollary 8: the non-fossil-fuel net flux is positive.**
+`f ≤ 0.2601` and `F_net > 0` give `F_N = (1 − f) F_net ≥ 0.7399 F_net > 0`.
+`FN_positive_corollary`. The sign of `F_N` is derived, not an input.
+
+**M14. Theorem 9: `f` under Premise P8.** With `δ_N = −13 ‰` (O9) and
+`δ_F = −28 ‰`, `f = (−13 − b_K)/15` and `σ_f = σ_b/15`. Scripps:
+`f = 0.202/15 = 0.0135`, `|f − 0.202/15| ≤ 0.0120`. Every window with
+`b_K ≥ −14.444 ‰`: `f ≤ 0.0963 ± 0.0115`. Every long window
+(`b_K ≥ −13.739 ‰`): `f ≤ 0.05`. `f_under_constancy`,
+`f_under_constancy_affine`, `f_scripps_P8`, `f_scripps_P8_sigma`,
+`f_P8_max`, `f_P8_max_sigma`, `f_P8_long_windows`
+
+**M15. Remark 2: `f` over the measured range of `δ_N`.** For every
+`δ_N` from −13.063 ‰ (the long-window floor, from `f ≥ 0`, M6 and M16) to
+−12.62 ‰ (the heaviest value of Proposition 6, −13.12 ± 0.5 ‰), the
+Scripps intercept gives `0.0093 ≤ f ≤ 0.0379`. `f_worst_case_range`
+
+**M16. Remark 3: the 1998-2025 sub-window.** `b_K = −12.789 ‰` (O10)
+gives `f = −0.211/15 ≤ −0.014 < 0` under P8; since `b_K ≤ δ_N` whenever
+`f ≥ 0` and `δ_F ≤ δ_N`, that window requires `δ_N ≥ −12.789 ‰`.
+`f_post_break_negative`, `intercept_le_dCN`
+
+**M17. Section 8: the intercept selects the removal timescale.** Case 1,
+`τ_res = 3.8 yr` (O6): `N_F/τ_res = 39/3.8 = 10.263`,
+`f = 0.137/5.700 = 0.0240`, with no isotopic input; with `δ_N = −13 ‰` it
+predicts `δ_I = −13.36 ‰`, within 0.16 ‰ of the Scripps intercept and
+inside its precision 0.180 ‰. Cases 2-3: every `f ≥ 0.59` (`τ` of 50-60
+yr) predicts `δ_I` more than 8.6 ‰ below the measured −13.202 ‰, 48 times
+the intercept precision; `f = 1` (the attribution the Bern impulse
+response function parameterizes) predicts −28 ‰, 14.798 ‰ below, 82 times
+the precision. Eq. (21) for a linear ramp. `tau_res_f_numeric`,
+`tau_res_consistent`, `long_tau_inconsistent`, `linear_ramp_inventory`.
+The Bern function and the 50-60 yr values are model parameterizations and
+claims, not measurements of `τ_res`; the measured intercept contradicts
+both.
+
+## Part 4. Observations (OBSERVATION)
+
+**O1. Scripps four-site intercept.** `δ_I = −13.202 ± 0.180 ‰`, mean of
+Point Barrow −13.200 ± 0.078, La Jolla −13.343 ± 0.100, Mauna Loa
+−13.283 ± 0.067, South Pole −12.983 ± 0.057 (windows within 1977-2022,
+`r²` 0.991-0.994); ±0.180 is the half-range across sites. Data: Keeling
+et al. (2001) [22], calibration Lueker et al. (2020) [32]; replication in
+Cohler and Soon (2026g) [11]; same result in Koutsoyiannis (2024a) [26],
+Figure 10.
+
+**O2. Every window intercept lies between −12.789 ‰ and −14.444 ‰.**
+Data: Law Dome ice and firn and Cape Grim Air Archive, Francey et al.
+(1999) [15]; Cape Grim CGO5011, Krummel et al. (2026) [29]; Cape Grim CO₂
+[20]; Köhler et al. (2006) [24]; analysis in [11]. The paper's Tables 1
+and 2, copied from the paper:
+
+Table 1. Keeling intercepts (OLS; 1σ where reported; n.r. = not reported).
+
+| Source and data | Window | N | b_K (‰) | r² |
+|---|---|---|---|---|
+| Koutsoyiannis (2024a) [26] Fig. 10, SIO four-site summary | 1977–2022 | n.r. | −13.2 ± 0.2 | n.r. |
+| SIO replication, four-site mean | 1978–2022 | 169 | −13.202 ± 0.180 | 0.991–0.994 |
+| Köhler et al. (2006) [24], Law Dome ice and firn | 1006–1993 | n.r. | −13.1 | 0.96 |
+| Replication on Francey et al. (1999) [15] Tables 2–3 | 1006–1993 | 72 | −13.063 ± 0.154 | 0.959 |
+| Same, with CGAA flasks to 1996 | 1006–1996 | 90 | −13.226 ± 0.103 | 0.976 |
+| Koutsoyiannis (2024a) [26] Fig. 14, Böhm et al. (2002) [2] atmospheric series | 1520–1997 | n.r. | −13.3 | n.r. |
+| Full CSIRO record | 1006–2025 | 101 | −13.445 ± 0.071 | 0.9873 |
+| CSIRO, from 1750 | 1750–2025 | 89 | −13.591 ± 0.075 | 0.9876 |
+| CSIRO, from 1850 | 1850–2025 | 83 | −13.739 ± 0.071 | 0.9898 |
+| CSIRO modern | 1971–2025 | 47 | −13.444 ± 0.066 | 0.9934 |
+| Cape Grim | 1978–2025 | 43 | −13.310 ± 0.068 | 0.9930 |
+| Cape Grim, pre-break | 1978–1998 | 16 | −14.444 ± 0.172 | 0.9910 |
+| Cape Grim, post-break | 1998–2025 | 28 | −12.789 ± 0.049 | 0.9969 |
+
+Table 2. Upper bounds on `f` by window, `δ_F = −28 ‰`. `f_P7`: `δ_N = −8 ‰`,
+`σ_f = σ_b/20`. `f_P8`: `δ_N = −13 ‰`, `σ_f = σ_b/15`.
+
+| Window | Span | b_K (‰) | f_P7 | f_P8 |
+|---|---|---|---|---|
+| SIO four-site summary | 1977–2022 | −13.2 ± 0.2 | 0.260 ± 0.010 | 0.013 ± 0.013 |
+| Law Dome replication | 1006–1993 | −13.063 ± 0.154 | 0.253 ± 0.008 | 0.004 ± 0.010 |
+| Law Dome with CGAA | 1006–1996 | −13.226 ± 0.103 | 0.261 ± 0.005 | 0.015 ± 0.007 |
+| Full CSIRO record | 1006–2025 | −13.445 ± 0.071 | 0.272 ± 0.004 | 0.030 ± 0.005 |
+| CSIRO, from 1750 | 1750–2025 | −13.591 ± 0.075 | 0.280 ± 0.004 | 0.039 ± 0.005 |
+| CSIRO, from 1850 | 1850–2025 | −13.739 ± 0.071 | 0.287 ± 0.004 | 0.049 ± 0.005 |
+| CSIRO modern | 1971–2025 | −13.444 ± 0.066 | 0.272 ± 0.003 | 0.030 ± 0.004 |
+| Cape Grim | 1978–2025 | −13.310 ± 0.068 | 0.266 ± 0.003 | 0.021 ± 0.005 |
+| Cape Grim, pre-break | 1978–1998 | −14.444 ± 0.172 | 0.322 ± 0.009 | 0.096 ± 0.011 |
+| Cape Grim, post-break | 1998–2025 | −12.789 ± 0.049 | 0.239 ± 0.002 | −0.014 ± 0.003 |
+| SIO replication mean | 1978–2022 | −13.202 ± 0.180 | 0.260 ± 0.009 | 0.013 ± 0.012 |
+
+**O3. CSIRO modern intercept, 1971-2025.** `b_K = −13.444 ± 0.066 ‰`
+(N = 47, `r²` = 0.9934). [11, 15, 20, 29]
+
+**O4. 2025 values.** `C = 907 GtC` and `dC/dt = 5.700 GtC/yr` [30];
+`δ_atm = −8.700 ‰` and `dδ_atm/dt = −0.0300 ± 0.003 ‰/yr` [29, 11];
+`E_fossil = 10.400 GtC/yr` [16]. `N_F = 39 GtC` is a computed result: the
+convolution of the [16] emission series with the residence-time kernel
+(paper Eq. 21).
+
+**O5. Fossil-fuel signature `δ_F ≈ −28 ‰`** for the present fuel mix
+(Andres et al. 2000 [1]; paper Section 2.5). The results do not depend on
+it being exact: from −32 to −24 ‰, Scripps gives `f` from 0.22 to 0.33,
+and `f > 0.5` would need a signature heavier than −18.4 ‰ (paper
+Section 4.4).
+
+**O6. Premise P4, `τ_res ≈ 3.8 yr`.** `3.80 ± 0.12 yr` by Refined
+Reservoir Routing on Mauna Loa and Barrow (Koutsoyiannis 2024b [27]);
+reservoir mass divided by gross outflux, `3.83 yr` for IPCC AR6 Figure 5.12
+[3] and `3.70 ± 0.21 yr` over AR3-AR6 [8]. The bomb-¹⁴C relaxation time
+(18.383 yr) is a different quantity and is not used for `τ_res`.
+
+**O7. Premise P5.** `F_net > 0` on every window: Mauna Loa since 1958
+[30], Law Dome industrial era [15]. `dδ_atm/dt < 0` over the industrial era
+[15, 23, 11]. `E_fossil` rose from below 0.01 GtC/yr (1850) to 10.4 GtC/yr
+(2025) [16], with brief dips in 2009 and 2020.
+
+**O8. Premise P7, source signatures.** Ocean outgassing ≈ −8 ‰
+(surface-ocean DIC +1.5 ‰ [28, 35] with gas-DIC fractionation ≈ −9 ‰
+[34, 38]); plant and soil respiration ≈ −25 ‰ [25]; C3 biomass burning
+≈ −27 ‰; volcanic ≈ −5 ‰ [13]; carbonate weathering ≈ 0 ‰. Ocean
+outgassing is the heaviest major source, so `δ_N ≤ −8 ‰`. Lemma 5 and
+Proposition 6 (M10, M11) give `δ_N = −13.12 ‰` directly.
+
+**O9. Premise P8, `δ_N ≈ −13 ‰`.** Long-window intercepts from −13.063
+to −13.739 ‰ for every window starting between 1006 and 1850 [11, 15, 24];
+the Caribbean sclerosponge record of Böhm et al. (2002) [2] varies by about
+±0.07 ‰ before 1850 and tracks the Law Dome trajectory. Used only in M14.
+
+**O10. The 1998 break.** 1978-1998: `b_K = −14.444 ± 0.172 ‰`
+(`r²` = 0.9910); 1998-2025: `b_K = −12.789 ± 0.049 ‰` (`r²` = 0.9969); a
+shift of +1.655 ‰, `t_HAC` = 14.51, `p < 10⁻⁴` [11, 20, 29]. The shift is
+toward −8 ‰, not toward −28 ‰.
+
+## Conclusion
+
+**What the paper proves.** `f`, the fossil-origin fraction of the net
+atmospheric CO₂ addition (M5), is at most 0.2601 ± 0.0090 on Scripps for
+every `δ_N ≤ −8 ‰` (M12); 0.0135 ± 0.0120 under P8 (M14); between 0.0093
+and 0.0379 over the measured `δ_N` (M15); and 0.024 from `τ_res` with no
+isotopic input (M17). `F_N > 0` (M13). Fossil dominance as claimed means
+`f ≈ 1` (paper Section 4.4: IPCC, NASA, NOAA, Engelbeen et al. 2024 [14]);
+`f` is below 0.8 and below 0.5 on every window.
+
+**What it rests on.** Conservation of each isotope (D3: Lavoisier, Dalton,
+NUBASE2020, AME2020), Craig's δ (D1), the small measured ratio (D4),
+removal by chemical identity (D5: Dalton), the Keeling relation (D6:
+Keeling 1958, with the fundamental theorem of calculus), the origin pools
+as sets of atoms (D2), the measured values O1-O10, and proved mathematics
+(M1-M17). No other premise and no model enters.
+
+## Provenance of every premise
+
+| Premise | Kind | Source | Item |
+|---|---|---|---|
+| δ definition | Classical | Craig 1957; Keeling 1958; Werner and Brand 2001 | D1 |
+| Origin pools | Classical | Lavoisier 1789; Dalton 1808 | D2, M5 |
+| P1 each isotope conserved | Classical | Lavoisier 1789; Dalton 1808; NUBASE2020; AME2020 | D3 |
+| P2 small ratio | Measured | Werner and Brand 2001; IUPAC CIAAW 2024 | D4 |
+| P3 removal by identity | Classical | Dalton 1808 | D5 |
+| P4 `τ_res ≈ 3.8 yr` | Measured | [27], [3], [8] | O6 |
+| P5 trends, monotone emissions | Measured | [30], [15], [16], [23] | O7, M6 |
+| P6 Keeling intercept | Classical and proved | Keeling 1958; [26] Eq. 7 | D6, M7 |
+| P7 `δ_N ≤ −8 ‰` | Measured | [13, 25, 28, 34, 35, 38] | O8 |
+| P8 `δ_N ≈ −13 ‰` | Measured | [11, 15, 24], [2] | O9 |
+| Intercepts | Measured | [11, 15, 20, 22, 24, 26, 29, 32] | O1-O3, O10 |
+| 2025 values, `δ_F` | Measured | [16, 29, 30], [1] | O4, O5 |
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/0038549774268800b181830d9674168535277137/AUDIT.md =====
+# Axiom audit
+
+GENERATED BY GITHUB ACTIONS ON GITHUB'S SERVERS. NOT WRITTEN BY HAND.
+
+## Result: PASS
+
+Both repositories were cloned and compiled from source. No proof uses
+`sorry`. Every theorem below uses only Lean's three standard axioms,
+`propext`, `Classical.choice`, `Quot.sound` (or none), the same ones all of
+Mathlib uses. The workflow fails, and this file is not updated, if any
+proof uses `sorry` or any other axiom.
+
+## Provenance
+
+* Workflow run: https://github.com/cohler/keeling-classical/actions/runs/48574994892
+* keeling-classical commit audited: `94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9`
+* keeling-lean commit audited: `fd8f51d3224d2142ee431f67b35077599bdbb113` (https://github.com/cohler/keeling-lean)
+* Lean: `Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)`
+* Date (UTC): 2026-12-10 15:03
+
+This file is published by `github-actions[bot]` to the `audit` branch
+after the audit passes. It describes the proofs in the keeling-classical
+commit listed above on `main`.
+
+## Theorems and axioms
+
+| Theorem | Axioms |
+|---|---|
+| `Keeling.mass_cons_per_isotope` | propext, Classical.choice, Quot.sound |
+| `Keeling.small_ratio_expansion` | propext, Classical.choice, Quot.sound |
+| `Keeling.mul_dlin` | propext, Classical.choice, Quot.sound |
+| `Keeling.isotope_balance` | propext, Classical.choice, Quot.sound |
+| `Keeling.dCI_from_decomposition` | propext, Classical.choice, Quot.sound |
+| `Keeling.origin_partition` | propext, Classical.choice, Quot.sound |
+| `Keeling.integral_exp_kernel` | propext, Classical.choice, Quot.sound |
+| `Keeling.kernel_bound_of_monotone` | propext, Classical.choice, Quot.sound |
+| `Keeling.FF_nonneg_of_kernel_bound` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_nonneg_window` | propext, Classical.choice, Quot.sound |
+| `Keeling.keeling_mass_weighted_mean` | propext, Classical.choice, Quot.sound |
+| `Keeling.mass_partition_eq` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_monotone_in_dCN` | propext, Classical.choice, Quot.sound |
+| `Keeling.intercept_le_dCN` | propext, Classical.choice, Quot.sound |
+| `Keeling.dCN_direct` | propext, Classical.choice, Quot.sound |
+| `Keeling.dCN_present_inputs` | propext, Classical.choice, Quot.sound |
+| `Keeling.dCN_present_value` | propext, Classical.choice, Quot.sound |
+| `Keeling.dCI_present_vs_csiro` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_bound_from_dCN_bound` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_P7_closed` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_scripps_P7` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_bound_scripps` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_scripps_P7_sigma` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_window_P7_max` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_bound_windows` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_window_P7_sigma` | propext, Classical.choice, Quot.sound |
+| `Keeling.FN_positive_corollary` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_under_constancy` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_under_constancy_affine` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_scripps_P8` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_scripps_P8_sigma` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_P8_max` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_P8_max_sigma` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_P8_long_windows` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_worst_case_range` | propext, Classical.choice, Quot.sound |
+| `Keeling.f_post_break_negative` | propext, Classical.choice, Quot.sound |
+| `Keeling.tau_res_f_numeric` | propext, Classical.choice, Quot.sound |
+| `Keeling.tau_res_consistent` | propext, Classical.choice, Quot.sound |
+| `Keeling.long_tau_inconsistent` | propext, Classical.choice, Quot.sound |
+| `Keeling.linear_ramp_inventory` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.massWeightedMean_const` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.keeling1958_line` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.dlin_eq_craigDelta` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.craig_ratio_vs_total` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.CarbonStability.carbon_isotopes_stable` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.R_of_craigDelta` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.ratio_small` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.Removal.removal_total` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.Removal.removal_share` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.Removal.removal_rate_tau` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.Removal.fractionation_same_for_both_pools` | propext, Classical.choice, Quot.sound |
+| `KeelingClassical.Removal.fractionation_conserves_13C` | propext, Classical.choice, Quot.sound |
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Basic.lean =====
+import Mathlib
+
+set_option linter.style.header false
+
+/-!
+# Shared tactic
+
+`fsr` clears denominators with `field_simp` and closes the resulting
+polynomial identity with `ring`. It is used for the routine algebra in
+every module.
+-/
+
+/-- Clear denominators, then close the polynomial identity. -/
+macro "fsr" : tactic => `(tactic| first | (field_simp; ring) | field_simp | ring)
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/MassBalance.lean =====
+import Keeling.Basic
+
+set_option linter.style.header false
+
+/-!
+# §2 Notation: per-isotope mass balance, small ratio, origin partition,
+  and Lemma 2 (non-negativity of `f`)
+
+Lean works with the leading-order (small-ratio) forms of the paper's
+Eq. (1): every δ value is linear in the ¹³C mass,
+`δ(x₁₃, x) = 1000 (x₁₃ / (R_std x) − 1)`.
+-/
+
+namespace Keeling
+
+open Finset
+
+/-- Eq. (2): summing per-process fluxes, isotope by isotope. -/
+theorem mass_cons_per_isotope {ι : Type*} (s : Finset ι) (F12 F13 : ι → ℝ) :
+    ∑ i ∈ s, (F12 i + F13 i) = (∑ i ∈ s, F12 i) + ∑ i ∈ s, F13 i :=
+  Finset.sum_add_distrib
+
+/-- Eq. (1), exact form: with `R_I = F₁₃ / F₁₂` and
+`F_net = F₁₂ + F₁₃`, the leading-order product `F_net R_I` equals `F₁₃ (1 + R_I)`.
+The relative error of `F₁₃ ≈ F_net R_I` is therefore exactly `R_I`. -/
+theorem small_ratio_expansion {F12 F13 : ℝ} (h12 : F12 ≠ 0) :
+    (F12 + F13) * (F13 / F12) = F13 * (1 + F13 / F12) := by
+  fsr
+
+/-- Leading-order δ value of a mass (or flux) `x` carrying ¹³C mass `x13`. -/
+noncomputable def dlin (Rstd x13 x : ℝ) : ℝ := 1000 * (x13 / (Rstd * x) - 1)
+
+/-- `x · δ = 1000 (x₁₃ / R_std − x)`: δ-weighted mass is linear in the masses. -/
+theorem mul_dlin {R a x : ℝ} (hR : R ≠ 0) (hx : x ≠ 0) :
+    x * dlin R a x = 1000 * (a / R - x) := by
+  unfold dlin
+  fsr
+
+/-- Eq. (7): `d(C δ)/dt = F_net δ_I`. -/
+theorem isotope_balance {C C13 : ℝ → ℝ} {Fnet F13 R t : ℝ} (hR : R ≠ 0)
+    (hCne : ∀ s, C s ≠ 0) (hnet : Fnet ≠ 0)
+    (hC : HasDerivAt C Fnet t) (h13 : HasDerivAt C13 F13 t) :
+    HasDerivAt (fun s => C s * dlin R (C13 s) (C s)) (Fnet * dlin R F13 Fnet) t := by
+  have hfun : (fun s => C s * dlin R (C13 s) (C s)) = fun s => 1000 * (C13 s / R - C s) :=
+    funext fun s => mul_dlin hR (hCne s)
+  rw [hfun, mul_dlin hR hnet]
+  exact ((h13.div_const R).sub hC).const_mul 1000
+
+/-- Eq. (12): `δ_I F_net = Σ_s δ_s F_s`. -/
+theorem dCI_from_decomposition {ι : Type*} (s : Finset ι) {R : ℝ} (hR : R ≠ 0)
+    (Fs Fs13 : ι → ℝ) (hFs : ∀ i ∈ s, Fs i ≠ 0) (hnet : ∑ i ∈ s, Fs i ≠ 0) :
+    ∑ i ∈ s, Fs i * dlin R (Fs13 i) (Fs i) =
+      (∑ i ∈ s, Fs i) * dlin R (∑ i ∈ s, Fs13 i) (∑ i ∈ s, Fs i) := by
+  rw [mul_dlin hR hnet, Finset.sum_congr rfl (fun i hi => mul_dlin hR (hFs i hi))]
+  rw [Finset.sum_div, ← Finset.sum_sub_distrib, Finset.mul_sum]
+
+/-- Definition 1 (origin-based partition): with `C = N_F + N_N`,
+`F_net = F_F + F_N` where `F_F = dN_F/dt` and `F_N = dN_N/dt`. -/
+theorem origin_partition {NF NN : ℝ → ℝ} {FF FN t : ℝ}
+    (hF : HasDerivAt NF FF t) (hN : HasDerivAt NN FN t) :
+    HasDerivAt (fun s => NF s + NN s) (FF + FN) t :=
+  hF.add hN
+
+/-- Lemma 2, pointwise step: the backward-exponential-kernel bound
+`N_F ≤ E τ_res` (which holds when `E` is non-decreasing) gives
+`F_F = E − N_F / τ_res ≥ 0`. -/
+theorem FF_nonneg_of_kernel_bound {E NF τ : ℝ} (hτ : 0 < τ) (hN : NF ≤ E * τ) :
+    0 ≤ E - NF / τ := by
+  rw [sub_nonneg, div_le_iff₀ hτ]
+  exact hN
+
+/-- Lemma 2 (non-negativity of `f` on industrial-era windows): with
+window averages `⟨F_F⟩ ≥ 0` and `⟨F_net⟩ > 0`, `⟨f⟩ = ⟨F_F⟩ / ⟨F_net⟩ ≥ 0`. -/
+theorem f_nonneg_window {FF Fnet : ℝ} (hFF : 0 ≤ FF) (hnet : 0 < Fnet) :
+    0 ≤ FF / Fnet := div_nonneg hFF hnet.le
+
+/-- Supporting calculus lemma: closed form of the exponential-kernel integral
+`∫_{t₀}^T exp(-(T-s)/τ) ds = τ (1 - exp(-(T-t₀)/τ))`. -/
+theorem integral_exp_kernel {τ : ℝ} (hτ : τ ≠ 0) (t₀ T : ℝ) :
+    ∫ s in t₀..T, Real.exp (-(T - s) / τ) = τ * (1 - Real.exp (-(T - t₀) / τ)) := by
+  have hF : ∀ s ∈ Set.uIcc t₀ T,
+      HasDerivAt (fun s => τ * Real.exp (-(T - s) / τ))
+        (Real.exp (-(T - s) / τ)) s := by
+    intro s _
+    have h1 : HasDerivAt (fun s : ℝ => -(T - s) / τ) (1 / τ) s := by
+      have := ((hasDerivAt_id' s).const_sub T).neg.div_const τ
+      convert this using 1
+      ring
+    have h2 := h1.exp.const_mul τ
+    convert h2 using 1
+    fsr
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF
+    (by apply Continuous.intervalIntegrable; fun_prop)]
+  simp only [sub_self, neg_zero, zero_div, Real.exp_zero]
+  ring
+
+/-- Lemma 2 kernel bound (calculus step): for `τ > 0`, `0 ≤ E T`, and `E` continuous and
+non-decreasing on `[t₀, T]` with `t₀ ≤ T`, the backward-exponential-kernel convolution
+`N_F(T) = ∫_{t₀}^T E(s) exp(-(T-s)/τ) ds ≤ E(T) · τ`.
+
+The paper's Lemma 2 invokes this with `E = E_fossil` (non-decreasing on each industrial-era
+window) and `τ = τ_res`; combined with `FF_nonneg_of_kernel_bound` and `f_nonneg_window`,
+this closes the full `⟨f⟩ ≥ 0` chain in Lean. -/
+theorem kernel_bound_of_monotone {E : ℝ → ℝ} {τ t₀ T : ℝ}
+    (hτ : 0 < τ) (hle : t₀ ≤ T) (hET : 0 ≤ E T)
+    (hcont : ContinuousOn E (Set.Icc t₀ T))
+    (hmono : ∀ s ∈ Set.Icc t₀ T, E s ≤ E T) :
+    ∫ s in t₀..T, E s * Real.exp (-(T - s) / τ) ≤ E T * τ := by
+  have hExpCont : Continuous (fun s : ℝ => Real.exp (-(T - s) / τ)) := by fun_prop
+  have h_prod_cont : ContinuousOn (fun s => E s * Real.exp (-(T - s) / τ)) (Set.Icc t₀ T) :=
+    hcont.mul hExpCont.continuousOn
+  have h_E_int : IntervalIntegrable (fun s => E s * Real.exp (-(T - s) / τ))
+                   MeasureTheory.volume t₀ T := by
+    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hle]
+    exact h_prod_cont.integrableOn_Icc
+  have h_const_int : IntervalIntegrable (fun s => E T * Real.exp (-(T - s) / τ))
+                       MeasureTheory.volume t₀ T := by
+    apply Continuous.intervalIntegrable; fun_prop
+  have h_bound : ∫ s in t₀..T, E s * Real.exp (-(T - s) / τ)
+               ≤ ∫ s in t₀..T, E T * Real.exp (-(T - s) / τ) := by
+    apply intervalIntegral.integral_mono_on hle h_E_int h_const_int
+    intro s hs
+    exact mul_le_mul_of_nonneg_right (hmono s hs) (Real.exp_nonneg _)
+  rw [intervalIntegral.integral_const_mul, integral_exp_kernel hτ.ne' t₀ T] at h_bound
+  have h_exp_nn : 0 ≤ Real.exp (-(T - t₀) / τ) := Real.exp_nonneg _
+  have h_one : (1 : ℝ) - Real.exp (-(T - t₀) / τ) ≤ 1 := by linarith
+  have h_ETτ_nn : 0 ≤ E T * τ := mul_nonneg hET hτ.le
+  have h_shrink : E T * (τ * (1 - Real.exp (-(T - t₀) / τ))) ≤ E T * τ := by
+    calc E T * (τ * (1 - Real.exp (-(T - t₀) / τ)))
+        = (E T * τ) * (1 - Real.exp (-(T - t₀) / τ)) := by ring
+      _ ≤ (E T * τ) * 1 := mul_le_mul_of_nonneg_left h_one h_ETτ_nn
+      _ = E T * τ := mul_one _
+  linarith
+
+end Keeling
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/KeelingRelation.lean =====
+import Keeling.Basic
+
+set_option linter.style.header false
+
+/-!
+# §4.3 The Keeling integration in mass-weighted mean form
+-/
+
+namespace Keeling
+
+/-- Eq. (10): the input signature averaged with weight `dC`. -/
+noncomputable def massWeightedMean (dI : ℝ → ℝ) (C0 C : ℝ) : ℝ :=
+  (∫ c in C0..C, dI c) / (C - C0)
+
+/-- Theorem 3 (Keeling relation, mass-weighted form), Eq. (9).
+If `d(C δ)/dC = δ_I(C)` on the window, then
+`δ(C) = δ̄_I + (δ(C₀) − δ̄_I) C₀ / C`: a straight line in `1/C` with
+intercept the mass-weighted mean `δ̄_I`. -/
+theorem keeling_mass_weighted_mean {g dI δ : ℝ → ℝ} {C0 C : ℝ}
+    (hC0 : 0 < C0) (hC : 0 < C) (hne : C0 ≠ C)
+    (hg : ∀ c, 0 < c → g c = c * δ c)
+    (hderiv : ∀ c ∈ Set.uIcc C0 C, HasDerivAt g (dI c) c)
+    (hint : IntervalIntegrable dI MeasureTheory.volume C0 C) :
+    δ C = massWeightedMean dI C0 C + (δ C0 - massWeightedMean dI C0 C) * (C0 / C) := by
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint
+  have hd : C - C0 ≠ 0 := sub_ne_zero.mpr hne.symm
+  have hCne : C ≠ 0 := ne_of_gt hC
+  unfold massWeightedMean
+  rw [hFTC, hg C hC, hg C0 hC0]
+  fsr
+
+end Keeling
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Partition.lean =====
+import Keeling.Basic
+
+set_option linter.style.header false
+
+/-!
+# §4.4 The mass partition equation, and §6.1 solving it for `f`
+-/
+
+namespace Keeling
+
+/-- Theorem 4 (mass partition equation), Eq. (14):
+from `δ_I F_net = δ_F F_F + δ_N F_N` with `F_net = F_F + F_N ≠ 0`
+and `f = F_F / F_net`, `δ_I = f δ_F + (1 − f) δ_N`. -/
+theorem mass_partition_eq {dI dF dN FF FN : ℝ} (hnet : FF + FN ≠ 0)
+    (h : dI * (FF + FN) = dF * FF + dN * FN) :
+    dI = FF / (FF + FN) * dF + (1 - FF / (FF + FN)) * dN := by
+  have e : dI = dI * (FF + FN) / (FF + FN) := by
+    rw [mul_div_assoc, div_self hnet, mul_one]
+  rw [e, h]
+  fsr
+
+/-- Eq. (17): the fossil fraction as a function of `δ_N`. -/
+noncomputable def fFrac (dI dF dN : ℝ) : ℝ := (dI - dN) / (dF - dN)
+
+/-- Eq. (17): `f` is strictly increasing in `δ_N` when `δ_F < δ_I`. -/
+theorem f_monotone_in_dCN {dI dF a b : ℝ} (hFI : dF < dI) (hFa : dF < a) (hab : a < b) :
+    fFrac dI dF a < fFrac dI dF b := by
+  unfold fFrac
+  have ha : a - dF ≠ 0 := ne_of_gt (by linarith)
+  have hb : b - dF ≠ 0 := ne_of_gt (by linarith)
+  have ha' : dF - a ≠ 0 := ne_of_lt (by linarith)
+  have hb' : dF - b ≠ 0 := ne_of_lt (by linarith)
+  have key : (dI - b) / (dF - b) - (dI - a) / (dF - a) =
+      (dI - dF) * (b - a) / ((b - dF) * (a - dF)) := by
+    fsr
+  have pos : 0 < (dI - dF) * (b - a) / ((b - dF) * (a - dF)) :=
+    div_pos (mul_pos (sub_pos.mpr hFI) (sub_pos.mpr hab))
+      (mul_pos (by linarith) (by linarith))
+  linarith
+
+/-- Remark 3: an intercept is no heavier than `δ_N` when `f ≥ 0`
+and `δ_F ≤ δ_N`. -/
+theorem intercept_le_dCN {bK dF dN f : ℝ} (hb : bK = dN + f * (dF - dN))
+    (hf : 0 ≤ f) (hFN : dF ≤ dN) : bK ≤ dN := by
+  nlinarith [mul_nonneg hf (sub_nonneg.mpr hFN)]
+
+end Keeling
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/DeltaCN.lean =====
+import Keeling.Partition
+
+set_option linter.style.header false
+
+/-!
+# §6.2 The non-fossil-fuel net signature is determined
+      by measured atmospheric quantities
+-/
+
+namespace Keeling
+
+/-- Lemma 5 (direct observable determination of δ_N), Eq. (19):
+from `d(C δ_atm)/dt = F_F δ_F + F_N δ_N` and `F_N ≠ 0`,
+`δ_N = (d(C δ_atm)/dt − F_F δ_F) / F_N`. -/
+theorem dCN_direct {FF FN dCdt dF dN : ℝ} (hFN : FN ≠ 0)
+    (hbal : dCdt = FF * dF + FN * dN) :
+    dN = (dCdt - FF * dF) / FN := by
+  rw [hbal]
+  fsr
+
+/-- Proposition 6 (δ_N at present-day conditions), proof arithmetic:
+`d(C δ_atm)/dt = C dδ_atm/dt + δ_atm dC/dt = 907 (−0.0300) + (−8.700)(5.700)
+= −76.80`, `F_F = 10.400 − 10.263 = 0.137`, `F_N = 5.700 − 0.137 = 5.563`. -/
+theorem dCN_present_inputs :
+    (907 : ℝ) * (-0.0300) + (-8.700) * 5.700 = -76.80 ∧
+    (10.400 : ℝ) - 10.263 = 0.137 ∧ (5.700 : ℝ) - 0.137 = 5.563 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+/-- Proposition 6 (δ_N at present-day conditions):
+with 2025 values `d(C δ_atm)/dt = −76.80 GtC·‰/yr`, `F_F = 0.137 GtC/yr`,
+`δ_F = −28.0‰`, `F_N = 5.563 GtC/yr`, Eq. (19) gives
+`δ_N = −13.12‰` (strictly between −13.12 and −13.11). -/
+theorem dCN_present_value :
+    ((-76.80 : ℝ) - 0.137 * (-28.0)) / 5.563 < -13.11 ∧
+    -13.12 < ((-76.80 : ℝ) - 0.137 * (-28.0)) / 5.563 := by
+  refine ⟨?_, ?_⟩ <;> norm_num
+
+/-- Proposition 6, independent comparison: the 2025 input signature
+`δ_I = d(C δ_atm)/dt / F_net = −76.80/5.700 = −13.47‰` agrees with the
+CSIRO modern Keeling intercept (1971–2025) `b_K = −13.444 ± 0.066‰`
+to `0.03‰`, less than half its standard error. -/
+theorem dCI_present_vs_csiro :
+    |(-76.80 : ℝ) / 5.700 - (-13.444)| ≤ 0.03 ∧
+    |(-76.80 : ℝ) / 5.700 - (-13.444)| ≤ 0.066 / 2 := by
+  constructor
+  · rw [abs_le]
+    constructor <;> norm_num
+  · rw [abs_le]
+    constructor <;> norm_num
+
+end Keeling
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/FossilFraction.lean =====
+import Keeling.Partition
+
+set_option linter.style.header false
+
+/-!
+# §6.3 The fossil-fraction bound, and §7 the constancy constraint
+
+The Scripps four-site intercept is `b_K = −13.202 ± 0.180‰` (Eq. (15)).
+The largest-magnitude window intercept in Table 2 is `−14.444 ± 0.172‰`.
+-/
+
+namespace Keeling
+
+/-- Theorem 7 (fossil-fraction bound), general form: an upper bound on `δ_N`
+gives an upper bound on `f`. -/
+theorem f_bound_from_dCN_bound {dI dF dN dNmax : ℝ} (hFI : dF < dI) (hFN : dF < dN)
+    (hN : dN ≤ dNmax) : fFrac dI dF dN ≤ fFrac dI dF dNmax := by
+  rcases hN.lt_or_eq with h | h
+  · exact (f_monotone_in_dCN hFI hFN h).le
+  · rw [h]
+
+/-- Table 2, column `f_P7`, in closed form: `f = −(b_K + 8)/20`. -/
+theorem f_P7_closed (b : ℝ) : fFrac b (-28) (-8) = -(b + 8) / 20 := by
+  unfold fFrac
+  ring
+
+/-- Theorem 7(a): Scripps intercept `−13.202‰`, `δ_N = −8‰`, gives `f = 0.2601`. -/
+theorem f_scripps_P7 : fFrac (-13.202) (-28) (-8) = 0.2601 := by
+  rw [f_P7_closed]
+  norm_num
+
+/-- Theorem 7(a): `f ≤ 0.2601` on the Scripps window for every `δ_N ≤ −8‰`. -/
+theorem f_bound_scripps {dN : ℝ} (h1 : -28 < dN) (h2 : dN ≤ -8) :
+    fFrac (-13.202) (-28) dN ≤ 0.2601 := by
+  have := f_bound_from_dCN_bound (dI := -13.202) (dF := -28) (by norm_num) h1 h2
+  rwa [f_scripps_P7] at this
+
+/-- Theorem 7(a), uncertainty: `|b_K + 13.202| ≤ 0.180` gives
+`|f − 0.2601| ≤ 0.0090` at `δ_N = −8‰`. -/
+theorem f_scripps_P7_sigma {b : ℝ} (hb : |b - (-13.202)| ≤ 0.180) :
+    |fFrac b (-28) (-8) - 0.2601| ≤ 0.0090 := by
+  rw [f_P7_closed]
+  rw [abs_le] at hb ⊢
+  constructor <;> linarith [hb.1, hb.2]
+
+/-- Theorem 7(b): every window intercept in Table 2 is at least `−14.444‰`,
+so `f ≤ 0.3222` on every window at `δ_N = −8‰`. -/
+theorem f_window_P7_max (b : ℝ) (hb : -14.444 ≤ b) : fFrac b (-28) (-8) ≤ 0.3222 := by
+  rw [f_P7_closed]
+  linarith
+
+/-- Theorem 7(b) for any `δ_N ≤ −8‰`. -/
+theorem f_bound_windows {b dN : ℝ} (hb : -14.444 ≤ b) (h1 : -28 < dN) (h2 : dN ≤ -8) :
+    fFrac b (-28) dN ≤ 0.3222 :=
+  le_trans (f_bound_from_dCN_bound (by linarith) h1 h2) (f_window_P7_max b hb)
+
+/-- Theorem 7(b), uncertainty: `|b_K + 14.444| ≤ 0.172` gives
+`|f − 0.3222| ≤ 0.0086` at `δ_N = −8‰`. -/
+theorem f_window_P7_sigma {b : ℝ} (hb : |b - (-14.444)| ≤ 0.172) :
+    |fFrac b (-28) (-8) - 0.3222| ≤ 0.0086 := by
+  rw [f_P7_closed]
+  rw [abs_le] at hb ⊢
+  constructor <;> linarith [hb.1, hb.2]
+
+/-- Corollary 8: `f ≤ 0.2601` and `F_net > 0` give `F_N ≥ 0.7399 F_net > 0`. -/
+theorem FN_positive_corollary {f Fnet FN : ℝ} (hf : f ≤ 0.2601) (hnet : 0 < Fnet)
+    (hFN : FN = (1 - f) * Fnet) : 0.7399 * Fnet ≤ FN ∧ 0 < FN := by
+  subst hFN
+  constructor
+  · nlinarith [mul_nonneg (sub_nonneg.mpr hf) hnet.le]
+  · exact mul_pos (by linarith) hnet
+
+/-- Theorem 9 (fossil fraction under the constancy premise), Eq. (20):
+`δ_N = −13‰`, `δ_F = −28‰` give `f = (−13 − b_K)/15`. -/
+theorem f_under_constancy (b : ℝ) : fFrac b (-28) (-13) = (-13 - b) / 15 := by
+  unfold fFrac
+  ring
+
+/-- Theorem 9: `f` is affine in `b_K` with slope `−1/15`, so `σ_f = σ_b / 15`. -/
+theorem f_under_constancy_affine (b1 b2 : ℝ) :
+    fFrac b1 (-28) (-13) - fFrac b2 (-28) (-13) = (b2 - b1) / 15 := by
+  rw [f_under_constancy, f_under_constancy]
+  ring
+
+/-- Theorem 9, Scripps window: `f = 0.202/15 = 0.01347`, which displays as `0.0135`. -/
+theorem f_scripps_P8 :
+    fFrac (-13.202) (-28) (-13) = 0.202 / 15 ∧
+    0.0134 ≤ fFrac (-13.202) (-28) (-13) ∧ fFrac (-13.202) (-28) (-13) ≤ 0.0135 := by
+  rw [f_under_constancy]
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+/-- Theorem 9, Scripps window uncertainty: `|b_K + 13.202| ≤ 0.180` gives
+`|f − 0.202/15| ≤ 0.0120`. -/
+theorem f_scripps_P8_sigma {b : ℝ} (hb : |b - (-13.202)| ≤ 0.180) :
+    |fFrac b (-28) (-13) - 0.202 / 15| ≤ 0.0120 := by
+  rw [f_under_constancy]
+  rw [abs_le] at hb ⊢
+  constructor <;> linarith [hb.1, hb.2]
+
+/-- Theorem 9: `f ≤ 0.0963` on every window with `b_K ≥ −14.444‰`. -/
+theorem f_P8_max (b : ℝ) (hb : -14.444 ≤ b) : fFrac b (-28) (-13) ≤ 0.0963 := by
+  rw [f_under_constancy]
+  linarith
+
+/-- Theorem 9, largest window uncertainty: `|b_K + 14.444| ≤ 0.172` gives
+`|f − 1.444/15| ≤ 0.0115`, with `1.444/15 ≤ 0.0963`. -/
+theorem f_P8_max_sigma {b : ℝ} (hb : |b - (-14.444)| ≤ 0.172) :
+    |fFrac b (-28) (-13) - 1.444 / 15| ≤ 0.0115 ∧ (1.444 : ℝ) / 15 ≤ 0.0963 := by
+  rw [f_under_constancy]
+  rw [abs_le] at hb ⊢
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · linarith [hb.1, hb.2]
+  · linarith [hb.1, hb.2]
+  · norm_num
+
+/-- Premise P8 support: `f ≤ 0.05` on every long window, `b_K ≥ −13.739‰`. -/
+theorem f_P8_long_windows (b : ℝ) (hb : -13.739 ≤ b) : fFrac b (-28) (-13) ≤ 0.05 := by
+  rw [f_under_constancy]
+  linarith
+
+/-- Remark 2 (range of `f` over the measured `δ_N`): the long-window
+intercepts give the floor `δ_N ≥ −13.063‰` (via Lemma 2), and Proposition 6
+gives `δ_N = −13.12 ± 0.5‰`, whose heaviest value is `−12.62‰`. For every
+`δ_N ∈ [−13.063, −12.62]`, the Scripps intercept `−13.202‰` gives
+`f ∈ [0.0093, 0.0379]`. -/
+theorem f_worst_case_range {dN : ℝ} (h1 : -13.063 ≤ dN) (h2 : dN ≤ -12.62) :
+    0.0093 ≤ fFrac (-13.202) (-28) dN ∧ fFrac (-13.202) (-28) dN ≤ 0.0379 := by
+  have hu : fFrac (-13.202) (-28) (-12.62) ≤ 0.0379 := by
+    unfold fFrac
+    norm_num
+  have hl : 0.0093 ≤ fFrac (-13.202) (-28) (-13.063) := by
+    unfold fFrac
+    norm_num
+  constructor
+  · exact le_trans hl (f_bound_from_dCN_bound (by norm_num) (by norm_num) h1)
+  · exact le_trans (f_bound_from_dCN_bound (by norm_num) (by linarith) h2) hu
+
+/-- Remark 3: on the 1998–2025 sub-window `b_K = −12.789‰` gives
+`f = −0.211/15 ≤ −0.014 < 0`. -/
+theorem f_post_break_negative :
+    fFrac (-12.789) (-28) (-13) ≤ -0.014 ∧ fFrac (-12.789) (-28) (-13) < 0 := by
+  rw [f_under_constancy]
+  constructor <;> norm_num
+
+end Keeling
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/ResidenceTime.lean =====
+import Keeling.Basic
+
+set_option linter.style.header false
+
+/-!
+# §8 Independent cross-check: the residence-time chain
+-/
+
+namespace Keeling
+
+/-- Predicted input signature from the mass partition equation with
+`δ_F = −28‰` and non-fossil-fuel signature `δ_N`. -/
+noncomputable def predI (f dN : ℝ) : ℝ := f * (-28) + (1 - f) * dN
+
+/-- §8.2 Case 1: `N_F / τ_res = 39/3.8 = 10.263` GtC/yr (to 0.001), and
+`f = F_F / F_net = 0.137/5.700 = 0.0240`. -/
+theorem tau_res_f_numeric :
+    |(39 : ℝ) / 3.8 - 10.263| ≤ 0.001 ∧
+    0.0240 ≤ (0.137 : ℝ) / 5.700 ∧ (0.137 : ℝ) / 5.700 ≤ 0.0241 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [abs_le]
+    constructor <;> norm_num
+  · norm_num
+  · norm_num
+
+/-- §8.2 Case 1: the mass-balance fraction `f = 0.137/5.700` (from `τ_res`,
+no isotopes) with `δ_N = −13‰` (Premise P8, no `τ_res`) predicts
+`δ_I = −13.36‰`, within `0.16‰` of the Scripps intercept `−13.202‰` and
+inside its precision `0.180‰`. -/
+theorem tau_res_consistent :
+    -13.37 ≤ predI (0.137 / 5.700) (-13) ∧ predI (0.137 / 5.700) (-13) ≤ -13.36 ∧
+    |predI (0.137 / 5.700) (-13) - (-13.202)| ≤ 0.16 ∧
+    |predI (0.137 / 5.700) (-13) - (-13.202)| ≤ 0.180 := by
+  unfold predI
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · norm_num
+  · norm_num
+  · rw [abs_le]
+    constructor <;> norm_num
+  · rw [abs_le]
+    constructor <;> norm_num
+
+/-- §8.2 Cases 2–3, with `δ_N = −13‰`: every `f ≥ 0.59` predicts `δ_I` more
+than `8.6‰` below the observed `−13.202‰`, at least 48 times the intercept
+precision `0.180‰`; `f = 1` predicts `−28‰`, `14.798‰` below it, more than
+82 times that precision. -/
+theorem long_tau_inconsistent :
+    (∀ f : ℝ, 0.59 ≤ f → 48 * 0.180 ≤ -13.202 - predI f (-13)) ∧
+    -13.202 - predI 1 (-13) = 14.798 ∧ (82 : ℝ) * 0.180 ≤ 14.798 := by
+  refine ⟨fun f hf => ?_, ?_, ?_⟩
+  · unfold predI
+    linarith
+  · unfold predI
+    norm_num
+  · norm_num
+
+/-- §8.2 Case 2, Eq. (21) for a linear emissions ramp `E(s) = α s` on `[0, T]`:
+`∫₀ᵀ α s e^{−(T−s)/τ} ds = α τ (T − τ) + α τ² e^{−T/τ}`. -/
+theorem linear_ramp_inventory (α τ T : ℝ) (hτ : τ ≠ 0) :
+    ∫ s in (0 : ℝ)..T, α * s * Real.exp (-(T - s) / τ) =
+      α * τ * (T - τ) + α * τ ^ 2 * Real.exp (-T / τ) := by
+  have hF : ∀ s ∈ Set.uIcc (0 : ℝ) T,
+      HasDerivAt (fun s => α * τ * (Real.exp (-(T - s) / τ) * (s - τ)))
+        (α * s * Real.exp (-(T - s) / τ)) s := by
+    intro s _
+    have h1 : HasDerivAt (fun s : ℝ => -(T - s) / τ) (1 / τ) s := by
+      have := ((hasDerivAt_id' s).const_sub T).neg.div_const τ
+      convert this using 1
+      ring
+    have h2 := (h1.exp.mul ((hasDerivAt_id' s).sub_const τ)).const_mul (α * τ)
+    convert h2 using 1
+    fsr
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF
+    (by apply Continuous.intervalIntegrable; fun_prop)]
+  simp only [sub_self, neg_zero, zero_div, Real.exp_zero, one_mul, sub_zero, zero_sub]
+  ring
+
+end Keeling
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/Craig1957.lean =====
+import Keeling
+
+set_option linter.style.header false
+
+/-!
+# Craig (1957): the definition of δ
+
+Source: H. Craig, *Isotopic standards for carbon and oxygen and correction
+factors for mass-spectrometric analysis of carbon dioxide*, Geochimica et
+Cosmochimica Acta 12 (1957) 133–149,
+https://doi.org/10.1016/0016-7037(57)90024-8
+
+Page 136: "δ is the per mil isotopic ratio enrichment in a sample relative
+to the standard", with
+
+  `δ(‰) = [R_sample / R_std − 1] × 1000`,
+
+and, for carbon, `R₁₃ = C¹³/C¹²`. Keeling (1958, page 323) uses the same
+function and cites Craig (1957) and McKinney et al. (1950).
+
+keeling-lean writes δ as `Keeling.dlin R x13 x = 1000 (x13 / (R x) − 1)`,
+where `x13` is the ¹³C mass and `x` the carbon mass.
+
+This file proves:
+
+* `dlin_eq_craigDelta`: `dlin R x13 x` is Craig's δ with sample ratio
+  `x13 / x` and standard ratio `R`. Same formula, no change.
+* `craig_ratio_vs_total`: Craig's ratio ¹³C/¹²C equals the ratio
+  ¹³C/(¹²C + ¹³C) times `(1 + ¹³C/¹²C)`. The two ratios differ by exactly
+  that factor, whose size is set by ¹³C/¹²C (about 0.011 for carbon).
+  This is the step the paper's Premise P2 (small ratio) covers, and
+  keeling-lean's `small_ratio_expansion` gives its relative size exactly.
+
+No new postulate enters: δ in keeling-lean is Craig's δ.
+-/
+
+namespace KeelingClassical
+
+open Keeling
+
+/-- Craig (1957), page 136: `δ(‰) = [R_sample / R_std − 1] × 1000`. -/
+noncomputable def craigDelta (Rsample Rstd : ℝ) : ℝ := (Rsample / Rstd - 1) * 1000
+
+/-- keeling-lean's `dlin` is Craig's δ with sample ratio `x13 / x`. -/
+theorem dlin_eq_craigDelta (R x13 x : ℝ) :
+    dlin R x13 x = craigDelta (x13 / x) R := by
+  unfold dlin craigDelta
+  rw [div_div, mul_comm x R]
+  ring
+
+/-- Craig's ratio `¹³C/¹²C` and the ratio `¹³C/(¹²C + ¹³C)` differ by
+exactly the factor `1 + ¹³C/¹²C`. -/
+theorem craig_ratio_vs_total {x12 x13 : ℝ} (h12 : x12 ≠ 0) (hsum : x12 + x13 ≠ 0) :
+    x13 / x12 = x13 / (x12 + x13) * (1 + x13 / x12) := by
+  fsr
+
+end KeelingClassical
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/Keeling1958.lean =====
+import Keeling
+
+set_option linter.style.header false
+
+/-!
+# Keeling (1958): the intercept is the δ of the added carbon
+
+Source: C. D. Keeling, *The concentration and isotopic abundances of
+atmospheric carbon dioxide in rural areas*, Geochimica et Cosmochimica
+Acta 13 (1958) 322–334, https://doi.org/10.1016/0016-7037(58)90033-4
+
+* Page 323, Eq. (1): `δC¹³ = I(C¹³) + M(1/μ_CO₂)`, a straight line in
+  the reciprocal of the CO₂ concentration.
+* Page 332: when the added CO₂ differs from the CO₂ already in the air by
+  a constant amount, δ is proportional to the reciprocal of the molar
+  concentration, and the δ of the added CO₂ "will be equal to the term,
+  I(C¹³)".
+
+Keeling's case is the case in which every unit of added carbon has the
+same δ, call it `k`. In keeling-lean's Theorem 3
+(`Keeling.keeling_mass_weighted_mean`) that is the input signature
+`δ_I = k` at every concentration on the window.
+
+This file proves:
+
+* `massWeightedMean_const`: if `δ_I` is the constant `k`, its
+  mass-weighted mean over the window is `k`.
+* `keeling1958_line`: with `δ_I = k`, Theorem 3 gives exactly Keeling's
+  Eq. (1), `δ(C) = I + M · (1/C)`, with intercept `I = k`, the δ of the
+  added carbon, and slope `M = (δ(C₀) − k) · C₀`.
+
+So Theorem 3 contains Keeling (1958) as its constant-signature case. When
+`δ_I` varies, the same theorem gives the intercept as the mass-weighted
+mean of `δ_I`; that step uses only the fundamental theorem of calculus
+(Mathlib's `intervalIntegral.integral_eq_sub_of_hasDerivAt`). No new
+postulate enters.
+-/
+
+namespace KeelingClassical
+
+open Keeling
+
+/-- A constant input signature `k` has mass-weighted mean `k` on any
+window `C₀ ≠ C`. -/
+theorem massWeightedMean_const (k C0 C : ℝ) (hne : C0 ≠ C) :
+    massWeightedMean (fun _ => k) C0 C = k := by
+  have hd : C - C0 ≠ 0 := sub_ne_zero.mpr hne.symm
+  unfold massWeightedMean
+  rw [intervalIntegral.integral_const, smul_eq_mul]
+  fsr
+
+/-- Keeling (1958), Eq. (1), as the constant-signature case of Theorem 3.
+If every unit of carbon added between concentrations `C₀` and `C` has
+δ value `k` (that is, `d(C δ)/dC = k`), then
+`δ(C) = k + ((δ(C₀) − k) · C₀) · (1/C)`: a straight line in `1/C` whose
+intercept is `k`, the δ of the added carbon. -/
+theorem keeling1958_line {g δ : ℝ → ℝ} {k C0 C : ℝ}
+    (hC0 : 0 < C0) (hC : 0 < C) (hne : C0 ≠ C)
+    (hg : ∀ c, 0 < c → g c = c * δ c)
+    (hderiv : ∀ c ∈ Set.uIcc C0 C, HasDerivAt g k c) :
+    δ C = k + ((δ C0 - k) * C0) * (1 / C) := by
+  have h := keeling_mass_weighted_mean (dI := fun _ => k) hC0 hC hne hg hderiv
+    intervalIntegrable_const
+  rw [massWeightedMean_const k C0 C hne] at h
+  rw [h]
+  ring
+
+end KeelingClassical
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/CarbonStability.lean =====
+import Mathlib
+
+set_option linter.style.header false
+
+/-!
+# ¹²C and ¹³C: each isotope is conserved separately
+
+Premise P1 of the paper (mass conservation per isotope) needs two facts.
+
+**1. Chemistry neither creates nor destroys atoms.**
+
+* Lavoisier (1789), *Traité élémentaire de chimie*, Chapter XIII; English
+  translation by R. Kerr, *Elements of Chemistry* (Edinburgh, 1790),
+  page 130: "We may lay it down as an incontestible axiom, that, in all the
+  operations of art and nature, nothing is created; an equal quantity of
+  matter exists both before and after the experiment".
+* Dalton (1808), *A New System of Chemical Philosophy*, Part I,
+  Chapter III, "On Chemical Synthesis" (page 212): "No new creation or
+  destruction of matter is within the reach of chemical agency."
+
+**2. Neither ¹²C nor ¹³C turns into anything else.**
+
+* NUBASE2020: F. G. Kondev et al., Chinese Physics C 45 (2021) 030001,
+  https://doi.org/10.1088/1674-1137/abddae. Table I gives the half-life of
+  both ¹²C and ¹³C as "STABLE", defined on page 030001-17 as "stable
+  nuclide or nuclide for which no finite half-life value was established".
+* AME2020: W. J. Huang et al., Chinese Physics C 45 (2021) 030002, and
+  M. Wang et al., Chinese Physics C 45 (2021) 030003. Measured mass
+  excesses Δ (keV) from the AME2020 file `mass_1.mas20` (unrounded values):
+
+  | Nuclide | Δ (keV)        |
+  |---------|----------------|
+  | n       | 8071.31806     |
+  | ¹H      | 7288.971064    |
+  | ⁴He     | 2424.91587     |
+  | ⁸Be     | 4941.672       |
+  | ⁹Be     | 11348.451      |
+  | ¹¹B     | 8667.708       |
+  | ¹²B     | 13369.398      |
+  | ¹³B     | 16561.948      |
+  | ¹¹C     | 10649.397      |
+  | ¹²C     | 0 (exact: it defines the atomic mass unit) |
+  | ¹³C     | 3125.00933     |
+  | ¹²N     | 17338.068      |
+  | ¹³N     | 5345.481       |
+
+A decay can happen only if it releases energy: the energy released,
+`Q = Δ(parent) − Σ Δ(products)`, must be positive (conservation of
+energy). For atomic mass excesses, `Q` of beta-minus decay and of electron
+capture is `Δ(parent) − Δ(daughter)`; positron emission releases 1022 keV
+less than electron capture, so it is excluded whenever electron capture
+is.
+
+This file proves, from the measured values above, that every decay of
+¹²C and ¹³C has `Q < 0`: beta-minus decay, electron capture, and emission
+of a neutron, a proton, or an alpha particle, and for ¹²C the breakup into
+three alpha particles. The channels closest to being open are
+¹²C → 3 ⁴He (Q = −7274.75 keV) and ¹³C → ¹²C + n (Q = −4946.31 keV).
+None can occur.
+
+So no ¹²C or ¹³C atom is created or destroyed by any process in the
+atmosphere: chemistry cannot (Lavoisier, Dalton) and decay cannot
+(conservation of energy with the AME2020 masses). Each isotope is
+conserved separately. That is Premise P1, with no new postulate.
+-/
+
+namespace KeelingClassical.CarbonStability
+
+/-! ## AME2020 mass excesses, keV -/
+
+def Δn : ℝ := 8071.31806
+def ΔH1 : ℝ := 7288.971064
+def ΔHe4 : ℝ := 2424.91587
+def ΔBe8 : ℝ := 4941.672
+def ΔBe9 : ℝ := 11348.451
+def ΔB11 : ℝ := 8667.708
+def ΔB12 : ℝ := 13369.398
+def ΔB13 : ℝ := 16561.948
+def ΔC11 : ℝ := 10649.397
+def ΔC12 : ℝ := 0
+def ΔC13 : ℝ := 3125.00933
+def ΔN12 : ℝ := 17338.068
+def ΔN13 : ℝ := 5345.481
+
+/-! ## ¹²C -/
+
+/-- ¹²C → ¹²N (beta-minus): Q = −17338.068 keV. -/
+theorem C12_betaMinus_forbidden : ΔC12 - ΔN12 < 0 := by
+  norm_num [ΔC12, ΔN12]
+
+/-- ¹²C → ¹²B (electron capture): Q = −13369.398 keV. -/
+theorem C12_electronCapture_forbidden : ΔC12 - ΔB12 < 0 := by
+  norm_num [ΔC12, ΔB12]
+
+/-- ¹²C → ¹¹C + n: Q = −18720.715 keV. -/
+theorem C12_neutron_forbidden : ΔC12 - (ΔC11 + Δn) < 0 := by
+  norm_num [ΔC12, ΔC11, Δn]
+
+/-- ¹²C → ¹¹B + p: Q = −15956.679 keV. -/
+theorem C12_proton_forbidden : ΔC12 - (ΔB11 + ΔH1) < 0 := by
+  norm_num [ΔC12, ΔB11, ΔH1]
+
+/-- ¹²C → ⁸Be + α: Q = −7366.588 keV. -/
+theorem C12_alpha_forbidden : ΔC12 - (ΔBe8 + ΔHe4) < 0 := by
+  norm_num [ΔC12, ΔBe8, ΔHe4]
+
+/-- ¹²C → 3 α: Q = −7274.74761 keV. -/
+theorem C12_threeAlpha_forbidden : ΔC12 - 3 * ΔHe4 < 0 := by
+  norm_num [ΔC12, ΔHe4]
+
+/-! ## ¹³C -/
+
+/-- ¹³C → ¹³N (beta-minus): Q = −2220.47167 keV. -/
+theorem C13_betaMinus_forbidden : ΔC13 - ΔN13 < 0 := by
+  norm_num [ΔC13, ΔN13]
+
+/-- ¹³C → ¹³B (electron capture): Q = −13436.93867 keV. -/
+theorem C13_electronCapture_forbidden : ΔC13 - ΔB13 < 0 := by
+  norm_num [ΔC13, ΔB13]
+
+/-- ¹³C → ¹²C + n: Q = −4946.30873 keV. -/
+theorem C13_neutron_forbidden : ΔC13 - (ΔC12 + Δn) < 0 := by
+  norm_num [ΔC13, ΔC12, Δn]
+
+/-- ¹³C → ¹²B + p: Q = −17533.359734 keV. -/
+theorem C13_proton_forbidden : ΔC13 - (ΔB12 + ΔH1) < 0 := by
+  norm_num [ΔC13, ΔB12, ΔH1]
+
+/-- ¹³C → ⁹Be + α: Q = −10648.35754 keV. -/
+theorem C13_alpha_forbidden : ΔC13 - (ΔBe9 + ΔHe4) < 0 := by
+  norm_num [ΔC13, ΔBe9, ΔHe4]
+
+/-- Every decay channel listed above is closed for both carbon isotopes. -/
+theorem carbon_isotopes_stable :
+    (ΔC12 - ΔN12 < 0 ∧ ΔC12 - ΔB12 < 0 ∧ ΔC12 - (ΔC11 + Δn) < 0 ∧
+      ΔC12 - (ΔB11 + ΔH1) < 0 ∧ ΔC12 - (ΔBe8 + ΔHe4) < 0 ∧ ΔC12 - 3 * ΔHe4 < 0) ∧
+    (ΔC13 - ΔN13 < 0 ∧ ΔC13 - ΔB13 < 0 ∧ ΔC13 - (ΔC12 + Δn) < 0 ∧
+      ΔC13 - (ΔB12 + ΔH1) < 0 ∧ ΔC13 - (ΔBe9 + ΔHe4) < 0) :=
+  ⟨⟨C12_betaMinus_forbidden, C12_electronCapture_forbidden, C12_neutron_forbidden,
+      C12_proton_forbidden, C12_alpha_forbidden, C12_threeAlpha_forbidden⟩,
+    ⟨C13_betaMinus_forbidden, C13_electronCapture_forbidden, C13_neutron_forbidden,
+      C13_proton_forbidden, C13_alpha_forbidden⟩⟩
+
+end KeelingClassical.CarbonStability
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/SmallRatio.lean =====
+import KeelingClassical.Craig1957
+
+set_option linter.style.header false
+
+/-!
+# Premise P2: the ¹³C/¹²C ratio is small
+
+Source: IUPAC Commission on Isotopic Abundances and Atomic Weights
+(CIAAW), *The isotopic composition of VPDB*, ciaaw.org, 20 December 2024
+(reprinted by IUPAC, 23 December 2024):
+
+  `R(¹³C/¹²C, VPDB) = 0.011 113 ± 0.000 022` (95 % confidence level),
+
+based on ten studies, with Dunn et al. (2024), Rapid Communications in
+Mass Spectrometry 38, e9773, https://doi.org/10.1002/rcm.9773, as the
+"IUPAC Best Measurement".
+
+The paper itself (Section 2.1) uses `R_std = 0.0111802`, the VPDB value of
+Werner and Brand (2001), Rapid Communications in Mass Spectrometry 15,
+501–519. The interval used below, `0.011091 ≤ R_VPDB ≤ 0.0111802`, contains
+both values: the CIAAW interval and the paper's value.
+
+By Craig's definition (`Craig1957.lean`), a sample with δ value `δ` has
+`R_sample = R_VPDB (1 + δ/1000)`. Every δ value in the paper lies between
+−50 ‰ and +10 ‰: fossil-fuel carbon (−28 ‰), the atmosphere (about
+−8.7 ‰), the Keeling intercepts (−12.8 ‰ to −14.4 ‰), and the
+non-fossil-fuel signatures (−8 ‰ to −13.12 ‰).
+
+This file proves:
+
+* `R_of_craigDelta`: Craig's δ of `R_VPDB (1 + δ/1000)` is `δ`, so that
+  ratio is the sample ratio.
+* `ratio_small`: for every `R_VPDB` from 0.011091 to 0.0111802 and every
+  `δ` in [−50 ‰, +10 ‰], `0 < R < 0.0113`. This covers every process
+  ratio `R_s` and the net-flux ratio `R_I`: the measured intercepts
+  (−12.789 ‰ to −14.444 ‰) lie in that range.
+
+With `craig_ratio_vs_total` (`Craig1957.lean`) and keeling-lean's
+`small_ratio_expansion`, the ratio ¹³C/(total carbon) and Craig's ratio
+¹³C/¹²C differ by the factor `1 + R`, which is therefore between 1 and
+1.0113 for all carbon in the paper. That is Premise P2, from a measured
+value, with no new postulate.
+-/
+
+namespace KeelingClassical
+
+/-- The sample ratio for δ value `δ` relative to standard `Rstd` is
+`Rstd (1 + δ/1000)`: Craig's δ of that ratio is `δ`. -/
+theorem R_of_craigDelta {Rstd : ℝ} (h : Rstd ≠ 0) (δ : ℝ) :
+    craigDelta (Rstd * (1 + δ / 1000)) Rstd = δ := by
+  unfold craigDelta
+  field_simp
+  ring
+
+/-- For `R_VPDB` from 0.011091 (CIAAW 2024 lower limit) to 0.0111802
+(Werner and Brand 2001, the paper's value) and every δ in [−50 ‰, +10 ‰],
+the sample ratio is positive and below 0.0113. -/
+theorem ratio_small {Rstd δ : ℝ} (h1 : 0.011091 ≤ Rstd) (h2 : Rstd ≤ 0.0111802)
+    (h3 : -50 ≤ δ) (h4 : δ ≤ 10) :
+    0 < Rstd * (1 + δ / 1000) ∧ Rstd * (1 + δ / 1000) < 0.0113 := by
+  have ha : (0.95 : ℝ) ≤ 1 + δ / 1000 := by linarith
+  have hb : 1 + δ / 1000 ≤ (1.01 : ℝ) := by linarith
+  constructor
+  · exact mul_pos (by linarith) (by linarith)
+  · calc Rstd * (1 + δ / 1000) ≤ 0.0111802 * 1.01 :=
+          mul_le_mul h2 hb (by linarith) (by norm_num)
+      _ < 0.0113 := by norm_num
+
+end KeelingClassical
+
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/KeelingClassical/RemovalByIdentity.lean =====
+import Keeling
+
+set_option linter.style.header false
+
+/-!
+# Premise P3: removal by chemical identity
+
+Source: Dalton (1808), *A New System of Chemical Philosophy*, Part I,
+Chapter II, "On the Constitution of Bodies", page 143: "Therefore we may
+conclude that the ultimate particles of all homogeneous bodies are
+perfectly alike in weight, figure, &c."
+
+A CO₂ molecule carries no record of where its carbon came from. Two
+molecules of the same species (¹²CO₂, or ¹³CO₂) are alike, whatever their
+origin. So any removal process (air–sea gas exchange, photosynthetic
+uptake, mineral weathering) removes each molecule of a given species at
+the same rate, whether its carbon came from fossil-fuel combustion or
+from a non-fossil-fuel source.
+
+The paper's Premise P3 (page 6) states exactly this, and uses it in two
+places: the removal term `N_F / τ_res` of Eq. (3), and the cancellation
+of removal fractionation in the per-origin balance of §4.4.
+
+This file proves:
+
+* `removal_total`, `removal_share`: if every molecule is removed at the
+  same rate `k`, the fossil-origin pool loses `k N_F`, the
+  non-fossil-fuel pool loses `k N_N`, the total loses `k C`, and each
+  pool's share of the removal equals its share of the atmosphere.
+* `removal_rate_tau`: with `k = 1/τ_res`, the fossil-origin pool loses
+  `N_F / τ_res`, the removal term of the paper's Eq. (3).
+* `fractionation_same_for_both_pools`: a removal process that favors one
+  isotope applies one factor `α` to ¹³CO₂ relative to ¹²CO₂. For any pool
+  with ratio `R`, its ¹³C/¹²C removal ratio is `α R`, the same function of
+  `R` for both pools.
+* `fractionation_conserves_13C`: removal only divides a pool's ¹³C
+  between what stays and what leaves; the two parts always sum to the
+  ¹³C the pool had. Fractionation changes the division, never the total.
+
+No new postulate enters: P3 is Dalton's statement that particles of a homogeneous body are alike,
+applied to CO₂ molecules.
+-/
+
+namespace KeelingClassical.Removal
+
+/-- Removing every molecule at rate `k` removes `k N_F + k N_N = k C`. -/
+theorem removal_total (k NF NN : ℝ) : k * NF + k * NN = k * (NF + NN) := by
+  ring
+
+/-- Each pool's share of the removal equals its share of the atmosphere. -/
+theorem removal_share {k NF NN : ℝ} (hk : k ≠ 0) (hC : NF + NN ≠ 0) :
+    k * NF / (k * (NF + NN)) = NF / (NF + NN) := by
+  fsr
+
+/-- With `k = 1/τ_res`, the fossil-origin pool loses `N_F / τ_res`
+(the removal term of the paper's Eq. (3)). -/
+theorem removal_rate_tau (τ NF : ℝ) : (1 / τ) * NF = NF / τ := by
+  ring
+
+/-- A removal process with ¹³C/¹²C factor `α` removes ¹³C and ¹²C from a
+pool with ratio `R` in the ratio `α R`, whichever pool it is. -/
+theorem fractionation_same_for_both_pools {α k R N12 : ℝ} (hk : k ≠ 0) (hN : N12 ≠ 0) :
+    (α * k * (R * N12)) / (k * N12) = α * R := by
+  fsr
+
+/-- Removal divides a pool's ¹³C between what stays and what leaves; the
+two always sum to the pool's ¹³C. -/
+theorem fractionation_conserves_13C (N13 r13 : ℝ) : (N13 - r13) + r13 = N13 := by
+  ring
+
+end KeelingClassical.Removal
+
