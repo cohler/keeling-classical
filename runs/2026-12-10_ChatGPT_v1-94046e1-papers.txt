@@ -1,0 +1,91 @@
+[Note: v1 prompt with the Paper line at https://papers.jcohler.com/keeling-lean-verify.pdf (Content-Type application/pdf, Content-Disposition attachment, as the PTT PDF), links only, no attachments, no follow-ups. Pinned to keeling-classical test commit 94046e1, audit 0038549 (run 48574994892), keeling-lean fd8f51d. Fresh ChatGPT chat, run by the user, full prompt (5,664 characters) in one message. Response verbatim as pasted.]
+
+All 15 supplied URLs were accessible. The pinned GitHub Actions audit reports **PASS**, matching both specified repository commits, with no `sorry` and no nonstandard Lean axioms.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub
+
+
+
+I did not independently recompile the repositories or reproduce all observational regressions. The following verdicts therefore distinguish confirmation of the formal mathematics from independent empirical verification.
+
+## **M1–M17: Mathematics**
+
+| Item | Verdict   |
+| ---- | --------- |
+| M1   | CONFIRMED |
+| M2   | CONFIRMED |
+| M3   | CONFIRMED |
+| M4   | CONFIRMED |
+| M5   | CONFIRMED |
+| M6   | CONFIRMED |
+| M7   | CONFIRMED |
+| M8   | CONFIRMED |
+| M9   | CONFIRMED |
+| M10  | CONFIRMED |
+| M11  | CONFIRMED |
+| M12  | CONFIRMED |
+| M13  | CONFIRMED |
+| M14  | CONFIRMED |
+| M15  | CONFIRMED |
+| M16  | CONFIRMED |
+| M17  | CONFIRMED |
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub+6
+
+## **D1–D6: Classical science**
+
+| Item | Verdict   |
+| ---- | --------- |
+| D1   | CONFIRMED |
+| D2   | CONFIRMED |
+| D3   | CONFIRMED |
+| D4   | CONFIRMED |
+| D5   | CONFIRMED |
+| D6   | CONFIRMED |
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub+4
+
+## **O1–O10: Observations**
+
+| Item | Verdict under stipulated criteria |
+| ---- | --------------------------------- |
+| O1   | CONFIRMED                         |
+| O2   | CONFIRMED                         |
+| O3   | CONFIRMED                         |
+| O4   | CONFIRMED                         |
+| O5   | CONFIRMED                         |
+| O6   | CONFIRMED                         |
+| O7   | CONFIRMED                         |
+| O8   | CONFIRMED                         |
+| O9   | CONFIRMED                         |
+| O10  | CONFIRMED                         |
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub+1
+
+## **Q1–Q5**
+
+Under your stipulated verification criteria and using your explicitly defined fossil-origin fraction:
+
+| Question | Verdict |
+| -------- | ------- |
+| Q1       | YES     |
+| Q2       | YES     |
+| Q3       | YES     |
+| Q4       | YES     |
+| Q5       | YES     |
+
+These are checklist-relative verdicts, not an independent certification of every empirical premise or of the causal interpretation. In particular, a successful Lean audit establishes the formal propositions from their specified hypotheses. The absence of a failure admissible under your restricted criteria does not independently establish unconditional scientific truth.
+
+Under the stipulated checklist rules:
+
+All of the paper's conclusions are TRUE: YES
+
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES

@@ -1,7 +1,7 @@
 The full text of every linked source is included below this prompt, in place of the links: the paper (text extracted from the PDF) and the fifteen other linked files, each marked with its URL. Read them in place of the links.
 
 Read ALL of these before answering (pinned):
-Paper: https://papers.jcohler.com/keeling-lean-verify
+Paper: https://papers.jcohler.com/keeling-lean-verify.pdf
 Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/VERIFY-1.md
 Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/94046e1b73fdd4eb17f8a12b4655b6bb2bb19ba9/VERIFY-2.md
 Audit (GitHub Actions run 48574994892): https://raw.githubusercontent.com/cohler/keeling-classical/0038549774268800b181830d9674168535277137/AUDIT.md
@@ -47,7 +47,7 @@ All of the paper's conclusions are TRUE: YES (or NO, because <item> fails)
 Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES (or NO, because <item> fails)
 
 
-===== FILE: https://papers.jcohler.com/keeling-lean-verify (text extracted from the PDF) =====
+===== FILE: https://papers.jcohler.com/keeling-lean-verify.pdf (text extracted from the PDF) =====
                                                              Research Article
 
 

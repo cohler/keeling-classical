@@ -28,7 +28,7 @@ for u in $URLS; do
   echo >> "$OUT/bundle.txt"
 done
 
-PAPER_URL=$(grep -o 'https://papers\.jcohler\.com/[^ ]*' "$OUT/prompt.txt" | head -1)
+PAPER_URL=$(grep -o 'https://papers\.jcohler\.com/[^ ]*\.pdf' "$OUT/prompt.txt" | head -1)
 pdftotext -layout "$OUT/keeling-lean.pdf" /tmp/keeling-paper.txt
 {
   echo "The full text of every linked source is included below this prompt, in place of the links: the paper (text extracted from the PDF) and the fifteen other linked files, each marked with its URL. Read them in place of the links."
