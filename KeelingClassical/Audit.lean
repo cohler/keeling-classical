@@ -2,6 +2,7 @@ import Keeling
 import KeelingClassical.Keeling1958
 import KeelingClassical.Craig1957
 import KeelingClassical.CarbonStability
+import KeelingClassical.SmallRatio
 
 set_option linter.style.header false
 
@@ -66,3 +67,7 @@ if any of them uses `sorry` or any axiom other than `propext`,
 
 -- keeling-classical: carbon isotope stability (Lavoisier, Dalton, NUBASE2020, AME2020)
 #print axioms KeelingClassical.CarbonStability.carbon_isotopes_stable
+
+-- keeling-classical: Premise P2, small ratio (IUPAC CIAAW 2024)
+#print axioms KeelingClassical.R_of_craigDelta
+#print axioms KeelingClassical.ratio_small
