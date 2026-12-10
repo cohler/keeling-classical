@@ -4,7 +4,7 @@ Paper: Cohler and Soon, *A Lean-Verified Isotopic Falsification of Fossil
 Dominance in Atmospheric CO₂ via Origin-Based Mass Partitioning and the
 Keeling Intercept*. PDF (direct download, pinned to keeling-lean commit
 `fd8f51d`):
-https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/paper/keeling-lean.pdf
+https://cdn.jsdelivr.net/gh/cohler/keeling-lean@fd8f51d3224d2142ee431f67b35077599bdbb113/paper/keeling-lean.pdf
 
 Machine-checked proofs:
 * `keeling-lean` (commit `fd8f51d`, tag v1.3): https://github.com/cohler/keeling-lean

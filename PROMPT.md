@@ -6,7 +6,7 @@ audit (run 48566931296), and keeling-lean commit `fd8f51d` (tag v1.3).
 
 ```
 Read ALL of these before answering (pinned):
-Paper: https://raw.githubusercontent.com/cohler/keeling-classical/c033a61d57addb81ced6b9113511fdfb708ba32b/paper/keeling-lean.pdf
+Paper: https://cdn.jsdelivr.net/gh/cohler/keeling-classical@c033a61d57addb81ced6b9113511fdfb708ba32b/paper/keeling-lean.pdf
 Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/c033a61d57addb81ced6b9113511fdfb708ba32b/VERIFY-1.md
 Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/c033a61d57addb81ced6b9113511fdfb708ba32b/VERIFY-2.md
 Audit (GitHub Actions run 48566931296): https://raw.githubusercontent.com/cohler/keeling-classical/1ed84c7d04d21e02991a236330020074f32d6177/AUDIT.md

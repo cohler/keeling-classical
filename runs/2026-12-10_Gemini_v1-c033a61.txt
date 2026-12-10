@@ -1,0 +1,48 @@
+[Note: v1 prompt, links only, no attachments, no follow-ups. Pinned to keeling-classical test commit c033a61, audit 1ed84c7 (run 48566931296), keeling-lean fd8f51d. Run by the user in Gemini. Gemini could not open the paper PDF: raw.githubusercontent.com serves it as application/octet-stream, not application/pdf. O2 answered UNABLE for that reason; every other item CONFIRMED. Response verbatim as pasted.]
+
+I wasn't able to access the paper PDF (`[https://raw.githubusercontent.com/cohler/keeling-classical/c033a61d57addb81ced6b9113511fdfb708ba32b/paper/keeling-lean.pdf](https://raw.githubusercontent.com/cohler/keeling-classical/c033a61d57addb81ced6b9113511fdfb708ba32b/paper/keeling-lean.pdf)`); if you want O2 verified against Tables 1–2, you can paste their content here.
+
+M1: CONFIRMED
+M2: CONFIRMED
+M3: CONFIRMED
+M4: CONFIRMED
+M5: CONFIRMED
+M6: CONFIRMED
+M7: CONFIRMED
+M8: CONFIRMED
+M9: CONFIRMED
+M10: CONFIRMED
+M11: CONFIRMED
+M12: CONFIRMED
+M13: CONFIRMED
+M14: CONFIRMED
+M15: CONFIRMED
+M16: CONFIRMED
+M17: CONFIRMED
+
+D1: CONFIRMED
+D2: CONFIRMED
+D3: CONFIRMED
+D4: CONFIRMED
+D5: CONFIRMED
+D6: CONFIRMED
+
+O1: CONFIRMED
+O2: UNABLE https://raw.githubusercontent.com/cohler/keeling-classical/c033a61d57addb81ced6b9113511fdfb708ba32b/paper/keeling-lean.pdf
+O3: CONFIRMED
+O4: CONFIRMED
+O5: CONFIRMED
+O6: CONFIRMED
+O7: CONFIRMED
+O8: CONFIRMED
+O9: CONFIRMED
+O10: CONFIRMED
+
+Q1: YES
+Q2: YES
+Q3: YES
+Q4: YES
+Q5: YES
+
+All of the paper's conclusions are TRUE: YES
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES
