@@ -2,9 +2,9 @@ The full text of every linked source is included below this prompt, in place of 
 
 Read ALL of these before answering (pinned):
 Paper: https://papers.jcohler.com/keeling-lean-verify.pdf
-Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/VERIFY-1.md
-Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/VERIFY-2.md
-Audit (GitHub Actions run 48601052719): https://raw.githubusercontent.com/cohler/keeling-classical/c7dc08395de140ad7fb3a81b2ff2707bc65259a4/AUDIT.md
+Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/VERIFY-2.md
+Audit (GitHub Actions run 48604245516): https://raw.githubusercontent.com/cohler/keeling-classical/1abb751a7ea0d120f8f46c935f0073080ec903ce/AUDIT.md
 Lean files (keeling-lean):
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Basic.lean
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/MassBalance.lean
@@ -14,11 +14,11 @@ https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b3
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/FossilFraction.lean
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/ResidenceTime.lean
 Lean files (keeling-classical):
-https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/Craig1957.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/Keeling1958.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/CarbonStability.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/SmallRatio.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/RemovalByIdentity.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/Craig1957.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/Keeling1958.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/CarbonStability.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/SmallRatio.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/RemovalByIdentity.lean
 
 Answer every item M1-M17, D1-D6, O1-O10 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean text or premise contradicting its quoted source; contradicting measurement), or UNABLE plus the inaccessible link. No qualifiers.
 
@@ -1387,7 +1387,7 @@ arising from the use of, or reliance on, any material published herein.
 Science of Climate Change                                               https://scienceofclimatechange.org
                                                    23
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/VERIFY-1.md =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/VERIFY-1.md =====
 # Verification checklist: Keeling intercept paper (part 1 of 2)
 
 Paper: Cohler and Soon, *A Lean-Verified Isotopic Falsification of Fossil
@@ -1468,10 +1468,16 @@ few percent, each under a year) are negligible when integrated over a
 window longer than `τ_res`; that is Premise P5 (O7).
 
 **M7. Theorem 3: the Keeling relation, mass-weighted form.** If
-`d(C δ)/dC = δ_I(C)` on the window, then
-`δ(C) = δ̄_I + (δ(C₀) − δ̄_I) C₀/C`: a straight line in `1/C` whose
-intercept is `δ̄_I`, the mean of `δ_I` weighted by `dC` (Eq. 10).
-`keeling_mass_weighted_mean`, `massWeightedMean`
+`d(C δ)/dC = δ_I(C)` on the window, then at every endpoint `C` of the
+window `δ(C) = δ̄_I + (δ(C₀) − δ̄_I) C₀/C`, where `δ̄_I` is the mean of
+`δ_I` weighted by `dC` from `C₀` to `C` (Eq. 10). Where `δ̄_I` is constant
+on the window, the plot of `δ` against `1/C` is a straight line with
+intercept `δ̄_I`. Whether it is constant is measured, not assumed (paper
+P6): "Linearity of the fit is necessary for the input signature to have
+been constant within the window; a structural-break scan of the residuals
+is the sharper test." The measured windows are linear, `r²` from 0.959 to
+0.997 (O1-O3); the scan finds the 1998 break (O10), and the paper splits
+the window there. `keeling_mass_weighted_mean`, `massWeightedMean`
 (`Keeling/KeelingRelation.lean`). The proof uses only the fundamental
 theorem of calculus. Keeling (1958) is its constant case (D6).
 
@@ -1581,7 +1587,7 @@ the fundamental theorem of calculus.
 Part 4 (Observations, O1-O10), Conclusion, and Provenance. Items cited
 across the two files are the same items.
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/VERIFY-2.md =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/VERIFY-2.md =====
 # Verification checklist: Keeling intercept paper (part 2 of 2)
 
 This is the second half of the checklist. `VERIFY-1.md` holds the header,
@@ -1810,7 +1816,7 @@ as sets of atoms (D2), the measured values O1-O10, and proved mathematics
 | Intercepts | Measured | [11, 15, 20, 22, 24, 26, 29, 32] | O1-O3, O10 |
 | 2025 values, `δ_F` | Measured | [16, 29, 30], [1] | O4, O5 |
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/c7dc08395de140ad7fb3a81b2ff2707bc65259a4/AUDIT.md =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1abb751a7ea0d120f8f46c935f0073080ec903ce/AUDIT.md =====
 # Axiom audit
 
 GENERATED BY GITHUB ACTIONS ON GITHUB'S SERVERS. NOT WRITTEN BY HAND.
@@ -1825,11 +1831,11 @@ proof uses `sorry` or any other axiom.
 
 ## Provenance
 
-* Workflow run: https://github.com/cohler/keeling-classical/actions/runs/48601052719
-* keeling-classical commit audited: `1c267e12565ed34247ad3f943f73b53a65e04e38`
+* Workflow run: https://github.com/cohler/keeling-classical/actions/runs/48604245516
+* keeling-classical commit audited: `982dff39f7656bf8b404b6a826fef86ad6b02918`
 * keeling-lean commit audited: `fd8f51d3224d2142ee431f67b35077599bdbb113` (https://github.com/cohler/keeling-lean)
 * Lean: `Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)`
-* Date (UTC): 2026-12-10 17:10
+* Date (UTC): 2026-12-10 17:29
 
 This file is published by `github-actions[bot]` to the `audit` branch
 after the audit passes. It describes the proofs in the keeling-classical
@@ -2408,7 +2414,7 @@ theorem linear_ramp_inventory (α τ T : ℝ) (hτ : τ ≠ 0) :
 
 end Keeling
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/Craig1957.lean =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/Craig1957.lean =====
 import Keeling
 
 set_option linter.style.header false
@@ -2467,7 +2473,7 @@ theorem craig_ratio_vs_total {x12 x13 : ℝ} (h12 : x12 ≠ 0) (hsum : x12 + x13
 
 end KeelingClassical
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/Keeling1958.lean =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/Keeling1958.lean =====
 import Keeling
 
 set_option linter.style.header false
@@ -2537,7 +2543,7 @@ theorem keeling1958_line {g δ : ℝ → ℝ} {k C0 C : ℝ}
 
 end KeelingClassical
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/CarbonStability.lean =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/CarbonStability.lean =====
 import Mathlib
 
 set_option linter.style.header false
@@ -2683,7 +2689,7 @@ theorem carbon_isotopes_stable :
 
 end KeelingClassical.CarbonStability
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/SmallRatio.lean =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/SmallRatio.lean =====
 import KeelingClassical.Craig1957
 
 set_option linter.style.header false
@@ -2754,7 +2760,7 @@ theorem ratio_small {Rstd δ : ℝ} (h1 : 0.011091 ≤ Rstd) (h2 : Rstd ≤ 0.01
 
 end KeelingClassical
 
-===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/1c267e12565ed34247ad3f943f73b53a65e04e38/KeelingClassical/RemovalByIdentity.lean =====
+===== FILE: https://raw.githubusercontent.com/cohler/keeling-classical/982dff39f7656bf8b404b6a826fef86ad6b02918/KeelingClassical/RemovalByIdentity.lean =====
 import Keeling
 
 set_option linter.style.header false
