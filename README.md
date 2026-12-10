@@ -1,5 +1,7 @@
 # keeling-classical
 
+[![Lean build and axiom audit](https://github.com/cohler/keeling-classical/actions/workflows/lean-build.yml/badge.svg)](https://github.com/cohler/keeling-classical/actions/workflows/lean-build.yml)
+
 Lean 4 companion to [keeling-lean](https://github.com/cohler/keeling-lean).
 
 Every conclusion of the paper by Cohler and Soon, *A Lean-Verified Isotopic
@@ -19,6 +21,11 @@ imports `keeling-lean`, pinned to commit
 (tag v1.3).
 
 Work in progress.
+
+The badge above shows the latest build result.
+[`AUDIT.md`](https://github.com/cohler/keeling-classical/blob/audit/AUDIT.md),
+published by `github-actions[bot]` to the `audit` branch after each passing
+run, lists every theorem with its axioms and the exact commits audited.
 
 ## License
 
