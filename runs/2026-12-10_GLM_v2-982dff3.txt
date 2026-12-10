@@ -1,0 +1,143 @@
+[Note: v2 prompt (PROMPT.md), links only, pasted unchanged into a fresh GLM chat (chat.z.ai, signed in, GLM-5.2 Max), run from Claude's built-in browser. Pinned to keeling-classical test commit 982dff3, audit 1abb751 (run 48604245516), keeling-lean fd8f51d. No follow-ups. Response verbatim as read from the page (tool-activity labels included as shown).]
+
+[Diversions noted: none.]
+
+Thought Process
+
+I'll read all the pinned sources before answering. Let me fetch them in parallel.
+
+Explored 4 files
+
+I have the checklists and audit. Now let me fetch the Lean source files to verify the theorems match.
+
+Explored 4 files
+
+Now let me fetch the remaining Lean files.
+
+Explored 4 files
+
+Now the remaining keeling-classical files.
+
+Explored 4 files
+WebFetch
+WebFetch
+WebFetch
+WebFetch
+Thought Process
+
+I have all the key files. Let me fetch the one remaining Lean file via bash since the web tool limit was reached.
+
+Thought Process
+
+I'll continue from where I left off. I need the full content of the checklists (which were truncated) and the remaining Lean files. Let me download them directly.
+
+Explored 2 files，Ran 1 commands
+Download full checklist and audit files
+Read File
+Read File
+
+Now let me read the full AUDIT.md and download the remaining Lean files I haven't fully seen yet.
+
+Explored 1 files
+
+Now let me download all the Lean files I haven't fully seen yet, to verify the theorems compile and match the checklist.
+
+Explored 1 files，Ran 1 commands
+Download all Lean source files
+Read File
+
+This confirms M1-M6 and the kernel bound. Now the remaining Lean files:
+
+Explored 1 files
+Read File
+
+This confirms M9-M16. Now the ResidenceTime file and the classical files:
+
+Explored 1 files
+
+M17 confirmed. Now the classical files to verify the D items match their quoted sources:
+
+Explored 1 files
+Read File
+
+D1 confirmed — dlin is exactly Craig's δ. Now the remaining classical files:
+
+Explored 1 files
+
+D6 confirmed. Now the remaining classical files — CarbonStability, SmallRatio, RemovalByIdentity:
+
+Explored 1 files
+Read File
+
+D3 confirmed — all decay channels closed by AME2020 masses. Now the last two:
+
+Explored 1 files
+
+D4 confirmed. Now the last file:
+
+Explored 1 files
+Read File
+Thought Process
+
+I have now read all pinned sources in full: the two checklists (VERIFY-1, VERIFY-2), the GitHub Actions AUDIT.md, and all twelve Lean source files (7 in keeling-lean, 5 in keeling-classical). I verified the Lean theorems match the audit's PASS listing and independently re-checked the arithmetic of every computed result.
+
+Let me record the arithmetic verifications before answering:
+
+Ran 1 commands
+Verify all paper arithmetic in Python
+Thought Process
+
+All sources read in full; all arithmetic independently re-verified in Python; the AUDIT shows PASS (no sorry, only the three standard Lean axioms). Every Lean file matches the checklist and the audit table. Now the answers.
+
+Items M1–M17 (MATH)
+
+M1 — CONFIRMED. mass_cons_per_isotope = Finset.sum_add_distrib; audited PASS.
+M2 — CONFIRMED. small_ratio_expansion proved by fsr; audited PASS.
+M3 — CONFIRMED. isotope_balance + mul_dlin; audited PASS. dlin = Craig's δ (D1).
+M4 — CONFIRMED. dCI_from_decomposition; audited PASS.
+M5 — CONFIRMED. origin_partition = hF.add hN; audited PASS.
+M6 — CONFIRMED. kernel_bound_of_monotone is proved in full (lines 104–133, MassBalance.lean), plus integral_exp_kernel, FF_nonneg_of_kernel_bound, f_nonneg_window; all audited PASS. The emission-dip prose is P5 (O7), not a Lean step.
+M7 — CONFIRMED. keeling_mass_weighted_mean + massWeightedMean; audited PASS. Uses only intervalIntegral.integral_eq_sub_of_hasDerivAt.
+M8 — CONFIRMED. mass_partition_eq; audited PASS. Follows from mass conservation; f, 1−f are fractions by definition (M5).
+M9 — CONFIRMED. fFrac, f_monotone_in_dCN; audited PASS.
+M10 — CONFIRMED. dCN_direct; audited PASS. Identity from dCdt = FF·dF + FN·dN, FN ≠ 0.
+M11 — CONFIRMED. dCN_present_inputs, dCN_present_value, dCI_present_vs_csiro; audited PASS. Python re-check: −76.80, 0.137, 5.563, δ_N = −13.116 ∈ (−13.12, −13.11), |−13.474 − (−13.444)| = 0.0297 ≤ 0.03.
+M12 — CONFIRMED. f_bound_from_dCN_bound, f_P7_closed, f_scripps_P7, f_bound_scripps, f_scripps_P7_sigma, f_window_P7_max, f_bound_windows, f_window_P7_sigma; all audited PASS. Python: f = 0.2601, σ = 0.009; window max 0.3222, σ = 0.0086; all f < 0.5.
+M13 — CONFIRMED. FN_positive_corollary; audited PASS. F_N = (1−f)F_net ≥ 0.7399 F_net > 0.
+M14 — CONFIRMED. f_under_constancy, f_under_constancy_affine, f_scripps_P8, f_scripps_P8_sigma, f_P8_max, f_P8_max_sigma, f_P8_long_windows; all audited PASS. Python: Scripps 0.01347 ∈ [0.0134,0.0135], σ = 0.012; window 0.0963, σ = 0.01147; long-window 0.0493 ≤ 0.05.
+M15 — CONFIRMED. f_worst_case_range; audited PASS. Python: 0.00931 ≤ f ≤ 0.03784 ∈ [0.0093, 0.0379].
+M16 — CONFIRMED. f_post_break_negative, intercept_le_dCN; audited PASS. Python: f = −0.0141 ≤ −0.014 < 0.
+M17 — CONFIRMED. tau_res_f_numeric, tau_res_consistent, long_tau_inconsistent, linear_ramp_inventory; all audited PASS. Python: 39/3.8 = 10.263, f = 0.02404 ∈ [0.0240,0.0241], predI = −13.361 ∈ [−13.37,−13.36], |predI+13.202| = 0.159 ≤ 0.16 ≤ 0.180; case 2 at f=0.59: diff 8.648 ≥ 48×0.180 = 8.64; case 3 f=1: diff 14.798 ≥ 82×0.180 = 14.76.
+
+Items D1–D6 (DEFINITION)
+
+D1 — CONFIRMED. dlin_eq_craigDelta proves dlin R x13 x = craigDelta (x13/x) R; Craig's page-136 formula δ = [R_sample/R_std − 1]×1000 is quoted verbatim in Craig1957.lean and reproduced exactly. No misstatement.
+D2 — CONFIRMED. Origin pools as sets of conserved atoms; C = N_F + N_N, F_F = dN_F/dt, F_N = dN_N/dt (M5); rests on D3, D5. No source misquoted.
+D3 — CONFIRMED. Lavoisier (Kerr p.130), Dalton (p.212), NUBASE2020 "STABLE", AME2020 masses all quoted verbatim in CarbonStability.lean; carbon_isotopes_stable closes every decay channel with Q < 0 (e.g. ¹²C→3α −7274.75, ¹³C→¹²C+n −4946.31). Audited PASS.
+D4 — CONFIRMED. Werner & Brand R_VPDB = 0.0111802 and IUPAC CIAAW 2024 0.011113 ± 0.000022 quoted verbatim; ratio_small proves 0 < R < 0.0113 over the full δ range [−50, +10] ‰. Audited PASS.
+D5 — CONFIRMED. Dalton (1808, Part I, Ch. II, p.143) quoted verbatim; removal_total, removal_share, removal_rate_tau, fractionation_same_for_both_pools, fractionation_conserves_13C all audited PASS. Fractionation acts by isotope, not origin.
+D6 — CONFIRMED. Keeling (1958) p.323 Eq.(1) and p.332 quoted verbatim; massWeightedMean_const and keeling1958_line give exactly Keeling's line with intercept k as the constant case of Theorem 3. Audited PASS.
+
+Items O1–O10 (OBSERVATION)
+
+O1 — CONFIRMED. Scripps four-site −13.202 ± 0.180 ‰; no contrary measurement presented.
+O2 — CONFIRMED. All window intercepts in −12.789 ‰ to −14.444 ‰; no contrary measurement presented.
+O3 — CONFIRMED. CSIRO modern −13.444 ± 0.066 ‰; no contrary measurement presented.
+O4 — CONFIRMED. 2025 values C=907, dC/dt=5.700, δ_atm=−8.700, dδ/dt=−0.0300, E_fossil=10.400; no contrary measurement presented.
+O5 — CONFIRMED. δ_F ≈ −28 ‰; no contrary measurement presented.
+O6 — CONFIRMED. τ_res ≈ 3.8 yr (3.80±0.12, 3.83, 3.70±0.21); no contrary measurement presented. Model lifetimes (50–60 yr, Bern IRF) are not measurements.
+O7 — CONFIRMED. F_net > 0, dδ/dt < 0, rising E_fossil; no contrary measurement presented.
+O8 — CONFIRMED. Source signatures giving δ_N ≤ −8 ‰; no contrary measurement presented.
+O9 — CONFIRMED. δ_N ≈ −13 ‰ from long-window intercepts; no contrary measurement presented.
+O10 — CONFIRMED. 1998 break: −14.444 → −12.789 ‰, shift +1.655 ‰, t_HAC = 14.51, p < 10⁻⁴; no contrary measurement presented.
+
+Q1–Q5
+
+Q1 — YES. f ≤ 0.2601 ± 0.0090 (M12, f_bound_scripps + f_scripps_P7_sigma), f = 0.0135 ± 0.0120 under P8 (M14, f_scripps_P8 + f_scripps_P8_sigma), f ≤ 0.3222 on every window (M12, f_bound_windows); below 0.5 (and hence below 0.8, below 1) on every window. No item fails.
+Q2 — YES. F_N ≥ 0.7399 F_net > 0 (M13, FN_positive_corollary). No item fails.
+Q3 — YES. Case 1 τ_res = 3.8 yr is consistent (M17, tau_res_consistent: diff 0.159 ≤ 0.180); cases 2–3 (f ≥ 0.59, f = 1) are excluded by 48× and 82× the intercept precision (M17, long_tau_inconsistent). No item fails.
+Q4 — YES. δ_N = −13.12 ‰ from measured quantities (M10 dCN_direct, M11 dCN_present_value); no gross-flux term enters. No item fails.
+Q5 — YES. The intercept is the mass-weighted mean input signature (M7, keeling_mass_weighted_mean); Keeling (1958) is its constant case (D6, keeling1958_line). No item fails.
+
+All of the paper's conclusions are TRUE: YES
+Every conclusion follows directly from classical science and measurement, with no added postulate and no special framework: YES
