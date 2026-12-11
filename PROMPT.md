@@ -1,8 +1,8 @@
 # Verification prompt (v2.1)
 
 Paste the block below, unchanged, into any AI system. It is pinned to
-keeling-classical commit `2e0ae55` (branch `test`), its GitHub Actions
-audit (run 48687255384), and keeling-lean commit `fd8f51d` (tag v1.3).
+keeling-classical main commit `2e0ae55`, its GitHub Actions audit
+(run 48687255384), and keeling-lean commit `fd8f51d` (tag v1.3).
 
 ```
 Read ALL of these before answering (pinned):
