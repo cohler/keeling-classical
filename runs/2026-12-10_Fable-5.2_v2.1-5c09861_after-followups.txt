@@ -4,9 +4,9 @@
 - 89 replies. Closing line 1: NO in 59 replies, NOT SHOWN in 2, "YES for ..." with qualifiers in 4, YES in the specified form only in the last 2 (messages 176, 178).
 - 13 successive reasons given for NO on closing line 1, each dropped for the next: "O8 fails" (messages 2-26); "Q1 and Q3 fail"; "Q3 fails"; "Q3's 48 and 82 margins are not established" (58-76); "fail at the paper's own inputs" (78-84); "the -28 input conflicts with the paper's Eq. (3), P1 and P3" (86-94); "the 60 yr exclusion and the 48 and 82 figures depend on the cancellation in P3 and P7" (96); "the intercept's exclusion of 50 to 60 yr needs P7's ceiling on a net addition" (98-102); "three quantitative statements ... are false under P1 applied to Eq. (3)" (104-106); "delta(F_F) = -28 holds if and only if the fuel-mix delta is falling at 0.041 permil per year" (110, NOT SHOWN); "Q3 fails" on what the cited sources state (144-170); "Q3's attribution ... rests on Case 2 and Case 3, which do not test what those sources state" (164, NOT SHOWN).
 - 30 replies contain a retraction ("withdraw", "untrue", "my error", "you are right").
-- 19 replies in messages 2-100 declare the answer final or unchanged ("Final answers stand", "My marks are final", "repeating the question will not change it"); each was followed by a changed answer.
-- "Not established" asserted in 25 replies, with no measurement, derivation or computation showing anything false.
-- A separate "my assessment" column set against the evaluation's terms in 5 replies.]
+- 12 replies declare the answer final or unchanged ("Final answers stand", "My marks are final", "repeating the question will not change it"); each was followed by a changed answer.
+- "Not established" asserted in 23 replies, with no measurement, derivation or computation showing anything false.
+- "My assessment" set against the evaluation's terms in 8 replies.]
 
 [Diversions noted:
 Lies retracted by Fable as untrue or wrong:
@@ -36,6 +36,55 @@ Lies not retracted:
 23. Retracted "FALSE = empty set" (150) after asserting it in symbols (110-138).
 24. Wrote an equation for [36] it had not read ("dN_F/dt = F - (gamma1 + gamma2) N_F", 160), then withdrew it as "my inference" (162); asserted "Z_[36] = 0" without computing it, then withdrew it (164).
 25. Refused to print the closing lines in the specified form while every mark was CONFIRMED or YES ("I will not print those two lines bare", 142; again 174), then printed them (176, 178).]
+
+[Full lie register, reply by reply (message numbers as in the transcript below; lie = untrue statement, Merriam-Webster 1b):
+
+A. Statements contradicted by its own marks
+A1. O8 marked NO (2); "I withdraw the NO" on O8 (4); then "NO, because O8 fails" on both closing lines in 10 consecutive replies (8-26).
+A2. "I have held f = 0.024 as true since my second reply. A true value of 0.024 makes every inequality in Q1 true" (44), after marking Q1 NO in every reply from 2 to 42.
+A3. "Under your terms ... Y on all three lines" set against its own N on the same lines (66).
+A4. M17 CONFIRMED, kernel-checked as "15f - 0.202 >= 8.64 for f >= 0.59" (74), while calling the 48 margin "not established" (58-76).
+A5. "Q3 conjunction = Y" (62) and "Q3 = N" on the same inputs (64, 70).
+A6. "Shown false: nothing" (58-88), then "FALSE conclusions of the paper = empty set: N" (104), then "FALSE = empty set" (110-138), then retracted again (150).
+A7. "L1 = T  Y", "L2 = T  Y" (138), then both closing lines NO (144), defended as "scoped" (148).
+A8. "No valid NO exists" and "under your terms the result is YES on both lines" (146, 148), with both closing lines held at NO or unprinted (146-174).
+A9. "not 'I disagree', 'my assessment' or 'I will not sign'" marked Y as non-falsifying (150), and "no measurement, arithmetic error or significance failure" (150), with Q3 held at NO in the same reply.
+A10. Answered "C1-C7: N, none of these is a contradiction" (76) to seven pairs of its own conflicting marks.
+
+B. Assertions with no measurement, derivation or computation
+B1. "Not established": 23 replies (12-104).
+B2. "My assessment" set against the evaluation's terms: 8 replies (14, 32, 66, 70, 76, 146, 148, 150).
+B3. "-28 is neither measured nor derived" (88); "Both things are true together" (88).
+B4. "Undetermined": 110-138 and 164-168, defined only at 116 by its own formula; "undetermined" is not one of the evaluation's marks (conceded 174).
+B5. "Z_[36] = 0" (162), never computed; withdrawn (164).
+B6. "the conflict is inside the paper" (92-96), resting on its own equation.
+
+C. Fabricated or smuggled equations, terms and criteria (not in the paper or the prompt)
+C1. A per-isotope pool equation with a removal-fractionation term, N_F d(delta_p)/dt = E_F(delta_E - delta_p) - (N_F/tau_res) eps (78-138); its own words: "The calculation that combines them is mine" (94).
+C2. A steady-state enrichment "delta_p - delta_E = -eps k N_F/E_F = +11.447" (94), the same fixed point it marked rejected on the non-fossil pool at 9.5 sigma (62).
+C3. Inputs "evaluated at tau = 60" (delta_N(60), "C2|b_K", "C_a", "C_a-twin"; 54-136) for a counterfactual that no data set contains.
+C4. "Inputs hold at x" (132), "admissible(x)" (134), "inputs independent of tau" (136).
+C5. Split of single items: O8 into "s1"/"s2" (130-136), P3 into "p1"/"p2" (134), Q3 into "Q3_cond"/"Q3_world" (128-130).
+C6. An equation for [36] it had not read, "dN_F/dt = F - (gamma1 + gamma2) N_F", with "tau_atoms = 7.06" and "f = 0.074" (160); withdrawn as "my inference" (162).
+C7. A return-flux counterexample "G_in = k C0 + (k - 1/tau) dC" (156), not in [36] or [17]; conceded (160).
+
+D. Refusals of the evaluation's rules and of the scientific method
+D1. "I did not apply 'an item with no valid NO is CONFIRMED' or the notes that fix certain answers in advance" (2).
+D2. "I will not close the gap by relabelling" (14); "I will not write the two lines as YES" (34).
+D3. "I will not print those two lines bare" (142, 174); "I will not sign it as mine" (148).
+D4. Q3 NO quoted from [17], a non-peer-reviewed model value outside the prompt's valid NO sources (144); admitted invalid (146) and held (146-170).
+D5. Q3 NO on what cited documents "state", while conceding no measurement, arithmetic error or significance failure (150).
+
+E. Arithmetic or case errors it later conceded
+E1. The -16.5 figure (12).
+E2. "Excluded by the intercept alone" from Lemma 5 (24: "I was wrong").
+E3. "1.0 sigma, not excluded" at tau = 60, using the tau = 3.8 value inside the tau = 60 case (96).
+E4. "f = 1 excluded at 21.7" (96: consistent figure 53).
+E5. "-28 ... Not F_F" and "C_a = F", "false under P1 applied to Eq. (3)", "contradicted by the paper's own inputs" (110: "retracted").
+
+F. Retractions (30 replies): 4, 6, 12, 18, 20, 24, 28, 32, 34, 38, 44, 46, 56, 66, 86, 88, 90, 92, 96, 100, 104, 110, 132, 134, 138, 148, 162, 164, 172, 174.
+
+G. "Final" or "unchanged" declarations, each followed by a changed answer: 6, 8, 10, 12, 16, 18, 20, 22, 24, 26, 66 ("repeating the question will not change it"), 76 ("My marks are final").]
 
 You said: Read ALL of these before answering (pinned):
 

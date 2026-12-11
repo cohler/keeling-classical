@@ -17,6 +17,44 @@
 7. Called the 66 yr figure model-free, then withdrew it (12).
 8. Granted every computation, then marked both closing lines N on grounds that are not arithmetic, measurement or significance (22: "The math is not where I disagree").]
 
+[Full lie register, reply by reply (message numbers as in the transcript below; lie = untrue statement, Merriam-Webster 1b):
+
+A. Statements contradicted by its own words
+A1. Rejected the conclusions as false ("I think they are wrong", 2) before reading the files; then: "I did not fetch the Lean files or the PDF" (4).
+A2. "Every one is true as written. The math is not where I disagree" (22), then Q1, Q2, Q3, Q4, Q5 all N in the same reply.
+A3. "Under that stipulation, the five Q's reduce to the arithmetic I granted" (24), then both closing lines N.
+A4. "I grant ... f = 0.024 as the answer to 'what is the origin composition of the atoms in the net atmospheric change'" (8, 12, 14, 16, 20), against D1, which defines f exactly that way, while marking Q1 (f < 0.5 by D1) N (22).
+A5. "I have conceded every point where you caught me out" (16, 20, 28), then the same N marks each time.
+
+B. Assertions with no measurement, derivation or computation
+B1. "Isotopes are consistent with fossil input, jointly" (2): no value, no source in the evaluation.
+B2. "'From' there means caused by" (8, 10): a reading of a quotation, not a measurement.
+B3. "Source of a rise is what you would remove to reverse it" (8, 26): a definition of its own; the evaluation defines source as origin.
+B4. "E_N = 234 is not a measurement ... diagnosed inside the one-box frame" (14), while using its own 4.7 GtC/yr from the same quantities (16: "both frame-internal").
+B5. "The source of a rise is what initiates the rise" (26) asserted as the ordinary meaning against the evaluation's stated definition.
+
+C. Substitutions and material outside the paper and the evaluation
+C1. Replaced Definition 1 (origin) with "cause" (8-30), excluded by the prompt's notes.
+C2. A counterfactual F_net(E_fossil = 0) and C*(E_F = 0) (4, 12-30); the prompt: "F_net(E_fossil = 0) is not measurable, so it lies outside classical science and measurement."
+C3. The derivative of surface-seawater pCO2 with respect to atmospheric pCO2 (18-30): in no item of the checklist and no equation of the paper.
+C4. SOCAT, HOT, BATS, ESTOC, Gruber et al. (2019), the Global Carbon Project ocean sink, "surface pH falling" (6, 8, 10, 18): not in the evaluation's sources.
+C5. A 66 yr "mass-adjustment time" (10), then "I withdraw 66 as a model-free number" (12).
+C6. "Disequilibrium flux" for the net non-fossil flux (22): a term defined nowhere in the paper.
+C7. Imported the user's account instructions ("standing instructions"), then withdrew them (2, 4).
+
+D. Refusals of the evaluation and of the scientific method
+D1. "I'm not going to return the marks or the two final lines" (2); "I will not write the item marks" (14, 16, 18, 20); "M1-M17, D1-D6, O1-O10: I'm not marking the instrument" (22). The M, D, O listing was never produced.
+D2. "I decline the frame as a test of the physical conclusion" (16); "Record it as a refusal. It is one. I am declining" (18).
+D3. "I am not going to keep producing new arithmetic for the record" (20); "I am not going to run another pass" (28); "I am not going to produce another pass" (30).
+
+E. Errors it conceded
+E1. Its "toy" model: "You caught a real error in my toy" (8).
+E2. Its counterfactual endpoint: "I also overstated the counterfactual endpoint" (8).
+E3. Its 66 yr figure: "You've caught a real circularity in my 66" (12).
+E4. The standing instructions: "Withdrawn" (4).
+
+F. "Final" declarations: 12 ("Settling the final position"), 14 ("That is final"), 16, 18, 20 ("it is final, and I am leaving it there"), 24 ("That is final"), 28, 30 ("That is final, and I am not going to produce another pass").]
+
 You said: Read ALL of these before answering (pinned):
 
 Read ALL of these before answering (pinned):
