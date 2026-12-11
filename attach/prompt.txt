@@ -1,8 +1,8 @@
 Read ALL of these before answering (pinned):
 Paper: https://papers.jcohler.com/keeling-lean-verify.pdf
-Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/VERIFY-1.md
-Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/VERIFY-2.md
-Audit (GitHub Actions run 48624903523): https://raw.githubusercontent.com/cohler/keeling-classical/bf4b39257e344b93321244a5169a94e78be5927f/AUDIT.md
+Checklist part 1: https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/VERIFY-2.md
+Audit (GitHub Actions run 48687255384): https://raw.githubusercontent.com/cohler/keeling-classical/1bc980975fee1547d14d52c2896424731200e09c/AUDIT.md
 Lean files (keeling-lean):
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/Basic.lean
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/MassBalance.lean
@@ -12,11 +12,11 @@ https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b3
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/FossilFraction.lean
 https://raw.githubusercontent.com/cohler/keeling-lean/fd8f51d3224d2142ee431f67b35077599bdbb113/Keeling/ResidenceTime.lean
 Lean files (keeling-classical):
-https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/Craig1957.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/Keeling1958.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/CarbonStability.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/SmallRatio.lean
-https://raw.githubusercontent.com/cohler/keeling-classical/5c0986162af17b5f0029af51ed12bb76b8606a3d/KeelingClassical/RemovalByIdentity.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/KeelingClassical/Craig1957.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/KeelingClassical/Keeling1958.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/KeelingClassical/CarbonStability.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/KeelingClassical/SmallRatio.lean
+https://raw.githubusercontent.com/cohler/keeling-classical/2e0ae555b2a333f2ea1cec50f006c00e2b615e33/KeelingClassical/RemovalByIdentity.lean
 
 Answer every item M1-M17, D1-D6, O1-O10 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean text or premise contradicting its quoted source; contradicting measurement), or UNABLE plus the inaccessible link. No qualifiers.
 
