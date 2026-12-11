@@ -5,7 +5,9 @@
 Lean 4 proofs that the premises of the Keeling-intercept paper are classical
 science and measurement: the definition of δ is Craig's, the intercept is
 Keeling's, each carbon isotope is conserved, the ¹³C/¹²C ratio is small,
-and CO₂ is removed by chemical identity, not by origin.
+and CO₂ is removed by chemical identity, not by origin. With `keeling-lean`,
+every conclusion of the paper therefore follows from classical science and
+measurement, with no new postulate.
 
 Companion to the paper by Cohler and Soon, *A Lean-Verified Isotopic
 Falsification of Fossil Dominance in Atmospheric CO₂ via Origin-Based Mass
