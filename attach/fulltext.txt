@@ -1423,7 +1423,7 @@ Every item below is one of three kinds:
 A number computed from measured inputs (a regression intercept, a
 quotient, an integral) is a result, not a claim, an argument or an
 assumption. The only objections to a computed result are an arithmetic
-error shown step by step, a mis-measured or mis-identified input, or a
+error shown step by step, a mis-measured input, or a
 result that is not statistically significant.
 
 All Lean names in Parts 1 and 3 are in namespace `Keeling` (keeling-lean).
