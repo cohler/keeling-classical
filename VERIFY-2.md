@@ -1,9 +1,10 @@
 # Verification checklist: Keeling intercept paper (part 2 of 2)
 
 This is the second half of the checklist. `VERIFY-1.md` holds the header,
-the three kinds of item, Part 1 (M1-M8) and Part 2 (D1-D6). Items cited
-across the two files are the items defined there. All Lean names below are
-in namespace `Keeling` (keeling-lean commit `fd8f51d`), in
+the three kinds of item, the Symbols table, Part 1 (M1-M8) and Part 2
+(D1-D6). Items cited across the two files are the items defined there.
+Every symbol is defined in the Symbols table of `VERIFY-1.md`. All Lean
+names below are in namespace `Keeling` (keeling-lean commit `fd8f51d`), in
 `Keeling/Partition.lean`, `Keeling/DeltaCN.lean`,
 `Keeling/FossilFraction.lean` and `Keeling/ResidenceTime.lean`.
 Reference numbers [n] are the paper's reference list.
@@ -40,9 +41,8 @@ gives `|f − 0.2601| ≤ 0.0090`; (b) every window with `b_K ≥ −14.444 ‰`
 **M13. Corollary 8: the non-fossil-fuel net flux is positive.**
 `f ≤ 0.2601` and `F_net > 0` give `F_N = (1 − f) F_net ≥ 0.7399 F_net > 0`.
 `FN_positive_corollary`. The sign of `F_N` is derived, not an input.
-`F_N ≡ dN_N/dt` (Definition 1). The process sum
-`ΣF_other = F_net − E_fossil ≈ −4.7 GtC/yr` is a different quantity, the
-process-based reading the paper does not use (paper Section 2.4).
+`F_N ≡ dN_N/dt` (Definition 1). `ΣF_other = F_net − E_fossil ≈ −4.7 GtC/yr`
+and `ΣF_other ≠ F_N`; `f` uses `F_N` only (paper Section 2.4).
 
 **M14. Theorem 9: `f` under Premise P8.** With `δ_N = −13 ‰` (O9) and
 `δ_F = −28 ‰`, `f = (−13 − b_K)/15` and `σ_f = σ_b/15`. Scripps:
@@ -52,41 +52,54 @@ process-based reading the paper does not use (paper Section 2.4).
 `f_under_constancy_affine`, `f_scripps_P8`, `f_scripps_P8_sigma`,
 `f_P8_max`, `f_P8_max_sigma`, `f_P8_long_windows`
 
-**M15. Remark 2: `f` over the measured range of `δ_N`.** For every
+**M15. `f` over the measured range of `δ_N`.** For every
 `δ_N` from −13.063 ‰ (the long-window floor, from `f ≥ 0`, M6 and M16) to
 −12.62 ‰ (the heaviest value of Proposition 6, −13.12 ± 0.5 ‰), the
 Scripps intercept gives `0.0093 ≤ f ≤ 0.0379`. `f_worst_case_range`
 
-**M16. Remark 3: the 1998-2025 sub-window.** `b_K = −12.789 ‰` (O10)
+**M16. The 1998-2025 sub-window.** `b_K = −12.789 ‰` (O10)
 gives `f = −0.211/15 ≤ −0.014 < 0` under P8; since `b_K ≤ δ_N` whenever
 `f ≥ 0` and `δ_F ≤ δ_N`, that window requires `δ_N ≥ −12.789 ‰`.
 `f_post_break_negative`, `intercept_le_dCN`
 
-**M17. Section 8: the intercept selects the removal timescale.** Case 1,
-`τ_res = 3.8 yr` (O6): `N_F/τ_res = 39/3.8 = 10.263`,
-`f = 0.137/5.700 = 0.0240`, with no isotopic input; with `δ_N = −13 ‰` (P8, O9; no `τ` enters) it
-predicts `δ_I = −13.36 ‰`, within 0.16 ‰ of the Scripps intercept and
-inside its precision 0.180 ‰. Case 2, `τ` = 50-60 yr (model values, not
-the measured `τ_res` of O6): at `τ` = 60 yr, Eq. (21) for a linear ramp
-gives `N_F ≈ 422 GtC` and `f ≈ 0.59`; with the same `δ_N = −13 ‰` the
-predicted `δ_I ≈ −21.9 ‰` is more than 8.6 ‰ below the measured
-−13.202 ‰, 48 times the intercept precision, and the 50-60 yr claims are
-falsified (paper Section 8.2). Case 3: `f = 1` (the attribution the Bern
-impulse response function parameterizes) predicts −28 ‰, 14.798 ‰ below,
-82 times the precision. `long_tau_inconsistent` proves both, for every
-`f ≥ 0.59` and for `f = 1`. `tau_res_f_numeric`,
-`tau_res_consistent`, `long_tau_inconsistent`, `linear_ramp_inventory`.
-The Bern function and the 50-60 yr values are model parameterizations and
-claims, not measurements of `τ_res`; the measured intercept contradicts
-both. Lemma 5 is an identity: solving it for `δ_N` at an assumed `f`
-reproduces the measured `δ_I` for every `f` and tests nothing.
+**M17. Section 8.2: `b_K` selects `τ`.**
+Inputs: `E_fossil = 10.400`, `F_net = 5.700` (O4); `b_K = −13.202`,
+`σ = 0.180` (O1); `δ_F = −28` (O5); `δ_N = −13` (P8, O9: long-window
+`b_K ∈ [−13.739, −13.063]`, no `τ`; M11: `δ_N = −13.12 ± 0.5`).
+`predI(f, δ_N) = f (−28) + (1 − f) δ_N` (M8).
+
+Case 1, `τ = τ_res = 3.8` (O6):
+* `N_F = 39` (O4); `N_F/τ_res = 39/3.8 = 10.263`; `F_F = 10.400 − 10.263 = 0.137`;
+  `f = 0.137/5.700 = 0.0240`. `tau_res_f_numeric`
+* `predI(0.0240, −13) = −13.36`; `|−13.36 − (−13.202)| = 0.16 ≤ 0.180`.
+  `tau_res_consistent`
+
+Case 2, `τ = 60` (paper Section 8.2, the values of [14, 17, 36]):
+* Eq. (21), `E_fossil(s) = α s`, `α = 10.4/175`, `T = 175`:
+  `N_F = α τ (T − τ) + α τ² e^(−T/τ) ≈ 422`. `linear_ramp_inventory`
+* `N_F/τ ≈ 7.0`; `F_F ≈ 10.4 − 7.0 = 3.4`; `f ≈ 3.4/5.7 ≈ 0.59`.
+* (i) `δ_N = −13`: `f ≥ 0.59` ⇒ `−13.202 − predI(f, −13) ≥ 48 × 0.180 = 8.64`.
+  `long_tau_inconsistent`
+* (ii) `δ_N` from M10 at `f = 0.59`: `F_F = 3.363`, `F_N = 2.337`,
+  `δ_N = (−76.80 + 3.363 × 28)/2.337 = +7.43`. `+7.43 > −8` contradicts O8
+  (`δ_N ≤ −8`) and M11 (`δ_N = −13.12 ± 0.5`).
+* (i) and (ii) both fail ⇒ `τ ≠ 60`.
+* `τ = 50`: Eq. (21) gives `N_F = 375.9`, `F_F = 2.88`, `f = 0.506`;
+  `−13.202 − predI(0.506, −13) = 7.38 = 41 × 0.180`.
+
+Case 3, `f = 1` (paper Section 8.2, the Bern impulse response function [19]):
+* `predI(1, δ_N) = −28 + 0 × δ_N = −28` for every `δ_N`.
+* `−13.202 − (−28) = 14.798 ≥ 82 × 0.180 = 14.76`. `long_tau_inconsistent`
+
+Measured `τ_res` (O6): `3.80 ± 0.12`, `3.83`, `3.70 ± 0.21`. `τ = 50` and
+`τ = 60` are not measured values of `τ_res`.
 
 ## Part 4. Observations (OBSERVATION)
 
-**O1. Scripps four-site intercept.** `δ_I = −13.202 ± 0.180 ‰`, mean of
+**O1. Scripps four-site intercept.** `b_K = −13.202 ± 0.180 ‰`, mean of
 Point Barrow −13.200 ± 0.078, La Jolla −13.343 ± 0.100, Mauna Loa
 −13.283 ± 0.067, South Pole −12.983 ± 0.057 (windows within 1977-2022,
-`r²` 0.991-0.994); ±0.180 is the half-range across sites. Data: Keeling
+`r²` 0.991-0.994); `0.180 = (−12.983 − (−13.343))/2`. Data: Keeling
 et al. (2001) [22], calibration Lueker et al. (2020) [32]; replication in
 Cohler and Soon (2026g) [11]; same result in Koutsoyiannis (2024a) [26],
 Figure 10.
@@ -135,84 +148,83 @@ Table 2. Upper bounds on `f` by window, `δ_F = −28 ‰`. `f_P7`: `δ_N = −8
 **O3. CSIRO modern intercept, 1971-2025.** `b_K = −13.444 ± 0.066 ‰`
 (N = 47, `r²` = 0.9934). [11, 15, 20, 29]
 
-**O4. 2025 values.** `C = 907 GtC` and `dC/dt = 5.700 GtC/yr` [30];
-`δ_atm = −8.700 ‰` and `dδ_atm/dt = −0.0300 ± 0.003 ‰/yr` [29, 11];
-`E_fossil = 10.400 GtC/yr` [16]. `N_F = 39 GtC` is a computed result: the
-convolution of the [16] emission series with the residence-time kernel
-(paper Eq. 21).
+**O4. 2025 values.** `C = 907` and `F_net = 5.700` [30];
+`δ_atm = −8.700` and `dδ_atm/dt = −0.0300 ± 0.003 ‰/yr` [29, 11];
+`E_fossil = 10.400` [16].
+`N_F(2025) = ∫ E_fossil(s) exp(−(2025 − s)/τ_res) ds = 39` (paper Eq. 21,
+the [16] emission series, `τ_res = 3.8`).
 
-**O5. Fossil-fuel signature `δ_F ≈ −28 ‰`** for the present fuel mix
-(Andres et al. 2000 [1]; paper Section 2.5). The results do not depend on
-it being exact: from −32 to −24 ‰, Scripps gives `f` from 0.22 to 0.33,
-and `f > 0.5` would need a signature heavier than −18.4 ‰ (paper
-Section 4.4).
+**O5. `δ_F ≈ −28 ‰`** for the present fuel mix (Andres et al. 2000 [1];
+paper Section 2.5). Paper Section 4.4: `δ_F ∈ [−32, −24]` ⇒ Scripps
+`f ∈ [0.22, 0.33]`; `f > 0.5` ⇒ `δ_F > −18.4`.
 
-**O6. Premise P4, `τ_res ≈ 3.8 yr`.** `3.80 ± 0.12 yr` by Refined
-Reservoir Routing on Mauna Loa and Barrow (Koutsoyiannis 2024b [27]);
-reservoir mass divided by gross outflux, `3.83 yr` for IPCC AR6 Figure 5.12
-[3] and `3.70 ± 0.21 yr` over AR3-AR6 [8]. The bomb-¹⁴C relaxation time
-(18.383 yr) is a different quantity and is not used for `τ_res`. The
-3.83 yr is the paper's computation from the gross fluxes of AR6 Figure
-5.12. For added CO₂ the IPCC applies the Bern impulse response function,
-which gives `N_F(2025) ≈ 292 GtC` on the same emission series (paper
-Section 8).
+**O6. Premise P4, `τ_res ≈ 3.8 yr`.**
+* `τ_res = 3.80 ± 0.12` by Refined Reservoir Routing on Mauna Loa and
+  Barrow (Koutsoyiannis 2024b [27]).
+* `τ_res = M_a/F_out = 3.83` from the gross fluxes of IPCC AR6 Figure 5.12
+  [3] (paper's computation); `3.70 ± 0.21` over AR3-AR6 [8].
+* `τ_rel = 18.383 ± 0.015` (bomb ¹⁴C) `≠ τ_res`; `τ_rel` is not used for
+  `τ_res` anywhere in the paper.
 
 **O7. Premise P5.** `F_net > 0` on every window: Mauna Loa since 1958
 [30], Law Dome industrial era [15]. `dδ_atm/dt < 0` over the industrial era
-[15, 23, 11]. `E_fossil` rose from below 0.01 GtC/yr (1850) to 10.4 GtC/yr
-(2025) [16], with brief dips in 2009 and 2020.
+[15, 23, 11]. `E_fossil`: < 0.01 (1850) → 10.4 (2025) [16]. Paper Premise
+P5 on the 2009 and 2020 dips: "negligible when integrated over any window
+longer than τ_res ≈ 3.8 yr."
 
-**O8. Premise P7, source signatures.** Ocean outgassing ≈ −8 ‰
-(surface-ocean DIC +1.5 ‰ [28, 35] with gas-DIC fractionation ≈ −9 ‰
-[34, 38]); plant and soil respiration ≈ −25 ‰ [25]; C3 biomass burning
-≈ −27 ‰; volcanic ≈ −5 ‰ [13]; carbonate weathering ≈ 0 ‰. Ocean
-outgassing is the heaviest major source, so `δ_N ≤ −8 ‰`. Lemma 5 and
-Proposition 6 (M10, M11) give `δ_N = −13.12 ‰` directly. The objection
-that `δ_N` is a small difference of large gross fluxes and so can take any
-value is answered in the paper (Premise P3; Premise P7, "Why δ¹³C_N is
-not an arbitrary ratio of small differences of large gross fluxes";
-Section 9.1): removal fractionation enriches each origin pool and depletes
-its outflow by the same amount, and the two cancel in the net. The
-measured `δ_N = −13.12 ± 0.5 ‰` (M11) satisfies `δ_N ≤ −8 ‰`; the
-source-signature bound is the weaker consequence.
+**O8. Premise P7, source signatures.**
+* Ocean outgassing ≈ −8 (surface-ocean DIC +1.5 [28, 35]; gas-DIC
+  fractionation ≈ −9 [34, 38]); plant and soil respiration ≈ −25 [25];
+  C3 biomass burning ≈ −27; volcanic ≈ −5 [13]; carbonate weathering ≈ 0.
+* Ocean outgassing is the heaviest major source ⇒ `δ_N ≤ −8`.
+* M11: `δ_N = −13.12 ± 0.5 ≤ −8`.
+* M10 inputs: `d(C δ_atm)/dt`, `F_F`, `δ_F`, `F_N`. Gross non-fossil-fuel
+  fluxes ∉ inputs. Paper Premise P7: "removal fractionation enriches each
+  origin pool and depletes its outflow by the same amount, so the two
+  cancel in the net."
 
-**O9. Premise P8, `δ_N ≈ −13 ‰`.** Long-window intercepts from −13.063
-to −13.739 ‰ for every window starting between 1006 and 1850 [11, 15, 24];
-the Caribbean sclerosponge record of Böhm et al. (2002) [2] varies by about
-±0.07 ‰ before 1850 and tracks the Law Dome trajectory. Used in M14 (paper
-Section 7) and in the Case 1 check of M17 (paper Section 8.2).
+**O9. Premise P8, `δ_N ≈ −13 ‰`.**
+* Long-window intercepts, every window starting between 1006 and 1850:
+  `b_K ∈ [−13.739, −13.063]` [11, 15, 24]. No `τ` enters.
+* `f ≥ 0` (M6) and `δ_F < δ_N` ⇒ `b_K ≤ δ_N` (`intercept_le_dCN`) ⇒
+  `δ_N ≥ −13.063`; M11:
+  `δ_N = −13.12 ± 0.5`. Paper Premise P8: "The value δ13CN = −13‰ used in
+  Theorem 9 is the measured value".
+* Böhm et al. (2002) [2] sclerosponge: ±0.07 before 1850.
+* Used in M14 (paper Section 7) and in M17 Case 1 and Case 2 (i)
+  (paper Section 8.2).
 
 **O10. The 1998 break.** 1978-1998: `b_K = −14.444 ± 0.172 ‰`
-(`r²` = 0.9910); 1998-2025: `b_K = −12.789 ± 0.049 ‰` (`r²` = 0.9969); a
-shift of +1.655 ‰, `t_HAC` = 14.51, `p < 10⁻⁴` [11, 20, 29]. The shift is
-toward −8 ‰, not toward −28 ‰.
+(`r²` = 0.9910); 1998-2025: `b_K = −12.789 ± 0.049 ‰` (`r²` = 0.9969);
+`Δb_K = +1.655`, `t_HAC` = 14.51, `p < 10⁻⁴` [11, 20, 29].
+`Δb_K > 0`: toward −8, away from `δ_F = −28`.
 
 ## Conclusion
 
-**What the paper proves.** `f`, the fossil-origin fraction of the net
-atmospheric CO₂ addition (M5), is at most 0.2601 ± 0.0090 on Scripps for
-every `δ_N` from −13.202 to −8 ‰ (M12); 0.0135 ± 0.0120 under P8 (M14); between 0.0093
-and 0.0379 over the measured `δ_N` (M15); and 0.024 from `τ_res` with no
-isotopic input (M17). `F_N > 0` (M13). Fossil dominance as claimed means
-`f ≈ 1` (paper Section 4.4: IPCC, NASA, NOAA, Engelbeen et al. 2024 [14]).
-The claim under test, Engelbeen, Hannon and Burton (2024), p. 4: "nearly all the increase in
-atmospheric CO2 is from human emissions, most of which are from fossil fuel
-use"; p. 7: "The carbon mass balance is what definitely proves that humans
-are the main cause of the increase of CO2 in the atmosphere." `f` is below
-0.8 and below 0.5 on every window.
+**What the paper proves.**
+* `f ≤ 0.2601 ± 0.0090` on Scripps for every `δ_N ∈ [−13.202, −8]` (M12).
+* `f = 0.0135 ± 0.0120` under P8 (M14).
+* `0.0093 ≤ f ≤ 0.0379` over `δ_N ∈ [−13.063, −12.62]` (M15).
+* `f = 0.024` from `τ_res` with no `δ` input (M17 Case 1).
+* `max f = 0.3222 + 0.0086 < 0.5 < 0.8 < 1` on every window (M12).
+* `F_N > 0` (M13).
+* `τ ≠ 60` (48σ) and `f ≠ 1` (82σ) (M17).
 
-**Source means origin.** The rise `ΔC = ∫F_net dt` is carbon atoms (D2,
-D3), and its fossil share is `f`. `F_net(E_fossil = 0)` is not measurable,
-so it lies outside classical science and measurement.
-`F_net = E_fossil + ΣF_other` is an identity, with likelihood ratio 1
-between any causal claim and its opposite (paper Sections 2.4, 9.2).
+**The claim under test.** Paper Section 4.4: "If f ≈ 1, as the IPCC,
+NASA, NOAA, and Engelbeen et al. (2024) [14] hold, then δ13CI ≈ δ13CF ≈
+−28‰." Engelbeen, Hannon and Burton (2024), p. 4: "nearly all
+the increase in atmospheric CO2 is from human emissions, most of which are
+from fossil fuel use"; p. 7: "The carbon mass balance is what definitely
+proves that humans are the main cause of the increase of CO2 in the
+atmosphere."
 
-**What it rests on.** Conservation of each isotope (D3: Lavoisier, Dalton,
-NUBASE2020, AME2020), Craig's δ (D1), the small measured ratio (D4),
-removal by chemical identity (D5: Dalton), the Keeling relation (D6:
-Keeling 1958, with the fundamental theorem of calculus), the origin pools
-as sets of atoms (D2), the measured values O1-O10, and proved mathematics
-(M1-M17). No other premise and no model enters.
+**Source means origin.** `ΔC = ∫F_net dt = ∫F_F dt + ∫F_N dt` (M5, D2,
+D3); fossil share `= f`. `F_net` at `E_fossil = 0` has no measurement.
+`F_net = E_fossil + ΣF_other` holds for every value of `ΣF_other`
+(paper Sections 2.4, 9.2).
+
+**What it rests on.** D1-D6, O1-O10, M1-M17. No other premise. No model
+output.
 
 ## Provenance of every premise
 

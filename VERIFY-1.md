@@ -13,34 +13,58 @@ Machine-checked proofs:
   https://github.com/cohler/keeling-classical/blob/audit/AUDIT.md
 
 This checklist is split into two files so that each can be read in full by
-any web fetcher: `VERIFY-1.md` (this file: Parts 1-2, items M1-M8 and
-D1-D6) and `VERIFY-2.md` (Parts 3-4, items M9-M17 and O1-O10, Conclusion,
-Provenance).
+any web fetcher: `VERIFY-1.md` (this file: Symbols, Parts 1-2, items M1-M8
+and D1-D6) and `VERIFY-2.md` (Parts 3-4, items M9-M17 and O1-O10,
+Conclusion, Provenance).
 
 Every item below is one of three kinds:
 
-* **MATH**: a theorem proved in Lean. The only possible objection is a step
-  that fails to compile. `AUDIT.md` shows that every listed theorem
-  compiled on GitHub's servers with no `sorry` and only Lean's three
-  standard axioms.
-* **DEFINITION**: a premise of the paper that states a classical principle.
-  The only possible objection is that the Lean text or the paper misstates
-  the quoted source. Compare them side by side.
-* **OBSERVATION**: a measured value with its published source. The only
-  possible objection is a contrary measurement. Model output is not a
-  measurement.
+* **MATH**: a theorem proved in Lean. NO ⇔ a quoted Lean step fails to
+  compile. `AUDIT.md`: every listed theorem compiles; `sorry` count = 0;
+  axioms ⊆ {`propext`, `Classical.choice`, `Quot.sound`}.
+* **DEFINITION**: a premise of the paper stated by a quoted classical
+  source. NO ⇔ the Lean text or the paper ≠ the quoted source.
+* **OBSERVATION**: a measured value with its published source. NO ⇔ a
+  published contrary measurement. Model output ∉ measurements.
 
-A number computed from measured inputs (a regression intercept, a
-quotient, an integral) is a result, not a claim, an argument or an
-assumption. The only objections to a computed result are an arithmetic
-error shown step by step, a mis-measured input, or a
-result that is not statistically significant.
+A computed number (a regression intercept, a quotient, an integral) is a
+result. NO on a result ⇔ an arithmetic error shown step by step, a
+mis-measured input, or `|result| ≤ its uncertainty`.
 
 All Lean names in Parts 1 and 3 are in namespace `Keeling` (keeling-lean).
 Names in Part 2 marked keeling-classical are in namespace
 `KeelingClassical`.
 
 ---
+
+## Symbols
+
+Every symbol in both files is defined here once. Masses in GtC, rates in
+GtC/yr, times in yr, δ values in ‰.
+
+| Symbol | Definition | Item |
+|---|---|---|
+| `C` | atmospheric carbon mass | O4 |
+| `N_F` | mass of the carbon atoms now in the atmosphere that entered it by fossil-fuel combustion (paper Definition 1) | D2 |
+| `N_N` | `C − N_F` | D2 |
+| `F_net` | `dC/dt` | M5 |
+| `F_F`, `F_N` | `dN_F/dt`, `dN_N/dt` (paper Eq. 4) | M5 |
+| `f` | `F_F/F_net` (paper Eq. 5) | M5 |
+| `E_fossil` | gross fossil-fuel combustion emission rate | O4 |
+| `τ_res` | measured atmospheric residence time; removal rate per molecule `k = 1/τ_res` | O6, D5 |
+| `τ` | trial outflow timescale put into Eq. (21) in paper §8.2 | M17 |
+| `R` | ¹³C/¹²C | D1 |
+| `R_std` | `0.0111802` (VPDB) | D1 |
+| `δ` | `(R/R_std − 1) × 1000` | D1 |
+| `δ_atm` | `δ` of atmospheric CO₂ | O4 |
+| `δ_I` | `δ` of `F_net` (paper Eq. 7) | M3 |
+| `δ̄_I` | mean of `δ_I` weighted by `dC` over a window (paper Eq. 10) | M7 |
+| `b_K` | intercept of the regression of `δ_atm` on `1/C` over a window; `b_K = δ̄_I` (M7) | O1-O3 |
+| `δ_F` | `δ` of fossil-fuel combustion CO₂ | O5 |
+| `δ_N` | `δ` of `F_N` | M10 |
+| `σ` | uncertainty of `b_K`; Scripps `σ = 0.180` | O1 |
+| `ΣF_other` | `F_net − E_fossil` | M13 |
+| `predI(f, δ_N)` | `f δ_F + (1 − f) δ_N` with `δ_F = −28` (M8) | M17 |
 
 ## Part 1. Mass balance and the Keeling relation (MATH, keeling-lean)
 
@@ -105,23 +129,26 @@ sources.
 Source: Craig, Geochimica et Cosmochimica Acta 12 (1957) 133-149,
 https://doi.org/10.1016/0016-7037(57)90024-8, page 136: "δ is the per mil
 isotopic ratio enrichment in a sample relative to the standard", with
-`δ(‰) = [R_sample/R_std − 1] × 1000` and `R₁₃ = C¹³/C¹²`. Keeling (1958,
-page 323) uses the same function. The paper (Section 2.1) uses
-`R_std = 0.0111802`, the VPDB value of Werner and Brand (2001).
+`δ(‰) = [R_sample/R_std − 1] × 1000` and `R₁₃ = C¹³/C¹²`.
+Keeling (1958), page 323: `δ_Keeling = δ_Craig`.
+Paper Section 2.1: `R_std = R_VPDB = 0.0111802` (Werner and Brand 2001).
 Theorems (keeling-classical, `KeelingClassical/Craig1957.lean`):
-`dlin_eq_craigDelta` (keeling-lean's `dlin` is Craig's δ with sample ratio
-¹³C/carbon); `craig_ratio_vs_total` (¹³C/¹²C equals ¹³C/(¹²C + ¹³C) times
-`1 + ¹³C/¹²C`: the two ratios differ by exactly that factor, sized in D4).
+* `dlin_eq_craigDelta`: `dlin R x13 x = craigDelta (x13/x) R`, with
+  `craigDelta R_s R_std = (R_s/R_std − 1) × 1000`.
+* `craig_ratio_vs_total`: `x13/x12 = x13/(x12 + x13) × (1 + x13/x12)`.
+  Size of the factor `1 + x13/x12`: D4.
 
 **D2. Definition 1 (origin pools) is conservation of atoms.**
-`N_F` is the mass of the carbon atoms now in the atmosphere that entered
-it by fossil-fuel combustion; `N_N` is the mass of all the others. Every
-carbon atom in the atmosphere is in exactly one pool, so `C = N_F + N_N`.
-The pools are sets of real atoms, each conserved (D3) and removed like
-every other molecule of its species (D5); they are not labels on fluxes.
-Additivity of their rates of change is M5. The process-based ratio
-`E_fossil/F_net` is a different quantity, which the paper does not use
-(paper Section 2.4).
+Paper Definition 1: "Let N_F(t) be the atmospheric mass of fossil-origin
+carbon (carbon that entered the atmosphere by fossil-fuel combustion) and
+N_N(t) the atmospheric mass of non-fossil-origin carbon, with C = N_F + N_N."
+* Each atmospheric carbon atom `a`: `a ∈ N_F` xor `a ∈ N_N`. `C = N_F + N_N`.
+* `N_F` and `N_N` each conserved per isotope (D3).
+* Removal from `N_F` = `N_F/τ_res`; removal from `N_N` = `N_N/τ_res` (D5).
+  Paper Eq. (3): `dN_F/dt = E_fossil − N_F/τ_res`.
+* `F_F ≡ dN_F/dt`, `F_N ≡ dN_N/dt`, `F_net = F_F + F_N` (M5).
+* `E_fossil/F_net ≠ f`. 2025 (O4, M17): `E_fossil/F_net = 10.400/5.700 = 1.82`;
+  `f = 0.137/5.700 = 0.024`. The paper uses `f` only (paper Section 2.4).
 
 **D3. Premise P1: each isotope is conserved separately.**
 Sources:
@@ -137,15 +164,17 @@ Sources:
   of ¹²C and ¹³C "STABLE", defined on page 030001-17 as "stable nuclide or
   nuclide for which no finite half-life value was established".
 * AME2020, Huang et al. and Wang et al., Chinese Physics C 45 (2021) 030002
-  and 030003: measured mass excesses.
+  and 030003: measured `Δ` = atomic mass − A u, in keV.
 Theorem (keeling-classical, `KeelingClassical/CarbonStability.lean`):
-`carbon_isotopes_stable`. From the AME2020 masses, every decay of ¹²C and
-¹³C needs energy added, so by conservation of energy none occurs: beta-minus
-decay, electron capture, and emission of a neutron, a proton or an alpha
-particle, and for ¹²C breakup into three alpha particles. Closest:
-¹²C → 3 ⁴He (Q = −7274.75 keV), ¹³C → ¹²C + n (Q = −4946.31 keV).
-Chemistry cannot create or destroy a carbon atom (Lavoisier, Dalton), and
-neither isotope decays, so each is conserved separately.
+`carbon_isotopes_stable`. For every channel `X → Y₁ + Y₂ + …`,
+`Q = Δ_X − ΣΔ_Y < 0`:
+* ¹²C: β⁻ → ¹²N; electron capture → ¹²B; → ¹¹C + n; → ¹¹B + p; → ⁸Be + ⁴He;
+  → 3 ⁴He.
+* ¹³C: β⁻ → ¹³N; electron capture → ¹³B; → ¹²C + n; → ¹²B + p; → ⁹Be + ⁴He.
+* Largest `Q`: ¹²C → 3 ⁴He, `Q = −7274.75`; ¹³C → ¹²C + n, `Q = −4946.31`.
+`Q < 0` for every channel ⇒ no decay (energy conservation). With Lavoisier
+and Dalton: `d(¹²C mass)/dt = Σ_s F12_s` and `d(¹³C mass)/dt = Σ_s F13_s`
+separately (M1).
 
 **D4. Premise P2: the ratio is small.**
 Sources: Werner and Brand, Rapid Communications in Mass Spectrometry 15
@@ -153,28 +182,29 @@ Sources: Werner and Brand, Rapid Communications in Mass Spectrometry 15
 *The isotopic composition of VPDB*, 20 December 2024:
 "R(13C/12C, VPDB) = 0.011 113 ± 0.000 022" at 95 % confidence.
 Theorems (keeling-classical, `KeelingClassical/SmallRatio.lean`):
-`R_of_craigDelta` (a sample with δ value `δ` has
-`R = R_VPDB (1 + δ/1000)`); `ratio_small` (for `R_VPDB` from 0.011091 to
-0.0111802 and every δ from −50 ‰ to +10 ‰, `0 < R < 0.0113`). Every δ in
-the paper lies in that range: fossil fuel −28 ‰, atmosphere about −8.7 ‰,
-intercepts −12.789 ‰ to −14.444 ‰, non-fossil-fuel signatures −8 ‰ to
-−13.12 ‰. So `R_s` and `R_I` are below 0.0113, and the factor in D1 and M2
-lies between 1 and 1.0113.
+* `R_of_craigDelta`: `craigDelta (R_std (1 + δ/1000)) R_std = δ`.
+* `ratio_small`: `0.011091 ≤ R_std ≤ 0.0111802` and `−50 ≤ δ ≤ 10` ⇒
+  `0 < R_std (1 + δ/1000) < 0.0113`.
+Every `δ` in the paper: `δ_F = −28`; `δ_atm ≈ −8.7`;
+`b_K ∈ [−14.444, −12.789]`; `δ_N ∈ [−13.12, −8]`. All ⊂ `[−50, 10]`
+⇒ `R_s, R_I < 0.0113` ⇒ `1 < 1 + R < 1.0113` (D1, M2).
 
 **D5. Premise P3: removal by chemical identity.**
 Source: Dalton (1808), Part I, Chapter II, page 143: "Therefore we may
 conclude that the ultimate particles of all homogeneous bodies are
-perfectly alike in weight, figure, &c." A CO₂ molecule carries no record of
-where its carbon came from.
+perfectly alike in weight, figure, &c."
+Paper Premise P3: "The removal rate from each origin pool is proportional
+to that pool's share of the atmospheric reservoir, so all atoms leave at
+the same rate 1/τ_res regardless of origin label."
 Theorems (keeling-classical, `KeelingClassical/RemovalByIdentity.lean`,
-namespace `KeelingClassical.Removal`): `removal_total`, `removal_share`
-(equal removal rate `k` per molecule: each pool's share of removal equals
-its share of the atmosphere); `removal_rate_tau` (with `k = 1/τ_res`, the
-fossil-origin pool loses `N_F/τ_res`, the removal term of Eq. 3);
-`fractionation_same_for_both_pools` (a removal process with ¹³C/¹²C factor
-`α` removes the isotopes from any pool with ratio `R` in the ratio `α R`);
-`fractionation_conserves_13C` (removal only divides a pool's ¹³C between
-what stays and what leaves). Fractionation acts by isotope, not by origin.
+namespace `KeelingClassical.Removal`), with the same `k` for every molecule:
+* `removal_total`: `k N_F + k N_N = k (N_F + N_N)`.
+* `removal_share`: `k N_F / (k (N_F + N_N)) = N_F/(N_F + N_N)`.
+* `removal_rate_tau`: `(1/τ) N_F = N_F/τ`; with `k = 1/τ_res`, the
+  fossil-origin outflow is `N_F/τ_res`, the removal term of Eq. (3).
+* `fractionation_same_for_both_pools`: `(α k (R N12))/(k N12) = α R` for
+  every pool; `α` depends on the isotope, not on the pool.
+* `fractionation_conserves_13C`: `(N13 − r13) + r13 = N13`.
 
 **D6. Premise P6: the Keeling intercept.**
 Sources: Keeling, Geochimica et Cosmochimica Acta 13 (1958) 322-334,
@@ -182,14 +212,15 @@ https://doi.org/10.1016/0016-7037(58)90033-4: page 323, Eq. (1),
 `δC¹³ = I(C¹³) + M(1/μ_CO₂)`, a straight line in 1/concentration; page 332,
 when the added CO₂ differs from the CO₂ already present by a constant
 amount, the δ of the added CO₂ "will be equal to the term, I(C¹³)".
-Koutsoyiannis, Sci 6 (2024) 17, Eq. (7): the integration without assuming
-`δ_I` constant.
-Theorems: M7 (general case). keeling-classical
-(`KeelingClassical/Keeling1958.lean`): `massWeightedMean_const` (a constant
-`δ_I = k` has mass-weighted mean `k`); `keeling1958_line` (with `δ_I = k`,
-Theorem 3 gives exactly Keeling's Eq. (1), intercept `k`). Theorem 3
-contains Keeling (1958) as its constant case; the general case adds only
-the fundamental theorem of calculus.
+Koutsoyiannis, Sci 6 (2024) 17, Eq. (7): the same integration with `δ_I`
+not constant.
+Theorems: M7 (any `δ_I`). keeling-classical
+(`KeelingClassical/Keeling1958.lean`):
+* `massWeightedMean_const`: `δ_I ≡ k` ⇒ `δ̄_I = k`.
+* `keeling1958_line`: `d(C δ)/dC = k` on `[C₀, C]` ⇒
+  `δ(C) = k + (δ(C₀) − k) C₀ × (1/C)`: Keeling's Eq. (1) with `I = k`,
+  `M = (δ(C₀) − k) C₀`.
+M7 with `δ_I ≡ k` = `keeling1958_line`.
 
 ---
 
